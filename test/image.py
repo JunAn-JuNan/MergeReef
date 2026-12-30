@@ -2,6 +2,7 @@
 Run from the project root with Playwright + Chromium and Pillow installed.
 """
 import base64
+import json
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -16,7 +17,11 @@ def capture(page):
 
 
 def check(page, file, theme, animal, box):
-    subprocess.run(['node','scripts/export.js','--from','examples/tidepool.json',
+    # Exercise genuine profile links separately from the fictional fixture.
+    source=file.with_suffix('.json')
+    source.write_text(json.dumps({'format':'mergereef/1','repo':'example/test','pulls':[
+        {'number':7,'author':'octocat','mergedAt':'2026-01-01T00:00:00Z'}]}))
+    subprocess.run(['node','scripts/export.js','--from',str(source),
                     '--theme',theme,'--animals',animal,'--out',str(file)], check=True)
     # A README uses an image sandbox. Embedded pixels and CSS must work here.
     raw = base64.b64encode(file.read_bytes()).decode('ascii')
@@ -36,7 +41,7 @@ def check(page, file, theme, animal, box):
     target=page.locator('.resident').first
     tag=target.locator('.nickname')
     assert tag.evaluate('n=>getComputedStyle(n).opacity')=='0'
-    assert target.get_attribute('href')=='https://github.com/soda'
+    assert target.get_attribute('href')=='https://github.com/octocat'
     hit=target.locator('ellipse[fill=transparent]').first
     hit.hover()
     assert tag.evaluate('n=>getComputedStyle(n).opacity')=='1'

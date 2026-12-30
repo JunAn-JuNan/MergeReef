@@ -286,7 +286,7 @@
   function localDemo(mode='pulls') {
     cancel();
     $('repo').value='';
-    setData(fake(mode),'demo');
+    setData({...fake(mode),demo:true},'demo');
   }
 
   function ownerSettings() {
@@ -649,7 +649,7 @@
   // Keep share links small. Local files, arbitrary author names and raw titles
   // never enter the URL. Only a validated public slug can cause a request.
   function shareURL() {
-    if(state.source==='file')return null;
+    if(state.source==='file'||state.meta.imported)return null;
     const base=new URL('https://junan-junan.github.io/MergeReef/');
     if(location.protocol==='https:' && !location.search.includes('preview=')) {
       base.host=location.host;
@@ -768,7 +768,7 @@
       if(job!==request)return;
       cancel();
       $('repo').value='';
-      setData(data,'file');
+      setData(data,data.demo?'demo':'file',{imported:true});
     } catch {
       if(job!==request)return;
       cancel();
@@ -776,7 +776,7 @@
     }
   };
   for (const b of $('modes').children) b.onclick=()=>{
-    if(state.source==='file')return toast(tr('fileMode'));
+    if(state.source==='file'||state.meta.imported)return toast(tr('fileMode'));
     if(state.source==='demo') localDemo(b.dataset.mode);
     else if(state.meta.published && state.data.repo===assets.owner.repo)
       openOwner(b.dataset.mode,true);

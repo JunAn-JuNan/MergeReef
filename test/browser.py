@@ -343,6 +343,19 @@ def run(browser, folder, width, lang):
     page.click('#export')
     assert 'seed=0' in page.input_value('textarea.code')
     assert not page.locator('.portraits a').count() and not page.locator('#dialog .choice').is_visible()
+    with page.expect_download() as download:
+        page.get_by_role('button',name='reef.json',exact=True).click()
+    fixture=download.value.path()
+    assert json.loads(fixture.read_text(encoding='utf-8'))['demo'] is True
+    page.click('#close')
+    page.set_input_files('#json',fixture)
+    page.click('#export')
+    assert page.input_value('textarea.code')=='![MergeWild · Demo](reef.svg)'
+    assert not page.locator('.portraits a').count()
+    page.click('#close')
+    page.click('#people')
+    page.locator('.list button').first.click()
+    assert not page.locator('#dialog a').count()
     assert not errors, errors
     print(width,lang,'OK')
     page.close()

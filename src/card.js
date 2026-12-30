@@ -119,7 +119,8 @@
     const slots = wild ? trails.layout(shown,available,data.repo,options,960,408) : positions(shown.length);
     const type = { commits: 'COMMIT AUTHOR', pulls: 'PR AUTHOR', forks: 'FORK OWNER', stars: 'STAR' }[core.kind(data)];
     const count = data.stars ?? people.length;
-    const caption = (options.demo ? 'DEMO  ·  ' : '') + (shown.length < people.length
+    const demo=options.demo || data.demo===true;
+    const caption = (demo ? 'DEMO  ·  ' : '') + (shown.length < people.length
       ? shown.length + '/' + count : count) + ' ' + type + (count === 1 ? '' : 'S');
     const title = data.repo + ' · ' + caption + ' · MergeWild';
     const style = [
@@ -153,7 +154,7 @@
       if (wild) {
         const f=slots[i];
         const tag=nameTag(person,f.item.height*f.size*(f.air?.5:1)/7,Math.min(f.cx,960-f.cx)-f.dx);
-        return resident(person,options.demo,atlas.svg(f,i,options.atlases,defs,style,tag));
+        return resident(person,demo,atlas.svg(f,i,options.atlases,defs,style,tag));
       }
       const { x, y, travel } = slots[i];
       const solo = shown.length === 1;
@@ -188,7 +189,7 @@
       }).join('');
       style.push('@keyframes swim'+i+'{'+timeline+'}');
       const tag = nameTag(person, scale,Math.min(x,960-x)-travel);
-      return resident(person, options.demo, `<g transform="translate(${x} ${y})">
+      return resident(person, demo, `<g transform="translate(${x} ${y})">
         <g style="animation:swim${i} ${duration}s linear ${delay}s infinite">
           <g class="bob" style="animation-delay:-${i % 4}s">${tag}
             <g class="flip" style="animation-duration:${duration}s;animation-delay:${delay}s"><g style="animation:${gait} ${cycle}s ease-in-out ${-i*.33}s infinite">

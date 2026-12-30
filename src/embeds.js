@@ -6,7 +6,8 @@
 })(globalThis,(core,history,habitats,card)=>{
   'use strict';
   function create(data,items,options,viewer,prefix='') {
-    const {theme,pool,atlases,demo,bots,archive}=options;
+    const {theme,pool,atlases,bots,archive}=options;
+    const demo=options.demo || data.demo===true;
     const available=habitats.pool(items,theme,pool);
     const people=core.school(data,bots);
     if(data.commits && archive)history.withMerges(people,data.repo,archive);

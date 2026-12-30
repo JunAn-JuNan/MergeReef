@@ -1,5 +1,6 @@
 {
   "format": "mergereef/1",
+  "demo": true,
   "repo": "coral-lab/tidepool",
   "pulls": [
     {

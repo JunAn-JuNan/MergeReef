@@ -69,11 +69,17 @@
   function parseFile(text) {
     let file;
     try { file = JSON.parse(text); } catch { throw new ReefError('invalidFile'); }
-    if (file?.format === COMMIT_VERSION) return commitSnapshot(file.repo, file.commits);
-    if (file?.format === FORK_VERSION) return forkSnapshot(file.repo, file.forks);
-    if (file?.format === STAR_VERSION) return starSnapshot(file.repo, file.stars);
-    if (file?.format !== FILE_VERSION) throw new ReefError('invalidFile');
-    return snapshot(file.repo, file.pulls);
+    let data;
+    switch(file?.format) {
+      case COMMIT_VERSION: data=commitSnapshot(file.repo,file.commits);break;
+      case FORK_VERSION: data=forkSnapshot(file.repo,file.forks);break;
+      case STAR_VERSION: data=starSnapshot(file.repo,file.stars);break;
+      case FILE_VERSION: data=snapshot(file.repo,file.pulls);break;
+      default: throw new ReefError('invalidFile');
+    }
+    // A fictional login must not turn into a real profile link on re-import.
+    if(file.demo===true)data.demo=true;
+    return data;
   }
 
   function fromGitHub(repo, items) {

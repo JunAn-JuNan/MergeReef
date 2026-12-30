@@ -38,6 +38,17 @@ test('a full archive can credit a PR author outside the commit sample',()=>{
   assert.equal(create(commits,catalog,{theme:'lagoon',archive:{...archive,repo:'a/c'}},url).linked.length,1);
 });
 
+test('the fiction label survives JSON, README and standalone SVG export',()=>{
+  const example=core.parseFile(JSON.stringify(require('../examples/tidepool.json')));
+  assert.equal(example.demo,true);
+  const kit=create(example,catalog,{theme:'lagoon'},null);
+  assert.match(kit.markdown,/Demo/);
+  assert.deepEqual(kit.targets,[]);
+  const image=require('../scripts/export.js').render(example);
+  assert.match(image,/DEMO/);
+  assert.doesNotMatch(image,/https:\/\/github\.com/);
+});
+
 test('the downloadable kit uses local paths and only credits linked people',async()=>{
   const commits=core.commitSnapshot(repo,['A','bot[bot]','Local','C'].map((author,i)=>({
     author,local:author==='Local',sha:String(i).repeat(40),committedAt:mergedAt
