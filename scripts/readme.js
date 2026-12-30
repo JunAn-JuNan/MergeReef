@@ -8,13 +8,20 @@ const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const {render,atlases}=require('./export.js');
 const {samples}=require('./public-samples.js');
 const history=require('../src/history.js');
-const {create}=require('../src/embeds.js');
+const {create,ownerHome}=require('../src/embeds.js');
+const core=require('../src/core.js');
 const animals=require('./catalog.js')();
 const owner=require('../src/config.js').parse(require('../reef.config.json'),animals);
-const data=samples(JSON.parse(read('out/public-samples.json'))).find(d=>d.repo===owner.repo);
 const archive=JSON.parse(read('out/own-history.json'));
-if(history.open(archive).repo!==owner.repo || !data || owner.mode!=='commits')
-  throw new Error('Expected this repository’s validated commit sample and merge history.');
+if(history.open(archive).repo!==owner.repo || !['auto','commits','pulls'].includes(owner.mode))
+  throw new Error('Expected this repository’s merge history and an author mode.');
+const pulls=history.asSample(archive,owner.pages);
+const hasPulls=core.school(pulls,owner.bots).length>0;
+const useCommits=owner.mode==='commits'||(owner.mode==='auto'&&!hasPulls);
+const data=useCommits ? samples(JSON.parse(read('out/public-samples.json'))).find(d=>d.repo===owner.repo) : pulls;
+if(useCommits && (!data || owner.pages!==1))
+  throw new Error('Commit snapshots require a matching public sample and pages set to 1.');
+if(!useCommits&&!hasPulls)throw new Error('No eligible PR authors. Use auto or commits.');
 const update=(file,value)=>{
   const target=path.join(root,file);
   if(process.argv.includes('--check')) {
@@ -24,7 +31,7 @@ const update=(file,value)=>{
     fs.writeFileSync(target,value);
   }
 };
-const viewer='https://junan-junan.github.io/MergeReef/?home=1';
+const viewer=ownerHome(owner.repo);
 const options={...owner,archive,atlases:atlases(owner.theme)};
 const block=create(data,animals,options,viewer,'.mergereef/');
 const start='<!-- mergereef:begin -->',end='<!-- mergereef:end -->';

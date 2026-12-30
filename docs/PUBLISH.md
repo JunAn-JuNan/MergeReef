@@ -1,4 +1,4 @@
-# Publish a maintainer-owned reef
+# Publish a MergeWild habitat
 
 The source branch contains code and preset artwork. Only the built HTML and a
 `.nojekyll` marker are put on the publication branch. You can also open
@@ -46,3 +46,37 @@ node scripts/pages.js out/history.json out/public-samples.json
 
 Only pass output from the public sampler to these commands. Never include
 private repository files in a Pages build.
+
+## Refresh both the README and the viewer
+
+For a fork hosting its own copy of MergeWild, retain the two
+`<!-- mergereef:begin -->` and `<!-- mergereef:end -->` markers in the README.
+Choose `auto`, `pulls` or `commits` in `reef.config.json`. Use one page for
+commit snapshots. The generated viewer link uses the default GitHub Pages
+URL of the configured project. Check the rest of your README for links to
+the upstream project, especially if you use a custom domain.
+
+Run this after accepting a contribution. Replace `owner/repo` in both commands.
+
+```sh
+node scripts/archive.js owner/repo out/own-history.json
+node scripts/public-samples.js owner/repo
+node scripts/readme.js
+node scripts/readme.js --check
+git diff -- README.md .mergereef
+git status --short
+```
+
+Review new portraits in `.mergereef/animals/` as well as the diff. Commit the
+README and its images, push the source branch, then prepare the site using
+the **same** files. This keeps the pictured identities and hover credits in
+sync. The snapshot predates its own publishing commit.
+
+```sh
+node scripts/pages.js out/own-history.json out/public-samples.json
+git ls-tree gh-pages
+git push origin gh-pages
+```
+
+For a regular project using the hosted maker, download a fresh README ZIP
+and replace the previous snippet and images. No Pages branch is needed.

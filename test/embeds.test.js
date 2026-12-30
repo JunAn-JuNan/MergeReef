@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {create}=require('../src/embeds.js');
+const {create,ownerHome}=require('../src/embeds.js');
 const {bundle}=require('../src/readme-zip.js');
 const {atlases}=require('../scripts/export.js');
 const core=require('../src/core.js');
@@ -12,6 +12,13 @@ const repo='a/b';
 const url='https://example.com';
 const data=core.snapshot(repo,[{author:'Octo',number:4,mergedAt,title:'Some "text" <b>'},
   {author:'kai',number:3,mergedAt},{author:'Kai',number:2,mergedAt}]);
+
+test('maintainer README links use the configured project or user Pages site',()=>{
+  assert.equal(ownerHome('JunAn-JuNan/MergeReef'),'https://junan-junan.github.io/MergeReef/?home=1');
+  assert.equal(ownerHome('Other/NewHome'),'https://other.github.io/NewHome/?home=1');
+  assert.equal(ownerHome('Other/other.github.io'),'https://other.github.io/?home=1');
+  assert.throws(()=>ownerHome('other/name?key'));
+});
 
 test('README portraits give each person a safe hover target and reuse species files',()=>{
   for(const [theme,id] of [['desert','falcon'],['wetland','egret'],['lagoon','silk']]) {

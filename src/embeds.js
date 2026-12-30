@@ -5,6 +5,12 @@
   else root.ReefEmbeds=factory(root.ReefCore,root.ReefHistory,root.ReefHabitats,root.ReefCard);
 })(globalThis,(core,history,habitats,card)=>{
   'use strict';
+  function ownerHome(repo) {
+    const [owner,name]=core.slug(repo).split('/');
+    const host=owner.toLowerCase()+'.github.io';
+    return 'https://'+host+'/'+(name.toLowerCase()===host?'':name+'/')+'?home=1';
+  }
+
   function create(data,items,options,viewer,prefix='') {
     const {theme,pool,atlases,bots,archive}=options;
     const demo=options.demo || data.demo===true;
@@ -36,5 +42,5 @@
     return {files,scene,linked,targets,hasPRs:Boolean(data.pulls||merged.length),
       markdown:[scene,linked.join(' ')].filter(Boolean).join('\n\n')};
   }
-  return {create};
+  return {create,ownerHome};
 });
