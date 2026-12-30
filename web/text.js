@@ -16,6 +16,8 @@ window.ReefText = {
   lagoon:['珊瑚浅湾','Lagoon'],twilight:['落日沉船','Shipwreck'],abyss:['深海晶洞','Abyss'],lotus:['夏日荷塘','Lotus pond'],arctic:['极光冰海','Ice floes'],ruins:['水下遗迹','Sunken gate'],
   desert:['落日沙漠','Dunes'],rainforest:['雾瀑雨林','Rainforest'],savanna:['金色草原','Savanna'],wetland:['霞光湿地','Wetland'],
   native:['本地物种','Native'],special:['✦ 本场专属','✦ Specials'],clear:['清空','Clear'],profile:['访问作者主页','GitHub profile'],
+  copyAnimal:['复制动物链接','Copy animal link'],
+  absentAuthor:['当前记录里找不到这位作者。','This author is absent from the current records.'],
   classic:['经典','Classic'],all:['全部','All'],polar:['极地','Polar'],garden:['池塘','Pond'],deep:['深海','Deep sea'],festival:['花火','Fireworks'],
   human:['位作者','authors'],groups:['组星星','star groups'],owners:['位拥有者','owners'],fish:['只生物','creatures'],
   pulls:['次合并','merged PRs'],commits:['次提交','commits'],forks:['个 Fork','forks'],stars:['颗 Star','stars'],

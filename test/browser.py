@@ -232,6 +232,7 @@ def run(browser, folder, width, lang):
     page.click('.list button')
     assert '@soda' in page.text_content('#dialogTitle')
     assert not page.locator('.records a').count()
+    assert not page.locator('#copyAnimal').count()
     page.click('#close')
     page.click('#lang')
     page.click('#guide')
@@ -269,6 +270,10 @@ def run(browser, folder, width, lang):
     page.click('#demo')
     page.set_input_files('#json',folder/'reef.json')
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
+    page.click('#people')
+    page.locator('.list button').first.click()
+    assert not page.locator('#copyAnimal').count()
+    page.click('#close')
     with page.expect_download() as download:
         page.click('#photo')
     download.value.save_as(folder/'photo.png')
@@ -329,11 +334,32 @@ def run(browser, folder, width, lang):
     page.locator('.list button').first.click()
     assert page.locator('.detail strong').text_content() in ['耳廓狐','Fennec fox']
     assert not page.locator('#pin').count()
+    page.evaluate("""Object.defineProperty(navigator,'clipboard',{
+        value:{writeText:async text=>{window.animalLink=text}}
+    })""")
+    page.click('#copyAnimal')
+    animal_link=page.evaluate('window.animalLink')
+    assert 'author=fin51' in animal_link and 'pin=fin51%7Efennec' in animal_link
     page.click('#close')
     assert not page.locator('#animals').is_visible()
     assert not page.locator('#surprise').is_visible()
     assert not page.locator('#export').is_visible()
     assert page.locator('#viewTitle').is_visible()
+    # A link to the last resident picks the right page at either breakpoint.
+    page.goto(url.split('?')[0]+'?'+animal_link.split('?')[1].replace('author=fin51','author=FiN1'))
+    page.wait_for_selector('#credit strong')
+    assert page.inner_text('#credit strong')=='@fin1'
+    assert page.inner_text('#pageNumber')==('9 / 9' if width>670 else '11 / 11')
+    assert page.locator('#sea [aria-selected=true]').text_content()=='@fin1'
+    assert not page.locator('#sea').evaluate('c=>c===document.activeElement')
+    page.set_viewport_size({'width':390 if width>670 else 1366,'height':900})
+    page.wait_for_function("n=>document.getElementById('pageNumber').textContent===n",
+                           arg='11 / 11' if width>670 else '9 / 9')
+    assert page.inner_text('#credit strong')=='@fin1'
+    page.set_viewport_size({'width':width,'height':900})
+    page.click('#people')
+    assert page.locator('#credit').is_hidden()
+    page.click('#close')
     page.goto(url.split('?')[0]+'?'+query.replace('view=1','view=0'))
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     page.click('#export')

@@ -18,6 +18,8 @@ Hover over a small animal above to see its author and PR numbers, or click it fo
 
 上方是本仓真实作者。悬停小动物可看作者和 PR 编号，点击前往 GitHub 主页。GitHub 把大图作为整张图片显示，点开后能逐只悬停、长按或用键盘选中动物。未关联 GitHub 的作者只显示记录。
 
+[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeReef/?home=1&mode=pulls&author=Enrilefty)　Open the author count, choose a public contributor and use **Copy animal link** to share their place in the scene.
+
 ## Explore the habitats · 逛逛其他场景
 
 These galleries use **fictional** contributors. Try the replay slider to watch the cast grow. The maker includes [10 habitats and 74 animals](docs/zh.md#物种编号).

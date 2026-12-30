@@ -75,6 +75,7 @@
       this.choices = [];
       this.selected = null;
       this.navigating = false;
+      this.featured = null;
       this.visible = true;
       this.last = 0;
       this.frame = null;
@@ -92,6 +93,7 @@
       }).observe(canvas);
       document.addEventListener('visibilitychange', () => this.refresh());
       canvas.addEventListener('focus', () => {
+        this.featured=null;
         this.navigating = canvas.matches(':focus-visible');
         if(this.navigating)this.release();
         this.draw();
@@ -118,6 +120,7 @@
       });
       canvas.addEventListener('pointermove', e => {
         if (e.pointerType === 'touch') return;
+        this.featured=null;
         this.navigating=false;
         const [x,y] = this.point(e);
         this.target = x/this.scene.width-.5;
@@ -135,6 +138,7 @@
       let hold;
       const cancelHold=()=>clearTimeout(hold);
       canvas.addEventListener('pointerdown',e=>{
+        this.featured=null;
         this.preview=false;
         cancelHold();
         if(e.pointerType!=='touch')return;
@@ -154,7 +158,11 @@
       canvas.addEventListener('pointerup',()=>{cancelHold();if(!this.preview)this.scene.held=this.hovered;});
       canvas.addEventListener('pointercancel',()=>{cancelHold();this.release();this.draw();});
       document.addEventListener('pointerdown',e=>{
-        if(e.target!==canvas && this.hovered){this.release();this.draw();}
+        if(e.target!==canvas && (this.hovered||this.featured)){
+          this.featured=null;
+          this.release();
+          this.draw();
+        }
       });
       canvas.addEventListener('contextmenu',e=>{if(this.preview)e.preventDefault();});
       canvas.addEventListener('click', e => {
@@ -175,12 +183,30 @@
       this.scene.held=null;
     }
 
+    // A shared link briefly follows its animal without taking keyboard focus
+    // or holding the animal still. Real pointer and keyboard input take over.
+    reveal(person) {
+      const index=this.choices.indexOf(person);
+      if(index<0)return;
+      this.release();
+      this.choose(index);
+      this.featured=person;
+      this.draw();
+      clearTimeout(this.revealTimer);
+      this.revealTimer=setTimeout(()=>{
+        if(this.featured!==person)return;
+        this.featured=null;
+        this.draw();
+      },8000);
+    }
+
     // Keep accessible options in page order. Animation frames only paint the selection.
     syncChoices() {
       const people = this.scene.fish.filter(f => !f.hidden).map(f => f.person);
       if (this.hovered?.hidden) this.release();
       if (people.length === this.choices.length && people.every((p,i) => p === this.choices[i])) return;
       this.choices = people;
+      if(this.featured && !people.includes(this.featured))this.featured=null;
       this.canvas.replaceChildren(...people.map((person,i) => {
         const option = document.createElement('span');
         option.id = 'swimmer-' + i;
@@ -334,7 +360,7 @@
     draw() {
       const ctx = this.ctx;
       const {width:w,height:h,time:t,fish,crumbs} = this.scene;
-      const current=this.navigating && fish.find(f=>!f.hidden && f.person===this.selected);
+      const current=(this.navigating||this.featured) && fish.find(f=>!f.hidden && f.person===this.selected);
       const active=current || this.hovered;
       this.controls.credit?.(active&&!active.hidden ? active : null);
       if (!this.planes.water || Object.values(this.planes).some(img=>!img.naturalWidth)) return;

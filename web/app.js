@@ -182,7 +182,7 @@
     repage(wasSmall) {
       const before=limit(wasSmall), after=limit();
       if(before===after || state.people.length<=Math.min(before,after))return false;
-      const focused=state.people.indexOf(tank.navigating && tank.selected ? tank.selected : tank.focus);
+      const focused=state.people.indexOf(tank.navigating ? tank.selected : tank.featured || tank.focus);
       state.page=Math.floor((focused>=0 ? focused : state.page*before)/after);
       stage(true);
       museum?.syncVisibility();
@@ -420,11 +420,21 @@
     add(top);
     if(who.local)add(p(tr('local')));
     const profile=core.profile(who,state.source==='demo');
-    if(profile) add(link(tr('profile'),profile,'outline'));
-    if(profile && !state.view) {
-      const picker=button(tr('assigned'),()=>pin(who),'pale','paw');
-      picker.id='pin';
-      add(picker);
+    if(profile) {
+      const links=el('div','actions');
+      links.append(link(tr('profile'),profile,'outline'));
+      if(state.source==='public' && (kind==='pulls'||kind==='commits')) {
+        const url=animalURL(who);
+        const copy=button(tr('copyAnimal'),()=>copyValue(url,copy),'pale','share');
+        copy.id='copyAnimal';
+        links.append(copy);
+      }
+      if(!state.view) {
+        const picker=button(tr('assigned'),()=>pin(who),'pale','paw');
+        picker.id='pin';
+        links.append(picker);
+      }
+      add(links);
     }
     if(who.star) {
       add(p(tr('starInfo')));
@@ -740,6 +750,29 @@
     return base.href;
   }
 
+  function animalURL(who) {
+    const url=new URL(shareURL());
+    if(state.home)url.search='?home=1&mode='+core.kind(state.data);
+    url.searchParams.set('author',who.author);
+    return url.href;
+  }
+
+  // Look the login up in the loaded data. Unknown names never produce an
+  // animal, a profile link, or an additional GitHub request.
+  function revealAuthor() {
+    if(!state.view || state.source!=='public' || !$('feedback').hidden)return;
+    const login=new URLSearchParams(location.search).get('author')?.toLowerCase();
+    if(!login || !(state.data.pulls||state.data.commits))return;
+    const who=state.people.find(p=>core.profile(p) && p.author.toLowerCase()===login);
+    if(!who)return toast(tr('absentAuthor'));
+    const page=Math.floor(state.people.indexOf(who)/limit());
+    if(page!==state.page){
+      state.page=page;
+      stage();
+    }
+    tank.reveal(who);
+  }
+
   async function start() {
     const query=new URLSearchParams(location.search);
     const theme=query.get('theme');
@@ -872,5 +905,5 @@
   const postcard=(...args)=>ReefPostcard({tank,state,download,assets},...args);
   museum=ReefMuseum({ $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,details,close,download,toast,
     stage,roster,pause,postcard,limit });
-  start();
+  start().then(revealAuthor);
 })();
