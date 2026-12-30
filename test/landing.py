@@ -10,6 +10,47 @@ repo = json.loads((root/'reef.config.json').read_text(encoding='utf8'))['repo']
 stamp = '2026-09-04T14:05:00Z'
 
 
+def mixed_input(page):
+    # Inspect the current centers, not a fixed pixel that only works at one size.
+    page.evaluate("""() => {
+        const draw=ReefTank.Tank.prototype.draw;
+        ReefTank.Tank.prototype.draw=function(){window.tankForTest=this;draw.call(this)};
+    }""")
+    sea=page.locator('#sea')
+    page.locator('#expand').focus()
+    page.keyboard.press('Tab')
+    box=sea.bounding_box()
+    points=page.evaluate('tankForTest.scene.fish.map(f=>[f.x,f.y])')
+    xy=[(box['x']+x,box['y']+y) for x,y in points]
+    page.mouse.move(*xy[1])
+    assert page.inner_text('#credit strong')=='@other'
+    assert sea.locator('[aria-selected=true]').text_content()=='@other'
+    page.keyboard.press('Enter')
+    assert page.evaluate('window.destination')=='https://github.com/other'
+    page.keyboard.press('ArrowLeft')
+    assert page.inner_text('#credit strong')=='@ExampleA'
+    assert page.locator('#credit:visible').count()==1
+    page.keyboard.press('Enter')
+    assert page.evaluate('window.destination')=='https://github.com/ExampleA'
+    page.mouse.click(*xy[1])
+    assert page.evaluate('window.destination')=='https://github.com/other'
+    page.mouse.move(0,0)
+
+    # Press and hold is a preview. A subsequent normal tap still opens the profile.
+    page.evaluate('window.destination=null')
+    cdp=page.context.new_cdp_session(page)
+    x,y=xy[0]
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+    page.wait_for_selector('#credit:visible')
+    assert page.inner_text('#credit strong')=='@ExampleA'
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    assert page.evaluate('window.destination') is None
+    assert '#91 #65' in page.inner_text('#credit b')
+    page.touchscreen.tap(*xy[0])
+    assert page.evaluate('window.destination')=='https://github.com/ExampleA'
+    cdp.detach()
+
+
 def run(folder):
     history = {'format':'mergereef/history/1','repo':repo,
                'rows':[[65,1788530700000,'exampleA',0],[91,1788530800000,'exampleA',0]]}
@@ -47,6 +88,8 @@ def run(folder):
                 page.evaluate('window.open=url=>{window.destination=url}')
                 page.keyboard.press('Enter')
                 assert page.evaluate('window.destination.toLowerCase()')=='https://github.com/examplea'
+                if path=='?home=1':
+                    mixed_input(page)
                 page.click('[data-mode=pulls]')
                 assert page.text_content('#stats')=='2 次合并  ·  1 位作者'
                 page.click('#shelf')

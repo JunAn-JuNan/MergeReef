@@ -147,7 +147,7 @@
         hold=setTimeout(()=>{
           if(this.scene.held!==actor)return;
           this.preview=true;
-          this.hovered=actor;
+          this.pointAt(actor);
           this.draw();
         },350);
       });
@@ -178,6 +178,7 @@
     // Keep accessible options in page order. Animation frames only paint the selection.
     syncChoices() {
       const people = this.scene.fish.filter(f => !f.hidden).map(f => f.person);
+      if (this.hovered?.hidden) this.release();
       if (people.length === this.choices.length && people.every((p,i) => p === this.choices[i])) return;
       this.choices = people;
       this.canvas.replaceChildren(...people.map((person,i) => {
@@ -206,11 +207,21 @@
       this.canvas.setAttribute('aria-activedescendant',option.id);
     }
 
+    // Arrow keys, Enter and assistive technology follow the same credit
+    // the visitor is reading, even after switching input devices.
+    pointAt(actor) {
+      this.hovered=actor;
+      this.scene.held=actor;
+      if(actor && actor.person!==this.selected){
+        const index=this.choices.indexOf(actor.person);
+        if(index>=0)this.choose(index);
+      }
+    }
+
     hover() {
       if (!this.pointer) return;
       const [x,y]=this.pointer;
-      this.hovered=this.engine.hit(this.scene,x,y);
-      this.scene.held=this.hovered;
+      this.pointAt(this.engine.hit(this.scene,x,y));
       this.canvas.style.cursor=this.hovered||this.treasure(x,y)?'pointer':'crosshair';
     }
 
