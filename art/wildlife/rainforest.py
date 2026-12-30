@@ -161,5 +161,111 @@ def jaguar(f):
     f.dot(48,h+5,a)
 
 
+def tapir(f):
+    y=31+f.bob
+    h=y+f.nod
+    a,b,c,d='302842','413955','655773','9590ae'
+    f.legs(True,(15,35),y+5,5,5,(a,b,c))
+    f.line(a,3,(11,y-3),(6,y+1),(5,y+5+f.breathe))
+    f.oval(25,y,18,12,b)
+    f.oval(21,y-1,14,13,c)
+    f.line(d,2,(13,y-11),(21,y-14),(31,y-12))
+    f.legs(False,(15,35),y+4,5,5,(a,b,c),a)
+    f.poly('c0bedc',(9,y-4),(12,y-10),(19,y-13),(32,y-11),(29,y+3),
+           (31,y+11),(22,y+12),(18,y+6),(12,y+4))
+    f.poly('fff5df',(9,y-6),(15,y-12),(23,y-14),(32,y-11),(29,y+2),(27,y+8),
+           (20,y+5),(15,y+1),(9,y))
+    f.oval(41,h,12,10,b)
+    f.oval(43,h,11,9,c)
+    for u in (36,44):
+        f.oval(u+f.ear,h-10,4,5,CREAM)
+        f.oval(u+f.ear,h-9,4,5,b)
+        f.oval(u+f.ear,h-9,2,3,'d9878a')
+    f.line(d,2,(43,h-8),(49,h-7),(52,h-4))
+    lift=round((7 if f.idle else 3)*sin(f.t-.2))
+    f.poly(c,(47,h-6),(54,h-2),(59,h+9+lift),(54,h+11+lift),
+           (50,h+7),(45,h+7))
+    f.line(b,2,(46,h+6),(50,h+6),(54,h+11+lift))
+    f.line(d,2,(54,h),(58,h+7+lift))
+    f.oval(56,h+10+lift,3,2,a)
+    f.dot(57,h+9+lift,'ffad9a')
+    f.eye(46,h-1,False,'917491')
+    f.box(40,h+3,4,2,'d98688')
+
+
+def chameleon(f):
+    a,b,c,d='226779','2eaf7c','89d74c','ffeb65'
+    y=39+f.bob
+    f.legs(True,(24,40),y+2,3,3,(a,b,d))
+    # A tightly coiling tail changes radius as the hind foot lands.
+    points=[]
+    for i in range(48):
+        t=i*.19
+        r=(11-8*i/48)*(1+.10*cos(f.t+i*.1))
+        points.append((15+r*cos(t),y-1+r*.84*sin(t)))
+    f.line(a,5,*points)
+    f.line(c,3,*points)
+    f.line(d,1,*points[:32])
+    f.oval(31,y,13,7,b)
+    f.oval(31,y-3,12,8,c)
+    for i in range(6):
+        x=19+i*4
+        v=y-10+abs(30-x)*.36
+        f.poly('00938c',(x,v+2),(x+2,v-4),(x+4,v))
+        f.line(['fa8627','f8cd34','25a892'][(i+int(f.idle and f.i>=8))%3],2,
+               (x+1,v+1),(x+3,y-4),(x+1,y))
+    f.line(d,2,(23,y+2),(29,y+5),(39,y+4))
+    f.legs(False,(24,39),y+3,3,3,(a,b,d),d,True)
+    h=y-5+f.nod
+    f.poly('229dae',(37,h+4),(36,h-12),(40,h-13),(48,h-8),(54,h+2),(52,h+5))
+    f.oval(45,h,9,8,c)
+    f.oval(47,h+3,8,4,d)
+    f.oval(46,h-3,6,6,a)
+    f.oval(46,h-3,5,5,'ffbd25')
+    f.oval(46,h-3,4,4,CREAM)
+    f.eye(47+round(cos(f.t)),h-3+round(sin(f.t)),True)
+    f.line(a,1,(54,h+4),(49,h+5),(45,h+4))
+    if f.idle and 4<=f.i<9:
+        u=55+round(5*sin((f.i-4)*.78))
+        f.line('ef4479',2,(52,h+4),(u,h+2))
+        f.oval(u,h+2,1,1,'ff7993')
+
+
+def hummingbird(f):
+    a,b,c,d='163d66','04767a','13c996','b9f5a8'
+    y=28+f.breathe
+    q=sin(f.t)
+    wing=(18 if not f.idle else 13)*q
+    tip=15+round(7*cos(f.t))
+    f.poly(a,(27,y+1),(28,y-4+wing),(38,y-4+wing),(34,y+2))
+    f.line('6094d9',2,(32,y),(35,y-4+wing))
+    # The two outer tail feathers flare on the upstroke.
+    for i in [0,1]:
+        v=y+9+i*(5+f.breathe)
+        f.poly(a,(28,y+3),(5+i*6,v),(4+i*6,v+4),(21,v-1),(30,y+7))
+        f.line('348fd1',2,(7+i*6,v+1),(24,y+6))
+    f.oval(29,y+1,12,7,b)
+    f.oval(31,y,11,6,c)
+    f.poly(CREAM,(24,y+8),(33,y+1),(42,y-4),(41,y+3),(34,y+8))
+    x=40+f.breathe
+    h=y-6+f.nod
+    f.oval(x,h,8,8,b)
+    f.oval(x,h-2,7,6,c)
+    f.line(d,2,(35,h-6),(40,h-8),(44,h-6))
+    f.poly('b52159',(36,h+3),(46,h+2),(40,h+10),(35,h+7))
+    f.line('ff426b',3,(37,h+5),(44,h+3))
+    f.line(INK,1,(46,h-1),(60,h-5))
+    f.line(a,1,(46,h),(56,h-3))
+    f.eye(x+2,h-1,True)
+    f.line(d,1,(37,h+1),(42,h+2))
+    for i in range(4):
+        u=tip+i*3
+        v=y+wing*(1-i*.14)-3
+        f.poly(a,(33,y+1),(u-4,v),(u+3,v),(31,y+5))
+        f.line('459bcf',2,(u-2,v+1),(31,y+1))
+    f.line('a0edfb',1,(tip+3,y+wing*.8-3),(32,y))
+    f.line(c,3,(24,y+wing*.43),(33,y+1))
+
+
 if __name__ == '__main__':
-    render(jaguar,treefrog,toucan,macaw,morpho)
+    render(jaguar,treefrog,toucan,macaw,morpho,tapir,chameleon,hummingbird)

@@ -28,7 +28,10 @@
       animal('treefrog','红眼树蛙','Red-eyed tree frog','hop',34,1.32,.66),
       animal('toucan','巨嘴鸟','Toucan','fly',26,.79,.91,28,45),
       animal('macaw','绯红金刚鹦鹉','Scarlet macaw','fly',29,.66,1,28,46),
-      animal('morpho','蓝闪蝶','Blue morpho','flutter',14,.59,.64,28,44)
+      animal('morpho','蓝闪蝶','Blue morpho','flutter',14,.59,.64,28,44),
+      animal('tapir','马来貘','Malayan tapir','walk',20,1.13,1.09,52,39),
+      animal('chameleon','豹纹变色龙','Panther chameleon','walk',12,1.5,.86,52,33),
+      animal('hummingbird','红喉蜂鸟','Ruby-throated hummingbird','flutter',10,.36,.71,28,44)
     ],
     savanna: [
       animal('giraffe','长颈鹿','Giraffe','walk',20,1.03,1.26,52,50),
@@ -48,7 +51,7 @@
   const THEMES = [...Object.keys(WATER),...Object.keys(LAND)];
   // Curated draws keep the fictional example varied. Real repositories
   // never depend on these seeds.
-  const EXAMPLES = {desert:4291,rainforest:143,savanna:187,wetland:20};
+  const EXAMPLES = {desert:4291,rainforest:590,savanna:187,wetland:20};
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };
 
