@@ -57,7 +57,7 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 | 水下场景 | 基础组合 | 本地物种额外包含 |
 | --- | --- | --- |
 | `lagoon` 珊瑚浅湾 | `classic` | `mandarin` 五彩麒麟鱼、`idol` 角镰鱼、`dolphin` 宽吻海豚 |
-| `twilight` 落日沉船 | `festival` | — |
+| `twilight` 落日沉船 | `festival` | `parrotfish` 青绿鹦嘴鱼、`lobster` 赤焰龙虾、`sailfish` 蓝旗鱼 |
 | `abyss` 深海晶洞 | `deep` | — |
 | `lotus` 夏日荷塘 | `garden` | — |
 | `ruins` 水下遗迹 | `garden` | — |
