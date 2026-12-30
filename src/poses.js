@@ -30,11 +30,15 @@
     fins:    [9,7, 3, .97, .5, .04, .06],
     claw:    [11,9, 5, 1.32, .8, .06, .07],
     dorsal:  [11,4, 6, 1.55, .1, .04, .09],
+    banner:  [11,4, 9, 1.86, .25, .05, .11],
     body:    [10,7, 0, 1, 0, 0, 0]
   };
 
   function joint(id,x,y) {
     switch (id) {
+      case 'mandarin': return x<5?'tail':y<=4?'dorsal':y>9?'fins':'body';
+      case 'idol': return y<4?'banner':x<5?'tail':y>10?'lowerWing':'body';
+      case 'dolphin': return x<5?'fluke':y>=9 && x>=8 && x<=12?'flipper':'body';
       case 'mochi':
         if (x<5 && y>=4) return 'fluke';
         if (x<=9 && y<=3 || x<=7 && y<=5) return 'gillL';
@@ -115,7 +119,7 @@
 
   function gait(id) {
     if (['dumbo','orchid','ember','bamboo','tux'].includes(id)) return 'pulse';
-    if (['mint','ice','orion','pearl','pistachio','saw'].includes(id)) return 'glide';
+    if (['mint','ice','orion','pearl','pistachio','saw','dolphin','idol'].includes(id)) return 'glide';
     if (['prawn','pumpkin','bubble'].includes(id)) return 'scuttle';
     return 'dart';
   }

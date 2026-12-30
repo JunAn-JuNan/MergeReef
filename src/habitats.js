@@ -8,6 +8,11 @@
   'use strict';
   const WATER = { lagoon:'classic', twilight:'festival', abyss:'deep',
     lotus:'garden', arctic:'polar', ruins:'garden' };
+  // Each water habitat adds its own residents to an existing collection.
+  // An explicit legacy collection keeps the exact original selection.
+  const SPECIAL = {
+    lagoon:['mandarin','idol','dolphin']
+  };
   // Distance per animation cycle (sprite pixels), cycle seconds, visual scale,
   // vertical anchor and visual height. Wing beats and strides are independent.
   const animal = (id,zh,en,gait,stride,cycle,scale,anchor=52,height=46) =>
@@ -57,13 +62,19 @@
   const THEMES = [...Object.keys(WATER),...Object.keys(LAND)];
   // Curated draws keep the fictional example varied. Real repositories
   // never depend on these seeds.
-  const EXAMPLES = {desert:4291,rainforest:590,savanna:1230,wetland:1763};
+  const EXAMPLES = {
+    desert:4291,rainforest:590,savanna:1230,wetland:1763,
+    lagoon:697
+  };
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };
 
   function pool(fish,theme='lagoon',choice='native') {
     if (!THEMES.includes(theme)) throw new core.ReefError('badConfig','theme');
-    if (!wild(theme)) return species.pool(fish,choice==='native' ? WATER[theme] : choice);
+    if (!wild(theme)) {
+      const ids=[...species.POOLS[WATER[theme]],...(SPECIAL[theme]||[])];
+      return species.pool(fish,choice==='native' ? ids : choice);
+    }
     const local = LAND[theme];
     if (choice==='native' || choice==='all') return local;
     if (!Array.isArray(choice) || !choice.length || choice.length>local.length ||
@@ -93,5 +104,5 @@
     return species.pick(available,who.author,seed ? repo+'#'+seed : repo);
   }
 
-  return { WATER, LAND, THEMES, EXAMPLES, wild, pool, check, pick };
+  return { WATER, SPECIAL, LAND, THEMES, EXAMPLES, wild, pool, check, pick };
 });

@@ -32,13 +32,25 @@ test('selection survives sorting and is controlled by the repository preset', ()
   }
 });
 
-test('all 24 animals are covered by curated presets, with explicit IDs for maintainers', () => {
+test('original presets and native water pools cover every species, with explicit IDs for maintainers', () => {
   assert.ok(items.length >= 24);
   const ids = new Set();
   for (const name of Object.keys(species.POOLS)) {
     for (const item of species.pool(items, name)) ids.add(item.id);
   }
   assert.ok(ids.size >= 24);
+  const habitats=require('../src/habitats.js');
+  const extra=new Set();
+  for (const [theme,name] of Object.entries(habitats.WATER)) {
+    const native=habitats.pool(items,theme);
+    const additions=habitats.SPECIAL[theme]||[];
+    assert.deepEqual(native.map(i=>i.id),[...species.POOLS[name],...additions]);
+    for (const id of additions) {
+      assert.ok(!extra.has(id) && !ids.has(id));
+      extra.add(id);
+    }
+  }
+  assert.equal(ids.size+extra.size,items.length);
   assert.equal(species.pool(items, 'all'), items);
   assert.equal(species.pick(species.pool(items, ['tux']), 'anyone').id, 'tux');
   for (const invalid of ['constructor', 'bogus', [], ['tux', 'tux'], ['missing']]) {

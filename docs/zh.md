@@ -54,15 +54,16 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 | `savanna` 金色草原 | `giraffe` 长颈鹿、`elephant` 非洲象、`lion` 狮子、`zebra` 斑马、`roller` 紫胸佛法僧、`rhino` 白犀牛、`ostrich` 鸵鸟、`meerkat` 狐獴 |
 | `wetland` 霞光湿地 | `capybara` 水豚、`otter` 水獭、`mallard` 绿头鸭、`egret` 白鹭、`dragonfly` 红蜻蜓、`swan` 疣鼻天鹅、`beaver` 河狸、`kingfisher` 翠鸟 |
 
-| 水下场景 | 默认组合 |
-| --- | --- |
-| `lagoon` 珊瑚浅湾 | `classic` |
-| `twilight` 落日沉船 | `festival` |
-| `abyss` 深海晶洞 | `deep` |
-| `lotus` 夏日荷塘、`ruins` 水下遗迹 | `garden` |
-| `arctic` 极光冰海 | `polar` |
+| 水下场景 | 基础组合 | 本地物种额外包含 |
+| --- | --- | --- |
+| `lagoon` 珊瑚浅湾 | `classic` | `mandarin` 五彩麒麟鱼、`idol` 角镰鱼、`dolphin` 宽吻海豚 |
+| `twilight` 落日沉船 | `festival` | — |
+| `abyss` 深海晶洞 | `deep` | — |
+| `lotus` 夏日荷塘 | `garden` | — |
+| `ruins` 水下遗迹 | `garden` | — |
+| `arctic` 极光冰海 | `polar` | — |
 
-水下物种共 24 种。对应的像素图和中英文名称都在 [species](../species/) 目录。
+选择「本地物种」会把基础组合与该场景的专属动物放在一起。选经典等具名组合可以保留原搭配。「全部」可跨水下场景选用。以下是基础组合里的 24 种动物，对应的像素图和中英文名称都在 [species](../species/) 目录。
 
 | 类别 | 物种编号 |
 | --- | --- |
