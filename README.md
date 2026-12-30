@@ -20,7 +20,7 @@ Hover over a small animal above to see its author and PR numbers, or click it fo
 
 ## Explore the habitats · 逛逛其他场景
 
-These galleries use **fictional** contributors. Try the replay slider to watch the cast grow. The maker includes [10 habitats and their native animals](docs/zh.md#物种编号).
+These galleries use **fictional** contributors. Try the replay slider to watch the cast grow. The maker includes [10 habitats and 74 animals](docs/zh.md#物种编号).
 
 | [Rainforest · 雾瀑雨林](https://junan-junan.github.io/MergeReef/?theme=rainforest) | [Savanna · 金色草原](https://junan-junan.github.io/MergeReef/?theme=savanna) |
 | --- | --- |

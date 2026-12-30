@@ -49,6 +49,16 @@ test('ambient motion is deterministic, fades at the seam and works in both aspec
   }
 });
 
+test('each water habitat demonstrates its three new species without changing the named base pool',()=>{
+  const core=require('../src/core.js'), data=require('../examples/tidepool.json');
+  for(const theme of Object.keys(hab.WATER)){
+    const native=hab.pool(fish,theme);
+    const cast=core.school(data).map(p=>hab.pick(native,p,data.repo,{seed:hab.EXAMPLES[theme]}).id);
+    assert.equal(hab.SPECIAL[theme].length,3);
+    for(const id of hab.SPECIAL[theme])assert.ok(cast.includes(id),theme+' '+id);
+  }
+});
+
 test('selections stay in their habitat and random draws can be reproduced',()=>{
   for (const theme of hab.THEMES) {
     const animals=hab.pool(fish,theme);

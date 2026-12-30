@@ -31,11 +31,15 @@
     claw:    [11,9, 5, 1.32, .8, .06, .07],
     dorsal:  [11,4, 6, 1.55, .1, .04, .09],
     banner:  [11,4, 9, 1.86, .25, .05, .11],
+    angelL:  [7,7, 21, .87, .25, .14, .15],
+    angelR:  [13,7,-21,.87, .31, .14, .15],
     body:    [10,7, 0, 1, 0, 0, 0]
   };
 
   function joint(id,x,y) {
     switch (id) {
+      case 'narwhal': case 'beluga': return x<5?'fluke':y>=10 && x>=7 && x<15?'flipper':'body';
+      case 'seaangel': return x<7?'angelL':x>12?'angelR':y>9?'tendril':'body';
       case 'oarfish': return x<8?'streamer':y<4?'banner':y>8?'fins':'body';
       case 'cuttlefish': return x>=16 && y>6?'fringeR':y<=3?'wing':y>8?'lowerWing':'body';
       case 'seadragon': return y>8?'coil':x<6?'gillL':y<3?'antenna':'body';
@@ -130,15 +134,11 @@
   }
 
   function gait(id) {
-    if (['cuttlefish','seadragon'].includes(id)) return 'pulse';
-    if (['oarfish'].includes(id)) return 'glide';
-    if (['goldfish'].includes(id)) return 'glide';
-    if (['nautilus','vampire'].includes(id)) return 'pulse';
-    if (['barreleye'].includes(id)) return 'glide';
-    if (['lobster'].includes(id)) return 'scuttle';
-    if (['dumbo','orchid','ember','bamboo','tux'].includes(id)) return 'pulse';
-    if (['mint','ice','orion','pearl','pistachio','saw','dolphin','idol'].includes(id)) return 'glide';
-    if (['prawn','pumpkin','bubble'].includes(id)) return 'scuttle';
+    if (['dumbo','orchid','ember','bamboo','tux','seaangel','cuttlefish','seadragon',
+      'nautilus','vampire'].includes(id)) return 'pulse';
+    if (['mint','ice','orion','pearl','pistachio','saw','dolphin','idol','narwhal',
+      'beluga','oarfish','goldfish','barreleye'].includes(id)) return 'glide';
+    if (['prawn','pumpkin','bubble','lobster'].includes(id)) return 'scuttle';
     return 'dart';
   }
 
