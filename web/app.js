@@ -66,6 +66,27 @@
   };
   const pool = () => habitat.pool(assets.animals,state.theme,state.pool);
   const creature = person => habitat.pick(pool(),person,state.data.repo,state);
+  // Animate just the inspected sprite. The static artwork stays in place
+  // for reduced motion and for the other tiles in a long species list.
+  function decorateAnimal(b,item){
+    const tile=el('span','tile');
+    tile.append(art(item));
+    b.prepend(tile);
+    const preview=()=>{
+      if(tile.children.length>1 || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      const sprite=new Image();
+      sprite.alt='';
+      sprite.src='data:image/svg+xml,'+encodeURIComponent(card.portrait(item,assets.atlases));
+      tile.append(sprite);
+    };
+    const reset=()=>{
+      if(!b.matches(':hover,:focus'))tile.querySelector('img')?.remove();
+    };
+    b.addEventListener('pointerenter',preview);
+    b.addEventListener('focus',preview);
+    b.addEventListener('pointerleave',reset);
+    b.addEventListener('blur',reset);
+  }
   const personName = who => (who.local || who.star ? '' : '@')+who.author;
   const repoURL = () => 'https://github.com/'+state.data.repo;
   const project = 'https://github.com/JunAn-JuNan/MergeReef';
@@ -449,7 +470,7 @@
     for (const item of pool()) {
       const b=button(item.name[state.lang],()=>choose(item.id));
       b.dataset.id=item.id;
-      b.prepend(art(item));
+      decorateAnimal(b,item);
       on(b,original!==undefined&&state.assign[original]===item.id);
       grid.append(b);
     }
@@ -478,11 +499,46 @@
 
   function animals() {
     const all=habitat.pool(assets.animals,state.theme,'all');
+    const native=habitat.pool(assets.animals,state.theme);
+    const special=habitat.SPECIAL[state.theme]||[];
+    const local=new Set(native.map(o=>o.id));
+    const ordered=[...native.filter(o=>special.includes(o.id)),
+      ...native.filter(o=>!special.includes(o.id)),...all.filter(o=>!local.has(o.id))];
     const wild=habitat.wild(state.theme);
     dialog(tr(state.theme)+' · '+all.length,true);
     let selected=new Set(pool().map(o=>o.id)), choice=state.pool;
     const presets=el('div','choice'), grid=el('div','gallery');
-    const actions=el('div','actions');
+    const actions=el('div','actions animalActions');
+    const filter=el('div','animalFilter');
+    const search=el('input','field');
+    search.type='search';
+    search.placeholder=tr('findAnimal');
+    search.setAttribute('aria-label',search.placeholder);
+    search.id='findAnimal';
+    const empty=p(tr('noAnimal'));
+    empty.setAttribute('role','status');
+    let previous;
+    const one=button(tr('oneAnimal'),()=>{
+      single=!single;
+      on(one,single);
+      if(single) {
+        previous={choice,selected:new Set(selected)};
+        if(selected.size!==1){selected.clear();choice=null;}
+      } else if(!selected.size)({choice,selected}=previous);
+      update();
+    },'pale');
+    one.id='oneAnimal';
+    let single=false;
+    on(one,single);
+    filter.append(search,one);
+    search.oninput=()=>{
+      const q=search.value.trim().toLowerCase();
+      for(const [i,item] of ordered.entries()){
+        grid.children[i].hidden=![item.name.en,item.name.zh,item.id].some(s=>s.toLowerCase().includes(q));
+      }
+      empty.hidden=Boolean(grid.querySelector('button:not([hidden])'));
+    };
+    empty.hidden=true;
     const commit=(draw=false)=>{
       if(!selected.size)return;
       state.pool=choice||[...selected];
@@ -496,35 +552,47 @@
     draw.id='shuffle';
     function update(){
       for (const b of grid.children)on(b,selected.has(b.dataset.id));
-      for (const b of presets.children)on(b,choice===b.dataset.pool);
+      for (const b of presets.children)on(b,b.dataset.pool==='special'
+        ? selected.size===special.length && special.every(id=>selected.has(id))
+        : choice===b.dataset.pool);
       apply.disabled=!selected.size;
       draw.disabled=selected.size<2;
+      draw.hidden=single;
       apply.textContent=selected.size?tr('apply')+' · '+selected.size:tr('choose');
     }
-    for (const name of wild?['native']:['native','all',...Object.keys(species.POOLS)]) {
+    for (const name of wild?['native']:['native','special','all',...Object.keys(species.POOLS)]) {
       const b=button(tr(name),()=>{
-        choice=name;
-        selected=new Set(habitat.pool(assets.animals,state.theme,name).map(o=>o.id));
+        single=false;
+        on(one,false);
+        search.value='';
+        search.oninput();
+        choice=name==='special'?[...special]:name;
+        selected=new Set(habitat.pool(assets.animals,state.theme,choice).map(o=>o.id));
         update();
       });
       b.dataset.pool=name;
       presets.append(b);
     }
-    for(const item of all) {
+    for(const item of ordered) {
       const b=button(item.name[state.lang],()=>{
         choice=null;
-        if(selected.has(item.id))selected.delete(item.id);else selected.add(item.id);
+        if(single)selected=new Set([item.id]);
+        else if(selected.has(item.id))selected.delete(item.id);else selected.add(item.id);
         update();
       });
-      b.prepend(art(item));
+      decorateAnimal(b,item);
       b.dataset.id=item.id;
+      if(special.includes(item.id)){
+        b.classList.add('special');
+        b.setAttribute('aria-label',item.name[state.lang]+' · '+tr('special'));
+      }
       b.title=item.id + (item.artist ? ' · @'+item.artist:'');
       grid.append(b);
     }
     actions.append(apply,draw,button(tr('clear'),()=>{
       selected.clear();choice=null;update();
     },'pale'));
-    add(p(tr('animalHelp')),presets,grid,actions);
+    add(p(tr('animalHelp')),presets,filter,grid,empty,actions);
     if(state.source!=='demo')add(el('h3','',tr('pinned')+' · '+Object.keys(state.assign).length),
       p(tr('pinGuide')),button(tr('profiles'),roster,'outline','users'));
     update();

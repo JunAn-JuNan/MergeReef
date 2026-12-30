@@ -205,9 +205,28 @@ def run(browser, folder, width, lang):
         assert page.locator(f'[data-mode="{mode}"]').get_attribute('aria-pressed')=='true'
     page.click('#animals')
     assert page.locator('.gallery button').count() >= 24
+    page.click('[data-pool="special"]')
+    assert page.locator('.gallery button[aria-pressed=true]').count()==3
+    assert page.locator('.gallery button.special').count()==3
+    page.click('#oneAnimal')
+    assert page.locator('.animalActions .primary').is_disabled()
+    page.click('#oneAnimal')
+    assert page.locator('.gallery button[aria-pressed=true]').count()==3
+    page.click('#oneAnimal')
+    for q in ['DOLPHIN','宽吻海豚','dolphin']:
+        page.fill('#findAnimal',q)
+        assert page.locator('.gallery button:visible').count()==1
+        assert page.locator('.gallery button:visible').get_attribute('data-id')=='dolphin'
+    page.locator('.gallery button:visible').focus()
+    assert page.locator('.gallery .tile img:visible').count()==1
+    page.keyboard.press('Enter')
+    assert page.locator('.gallery button[aria-pressed=true]').count()==1
+    page.click('.animalActions .primary')
+    assert page.text_content('#animalCount')=='1'
+    page.click('#animals')
     page.click('[data-pool="polar"]')
     page.click('#dialog .primary')
-    assert page.text_content('#animalCount')=='8'
+    assert int(page.text_content('#animalCount'))==page.evaluate('ReefSpecies.POOLS.polar.length')
     page.click('#people')
     page.fill('input[type="search"]','soda')
     page.click('.list button')
