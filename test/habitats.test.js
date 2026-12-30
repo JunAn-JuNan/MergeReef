@@ -25,6 +25,14 @@ test('each native wildlife species has its own two-row, sixteen-frame atlas',()=
   assert.equal(names.size,Object.values(hab.LAND).flat().length);
 });
 
+test('a README portrait filename identifies a single species across all habitats',()=>{
+  const aquatic=new Set(fish.map(item=>item.id));
+  for(const item of Object.values(hab.LAND).flat()){
+    assert.ok(!aquatic.has(item.id),
+      'Choose a different aquatic ID. '+item.id+' is already a wildlife atlas.');
+  }
+});
+
 test('the complete fictional roster shows all eight native species per land habitat',()=>{
   const core=require('../src/core.js'), data=require('../examples/tidepool.json');
   const who=core.school(data);

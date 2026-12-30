@@ -1,6 +1,14 @@
 # Working on MergeWild
 
-Run `npm test` and `npm run build` with Node.js 20+. Open `out/site/index.html` and check a desktop and phone layout. The example repository is fictional and works offline.
+Run `npm test` and `npm run build` with Node.js 20+. Open `out/site/index.html` directly and check both desktop and phone layouts. The bundled authors are fictional.
+
+## Your first animal
+
+1. Pick a task in [open issues](https://github.com/JunAn-JuNan/MergeReef/issues) or suggest a species. Check the [existing IDs](docs/zh.md#物种编号) across land and water. The README stores portraits by ID, so the wetland otter (`otter`) and the proposed sea otter (`seaotter`) need different names.
+2. Copy a nearby species file, change the filename and `id` together and draw your own sprite. Register the ID in its pool, then run `node scripts/catalog.js` to check the file format.
+3. Run `npm run build` and open **Animals** in the maker. Search by ID and choose **Just one** to see your animal in motion. Try it against two backgrounds and include a preview with your PR. For a Chinese and English name, use `name.zh` and `name.en`.
+
+第一次画动物可以从[开放任务](https://github.com/JunAn-JuNan/MergeReef/issues)开始。先查[物种编号](docs/zh.md#物种编号)，避免水下、湿地和陆地动物重名。构建后在「动物」里按编号搜索，点「只用一种」预览动作。欢迎附上一张预览图和复现步骤。
 
 ## Adding art
 
@@ -20,6 +28,6 @@ node scripts/export.js --from examples/tidepool.json --theme desert --animals fe
 1. Include a screenshot or a precise reproduction case. Check the reduced-motion frame, name on hover and linked vs. unlinked author behavior.
 2. Keep external images, trackers, arbitrary SVG, tokens and personal snapshots out of the bundle. Only submit artwork that you can license under MIT.
 3. Run `npm test`. If the checked-in demo art changes, rebuild with `node scripts/gallery.js` and review the diff. The owner maintains the real repository snapshot separately.
-4. For browser checks install Pillow, Playwright and its Chromium build. Run `npm run build`, then `python test/browser.py` and `python test/image.py`.
+4. For browser checks install Pillow, Playwright and its Chromium build. Run `npm run build`, then `python test/browser.py`, `python test/landing.py` and `python test/image.py`.
 
 中文交流也欢迎。改动物时请附上预览和复现命令。只提交原创或有权以 MIT 授权的素材，示例请使用仓库内的虚构数据。

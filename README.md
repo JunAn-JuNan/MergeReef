@@ -79,6 +79,8 @@ Try moving the replay slider to the start and tabbing back to the reef. Only ani
 
 ## Artwork and development
 
+[Draw a pixel animal · 画一只新动物](CONTRIBUTING.md#your-first-animal)　·　[Open tasks · 领取任务](https://github.com/JunAn-JuNan/MergeReef/issues)
+
 [Animal IDs and owner options](docs/zh.md#物种编号) · [Art sources](art/) · [Contribution guide](CONTRIBUTING.md)
 
 ```sh
