@@ -41,6 +41,33 @@ test('feeding is bounded, temporary and attracts fish', () => {
   assert.equal(scene.crumbs.length,0);
 });
 
+test('food fans out into reachable portions, including taps at the waterline and floor',()=>{
+  for(const [width,height] of [[288,308],[360,342],[960,408],[1184,504]]){
+    for(const [x,y] of [[0,0],[.5,.4],[1,1]]){
+      const fish=motion.layout(people,width,height);
+      const scene={width,height,fish,time:0,crumbs:[]};
+      fish[0].hidden=true;
+      motion.drop(scene,width*x,height*y);
+      const group=fish.filter(f=>f.interest);
+      assert.equal(group.length,5);
+      assert.ok(!fish[0].interest);
+      for(const f of group){
+        const a=f.interest;
+        assert.equal(a.x,x*width);
+        assert.equal(a.y,y*height);
+        assert.ok(a.toX>0 && a.toX<width && a.toY>0 && a.toY<height);
+        for(const g of group.filter(other=>other!==f)){
+          const b=g.interest;
+          assert.ok(Math.hypot((a.toX-b.toX)/10,(a.toY-b.toY)/7)>(f.size+g.size)*.76);
+        }
+      }
+      for(let i=0;i<170;i++)motion.tick(scene,1/30);
+      assert.ok(group.every(f=>f.ateAt>=.35 && !f.interest));
+      assert.equal(scene.crumbs.length,0);
+    }
+  }
+});
+
 test('lower patrols pass in front of tall scenery and stay reachable at both densities',()=>{
   for(const [width,height,cap] of [[288,334,12],[360,342,12],[960,408,24],[1140,468,24]]){
     const fish=motion.layout(people.concat(people).slice(0,cap),width,height);
