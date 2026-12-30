@@ -16,10 +16,12 @@
     const demo=options.demo || data.demo===true;
     const available=habitats.pool(items,theme,pool);
     const people=core.school(data,bots);
-    if(data.commits && archive)history.withMerges(people,data.repo,archive);
-    // Include merged authors with no matching commit in the latest sample.
+    // The twelve most recent *people* may span more than 1,000 merges.
+    // Use the same public author index as the published roster.
     const merged=data.commits && archive?.repo.toLowerCase()===data.repo.toLowerCase()
-      ? core.school(history.asSample(archive,10),bots) : [];
+      ? Array.from(history.byAuthor(archive).values()).slice(0,12).map(({author,rows})=>({
+          author,entries:rows.map(([number])=>({number})).reverse()
+        })) : [];
     const cast=merged.length ? merged : people;
     const portraits=demo ? [] : cast.filter(p=>core.profile(p)).slice(0,12);
     const files={},targets=[];

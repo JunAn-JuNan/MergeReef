@@ -81,12 +81,31 @@
     return people;
   }
 
-  function asSample(archive,pages=1) {
-    const recent=archive.rows.filter(r=>r[2]).slice(-pages*100);
+  function human(row) {
+    return row[2] && !row[3] && !/\[bot\]$/i.test(row[2]);
+  }
+
+  function asSample(archive,pages=1,includeBots=true) {
+    const recent=archive.rows.filter(r=>includeBots?r[2]:human(r)).slice(-pages*100);
     return core.snapshot(archive.repo,recent.map(([number,at,author,bot])=>({
       number,author,bot:!!bot,mergedAt:new Date(at).toISOString()
     })));
   }
 
-  return { SLOTS, VERSION, GIFTS, place, gift, pack, open, fromSample, withMerges, asSample };
+  // Index only public human logins. Each list holds references to the original
+  // chronological rows, so opening one resident does not clone the archive.
+  function byAuthor(archive) {
+    const authors=new Map();
+    for(let i=archive.rows.length-1;i>=0;i--){
+      const row=archive.rows[i], login=row[2];
+      if(!human(row))continue;
+      const key=login.toLowerCase();
+      if(!authors.has(key))authors.set(key,{repo:archive.repo,author:login,rows:[]});
+      authors.get(key).rows.push(row);
+    }
+    for(const who of authors.values())who.rows.reverse();
+    return authors;
+  }
+
+  return { SLOTS, VERSION, GIFTS, place, gift, pack, open, fromSample, withMerges, asSample, byAuthor };
 });

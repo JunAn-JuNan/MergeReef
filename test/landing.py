@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
@@ -49,6 +50,89 @@ def mixed_input(page):
     page.touchscreen.tap(*xy[0])
     assert page.evaluate('window.destination')=='https://github.com/ExampleA'
     cdp.detach()
+
+
+def published_roster(browser, folder, width):
+    # One old account, a recent namesake with a local Git signature, an
+    # unlinked author and two types of bot. No extra request may be made.
+    old='early-contributor-'+'x'*21
+    rows=[[n,1788530700000+n*1000,'user'+str(n),0] for n in range(1,110)]
+    rows[0][2]=old
+    rows[1][2]='user109'
+    rows[2][2]=None
+    rows[3][2]='test-bot'
+    rows[3][3]=1
+    rows[4][2]='test[bot]'
+    rows[5][2]='48'
+    rows[-1][2]='USER109'
+    history={'format':'mergereef/history/1','repo':repo,'rows':rows}
+    commits={'format':'mergereef/commits/1','repo':repo,'commits':[
+        {'sha':'a'*40,'author':old,'local':True,'committedAt':stamp},
+        {'sha':'f'*40,'author':'user109','committedAt':stamp}]}
+    (folder/'archive.json').write_text(json.dumps(history))
+    (folder/'commits.json').write_text(json.dumps([{'visibility':'public','data':commits}]))
+    subprocess.run(['node','-e',"""const out=process.argv[1];
+        require('./scripts/build.js').build({out,archive:out+'/archive.json',samples:out+'/commits.json'})""",
+        str(folder)],cwd=root,check=True)
+    url=(folder/'index.html').as_uri()
+    page=browser.new_page(viewport={'width':width,'height':900},
+                          locale='zh-CN' if width!=390 else 'en-US',reduced_motion='reduce')
+    page.set_default_timeout(5000)
+    errors=[]; calls=[]
+    page.on('pageerror',lambda error:errors.append(str(error)))
+    page.route('https://**/*',lambda r:(calls.append(r.request.url),r.abort()))
+    page.goto(url+'?home=1')
+    page.click('#people')
+    search=page.locator('#dialog input[type=search]')
+    search.fill('#2')
+    assert page.locator('.list button').all_text_contents()==['@user109']
+    search.fill('@'+old)
+    assert not page.locator('.list button').count()
+    page.click('#allAuthors')
+    cards=page.locator('.list .residentLink')
+    assert '105' in page.inner_text('#allAuthors')
+    assert cards.count()==1 and old in cards.first.inner_text()
+    href=cards.first.get_attribute('href')
+    assert 'archive=1' in href and 'mode=pulls' in href
+    assert page.locator('#dialog').evaluate('el=>el.scrollWidth<=el.clientWidth')
+    search.fill('@48')
+    assert cards.count()==1 and '@48' in cards.first.inner_text()
+    search.fill('#48')
+    assert cards.count()==1 and '@user48' in cards.first.inner_text()
+    search.fill('bot')
+    assert not cards.count()
+    search.fill('')
+    assert cards.count()==60
+    page.click('#dialogBody > button.pale')
+    assert cards.count()==105
+    recent=cards.first.get_attribute('href')
+    page.goto(url+'?'+urlsplit(recent).query)
+    assert page.inner_text('#credit strong')=='@USER109'
+    assert '#109 #2' in page.inner_text('#credit b')
+    assert '@USER109' in page.inner_text('#note')
+    page.click('#note a')
+    assert page.locator('#note a').count()==0 and '100' in page.inner_text('#stats')
+    for path in ['?'+urlsplit(href).query,'?home=1&mode=pulls&author='+old,'?home=1&author='+old]:
+        page.goto(url+path)
+        assert page.inner_text('#credit strong')=='@'+old
+        assert '#1' in page.inner_text('#credit b')
+        assert page.locator('#sea [role=option]').count()==1
+        assert page.evaluate('document.body.scrollWidth<=innerWidth')
+        assert page.locator('#credit').evaluate('c=>c.scrollWidth<=c.clientWidth')
+        assert page.locator('#animals').is_hidden()
+        page.evaluate('window.open=href=>{window.destination=href}')
+        page.locator('#expand').focus()
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        assert page.evaluate('window.destination')=='https://github.com/'+old
+    page.goto(url+'?home=1&author=test-bot')
+    assert page.locator('#credit').is_hidden() and page.locator('#note a').count()==0
+    page.goto(url+'?demo=1')
+    page.click('#people')
+    assert not page.locator('#allAuthors').count()
+    assert not errors and not calls,(errors,calls)
+    page.close()
+    print(width,'full PR roster, recent view, numeric users and old authors OK')
 
 
 def run(folder):
@@ -113,6 +197,8 @@ def run(folder):
             assert not calls and not errors,(calls,errors)
             print(width,'offline PR credits + commit cast OK')
             page.close()
+        for width in [1366,390,320]:
+            published_roster(browser,folder,width)
         browser.close()
 
 

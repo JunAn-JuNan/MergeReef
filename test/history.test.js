@@ -34,6 +34,24 @@ test('deleted users keep a place and the archive omits titles or bodies', () => 
   assert.throws(()=>history.open({...a,rows:[a.rows[0],a.rows[0]]}));
 });
 
+test('published residents survive the sample limit without adding bots or deleted authors',()=>{
+  const old={...pr(1),author:{login:'Old'}};
+  const archive=history.pack(repo,[old,...Array.from({length:1001},(_,i)=>pr(i+2)),
+    {...pr(1003),author:{login:'Puff-2'}},{...pr(1004),author:null},
+    {...pr(1005),author:{login:'helper[bot]'}},{...pr(1006),author:{login:'app',__typename:'Bot'}}]);
+  const authors=history.byAuthor(archive);
+  assert.equal(authors.size,1002);
+  assert.equal(authors.values().next().value.author,'Puff-2');
+  assert.equal(authors.get('old').rows[0],archive.rows[0]);
+  assert.equal(history.asSample(archive,10).pulls.some(r=>r.author==='Old'),false);
+  const people=history.asSample(archive,1,false).pulls;
+  assert.equal(people.length,100);
+  assert.ok(people.every(row=>!row.bot));
+  assert.deepEqual(history.asSample(authors.get('old')).pulls.map(r=>r.number),[1]);
+  assert.deepEqual(history.asSample(authors.get('puff-2')).pulls.map(r=>r.number),[1003,2]);
+  assert.equal(history.open(archive).rows.length,1006);
+});
+
 test('1,000 PRs and 10,000 PRs fit with no duplicate addresses, at most 12 per shelf', () => {
   for (const n of [1000,10000]) {
     const a = history.pack(repo,Array.from({length:n},(_,i)=>pr(i+1)));

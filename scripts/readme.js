@@ -15,7 +15,7 @@ const owner=require('../src/config.js').parse(require('../reef.config.json'),ani
 const archive=JSON.parse(read('out/own-history.json'));
 if(history.open(archive).repo!==owner.repo || !['auto','commits','pulls'].includes(owner.mode))
   throw new Error('Expected this repository’s merge history and an author mode.');
-const pulls=history.asSample(archive,owner.pages);
+const pulls=history.asSample(archive,owner.pages,owner.bots);
 const hasPulls=core.school(pulls,owner.bots).length>0;
 const useCommits=owner.mode==='commits'||(owner.mode==='auto'&&!hasPulls);
 const data=useCommits ? samples(JSON.parse(read('out/public-samples.json'))).find(d=>d.repo===owner.repo) : pulls;

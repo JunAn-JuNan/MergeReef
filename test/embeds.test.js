@@ -45,6 +45,16 @@ test('a full archive can credit a PR author outside the commit sample',()=>{
   assert.equal(create(commits,catalog,{theme:'lagoon',archive:{...archive,repo:'a/c'}},url).linked.length,1);
 });
 
+test('recent portraits count the whole archive even after 1,000 merges by one author',()=>{
+  const archive=history.pack(repo,Array.from({length:1002},(_,i)=>({
+    number:i+1,author:{login:i?'new':'early'},mergedAt
+  })));
+  const commits=core.commitSnapshot(repo,[{author:'new',sha:'e'.repeat(40),committedAt:mergedAt}]);
+  const output=create(commits,catalog,{theme:'lagoon',archive},url);
+  assert.deepEqual(output.targets.map(target=>target.title),
+    ['@new · PR #1002 #1001 #1000 +998','@early · PR #1']);
+});
+
 test('the fiction label survives JSON, README and standalone SVG export',()=>{
   const example=core.parseFile(JSON.stringify(require('../examples/tidepool.json')));
   assert.equal(example.demo,true);

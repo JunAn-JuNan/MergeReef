@@ -228,6 +228,16 @@
       kind==='stars'?tr('aggregate'):source==='public'&&!meta.published ? tr('checked')+' '+unit(meta.scanned,kind==='pulls'?'closed':kind)+(state.lang==='zh'?'。':'. '):'',
       meta.hasMore?tr('partial'):''
     ].filter(Boolean).join(' ');
+    if(meta.archiveTotal) {
+      const recent=new URL(location.href);
+      recent.searchParams.delete('author');
+      recent.searchParams.delete('archive');
+      const back=el('a','mini',tr('recent'));
+      back.href=recent.href;
+      const sample=meta.archiveTotal>num?' · '+tr('latest')+' '+fmt(num):'';
+      $('note').replaceChildren(tr('inArchive')+' · @'+people[0].author+' · '+
+        unit(meta.archiveTotal,'pulls')+sample+'　',back);
+    }
     const pages=Math.ceil(people.length/MAX);
     $('pageControls').hidden=pages<2;
     $('pageNumber').textContent=page+1+' / '+pages;
@@ -318,8 +328,8 @@
   function publishedPulls(repo,settings) {
     if(!assets.archive?.rows.length || repo.toLowerCase()!==assets.archive.repo.toLowerCase())return false;
     const pages=settings.pages??state.pages;
-    const data=ReefHistory.asSample(assets.archive,pages);
-    if(!core.school(data,settings.bots??state.bots).length)return false;
+    const data=ReefHistory.asSample(assets.archive,pages,settings.bots??state.bots);
+    if(!data.pulls.length)return false;
     cancel();
     $('repo').value=data.repo;
     setData(data,'public',{published:true,hasMore:assets.archive.rows.length>pages*100},settings);
@@ -374,6 +384,13 @@
     stage();
   }
 
+  let authorIndex;
+  function publishedAuthors() {
+    if(!state.meta.published || state.source!=='public' || !assets.archive?.rows.length ||
+      assets.archive.repo.toLowerCase()!==state.data.repo.toLowerCase())return null;
+    return authorIndex??=ReefHistory.byAuthor(assets.archive);
+  }
+
   function roster() {
     dialog(tr('profiles'),true);
     const search=el('input','field');
@@ -382,24 +399,66 @@
     search.setAttribute('aria-label',tr('find'));
     const list=el('div','list');
     const more=button(tr('loadMore'),()=>{size+=60;draw();},'pale');
-    let size=60;
+    let size=60,full=false;
+    const authors=publishedAuthors();
+    if(authors?.size){
+      const tabs=el('div','choice');
+      const current=button(tr('inScene'),()=>switchList(false));
+      const all=button(tr('allAuthors')+' · '+fmt(authors.size),()=>switchList(true));
+      all.id='allAuthors';
+      const hint=p(tr('archivedHint'));
+      function switchList(value) {
+        full=value;
+        on(current,!full);
+        on(all,full);
+        hint.hidden=!full;
+        size=60;
+        draw();
+      }
+      on(current,true);
+      on(all,false);
+      hint.hidden=true;
+      tabs.append(current,all);
+      add(tabs,hint);
+    }
     function draw() {
       list.replaceChildren();
-      const q=search.value.trim().replace(/^[@#]/,'').toLowerCase();
-      const found=state.people.filter(who=>who.author.toLowerCase().includes(q) ||
-        who.entries.some(entry=>String(entry.number||entry.sha||entry.fork).toLowerCase().includes(q)));
-      for (const who of found.slice(0,size)){
-        const b=button('',()=>{
+      const input=search.value.trim().toLowerCase();
+      const q=input.replace(/^[@#]/,'');
+      function matches(who){
+        if(input.startsWith('@'))return !who.local && who.author.toLowerCase()===q;
+        if(input.startsWith('#')){
+          if(!/^\d+$/.test(q))return false;
+          const n=Number(q);
+          return full?who.rows.some(row=>row[0]===n):
+            who.entries.some(r=>r.number===n)||who.merges?.some(r=>r.number===n);
+        }
+        if(who.author.toLowerCase().includes(q))return true;
+        return full?who.rows.some(row=>String(row[0]).includes(q)):
+          who.entries.some(r=>String(r.number||r.sha||r.fork).toLowerCase().includes(q)) ||
+          who.merges?.some(r=>String(r.number).includes(q));
+      }
+      let count=0;
+      for (const who of full?authors.values():state.people){
+        if(!matches(who))continue;
+        if(++count>size)break;
+        const b=full?link('',animalURL(who,'pulls'),'residentLink'):button('',()=>{
           state.page=Math.floor(state.people.indexOf(who)/limit());
           stage();
           details(who);
         });
         b.title=personName(who);
-        b.append(art(creature(who)),el('span','',personName(who)));
+        const name=el('span','',personName(who));
+        if(full) {
+          const total=unit(who.rows.length,'pulls');
+          b.title+=' · '+total;
+          name.append(el('small','',total+' ↗'));
+        }
+        b.append(art(creature(who)),name);
         list.append(b);
       }
-      if(!found.length)list.append(p(tr('emptySearch')));
-      more.hidden=found.length<=size;
+      if(!count)list.append(p(tr('emptySearch')));
+      more.hidden=count<=size;
     }
     search.oninput=()=>{size=60;draw();};
     add(search,list,more);
@@ -726,12 +785,16 @@
 
   // Keep share links small. Local files, arbitrary author names and raw titles
   // never enter the URL. Only a validated public slug can cause a request.
-  function shareURL() {
+  function shareURL(extraAuthor) {
     if(state.source==='file'||state.meta.imported)return null;
     const base=new URL('https://junan-junan.github.io/MergeReef/');
     if(location.protocol==='https:' && !location.search.includes('preview=')) {
       base.host=location.host;
       base.pathname=location.pathname;
+    }
+    if(state.home && extraAuthor) {
+      base.searchParams.set('home','1');
+      return base.href;
     }
     if(state.source==='public')base.searchParams.set('repo',state.data.repo);
     base.searchParams.set('view','1');
@@ -742,6 +805,7 @@
     if(state.pages>1)base.searchParams.set('pages',String(state.pages));
     if(state.source==='public'){
       const visible=new Set(state.people.filter(who=>core.profile(who)).map(who=>who.author.toLowerCase()));
+      if(extraAuthor)visible.add(extraAuthor.toLowerCase());
       for(const [who,id] of Object.entries(state.assign)) {
         if(visible.has(who.toLowerCase())) base.searchParams.append('pin',who+'~'+id);
       }
@@ -750,10 +814,11 @@
     return base.href;
   }
 
-  function animalURL(who) {
-    const url=new URL(shareURL());
-    if(state.home)url.search='?home=1&mode='+core.kind(state.data);
+  function animalURL(who,mode=core.kind(state.data)) {
+    const url=new URL(shareURL(who.author));
+    url.searchParams.set('mode',mode);
     url.searchParams.set('author',who.author);
+    if(who.rows || state.meta.archiveTotal)url.searchParams.set('archive','1');
     return url.href;
   }
 
@@ -761,9 +826,18 @@
   // animal, a profile link, or an additional GitHub request.
   function revealAuthor() {
     if(!state.view || state.source!=='public' || !$('feedback').hidden)return;
-    const login=new URLSearchParams(location.search).get('author')?.toLowerCase();
+    const query=new URLSearchParams(location.search);
+    const login=query.get('author')?.toLowerCase();
     if(!login || !(state.data.pulls||state.data.commits))return;
-    const who=state.people.find(p=>core.profile(p) && p.author.toLowerCase()===login);
+    let who=state.people.find(p=>core.profile(p) && p.author.toLowerCase()===login);
+    if(!who || query.get('archive')==='1') {
+      const archived=publishedAuthors()?.get(login);
+      if(archived) {
+        const data=ReefHistory.asSample(archived,state.pages);
+        setData(data,'public',{published:true,archiveTotal:archived.rows.length});
+        who=state.people[0];
+      }
+    }
     if(!who)return toast(tr('absentAuthor'));
     const page=Math.floor(state.people.indexOf(who)/limit());
     if(page!==state.page){
