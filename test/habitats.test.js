@@ -12,7 +12,7 @@ test('each native wildlife species has its own two-row, sixteen-frame atlas',()=
   assert.equal(hab.THEMES.length,10);
   for(const theme of Object.keys(hab.LAND)){
     const animals=hab.pool(fish,theme);
-    assert.ok(animals.length>=(theme==='desert'?8:5));
+    assert.ok(animals.length>=8);
     for (const a of animals) {
       assert.ok(!names.has(a.id));
       names.add(a.id);
@@ -23,6 +23,16 @@ test('each native wildlife species has its own two-row, sixteen-frame atlas',()=
     }
   }
   assert.equal(names.size,Object.values(hab.LAND).flat().length);
+});
+
+test('the complete fictional roster shows all eight native species per land habitat',()=>{
+  const core=require('../src/core.js'), data=require('../examples/tidepool.json');
+  const who=core.school(data);
+  for(const [theme,pool] of Object.entries(hab.LAND)){
+    const cast=who.map(p=>hab.pick(pool,p,data.repo,{seed:hab.EXAMPLES[theme]}).id);
+    assert.equal(new Set(cast.slice(0,5)).size,5,theme);
+    assert.ok(new Set(cast).size>=8,theme);
+  }
 });
 
 test('ambient motion is deterministic, fades at the seam and works in both aspect ratios',()=>{

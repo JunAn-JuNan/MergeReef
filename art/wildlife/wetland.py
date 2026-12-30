@@ -162,5 +162,107 @@ def dragonfly(f):
     f.dot(46,y-2,CREAM)
 
 
+def swan(f):
+    a,b,c,d='8696c4','b5c9e4','e6f6fb','fffef4'
+    y=34+f.breathe
+    # Let the head dip towards the surface without bending the entire torso.
+    lean=round((1-cos(f.t))*(5 if f.idle else 1))
+    h=11+lean
+    x=45+round(sin(f.t)*2)
+    neck=[(41,y),(46,y-6),(44,h+11),(39,h+7),(39,h+2),(x,h)]
+    f.line(b,8,*neck)
+    f.line(d,5,*[(u+1,v-1) for u,v in neck])
+    f.oval(x,h,6,5,d)
+    f.line(c,1,(x,h-4),(x+3,h-4))
+    f.poly('ff8539',(x+4,h),(x+12,h+4),(x+11,h+6),(x+4,h+4))
+    f.line('d94d30',1,(x+6,h+4),(x+11,h+5))
+    f.oval(x+5,h+1,2,2,INK)
+    f.eye(x+1,h,True)
+    f.oval(28,y,20,8,b)
+    f.oval(29,y-2,19,7,d)
+    f.poly(c,(24,y),(7,y-10),(5,y-6),(12,y+4),(19,y+6))
+    lift=round(3*sin(f.t-.9))
+    for j in range(5):
+        u=12+j*4
+        v=y-16+lift+j
+        f.poly(b,(u,v),(u+9,v+2),(37,y+2),(21,y+6),(u+3,v+10))
+        f.poly(d,(u,v-1),(u+7,v+1),(36,y-1),(21,y+5),(u+2,v+10))
+        f.line('c0d3eb',1,(u+2,v+2),(u+4,v+8),(26,y+3))
+    f.line(c,2,(36,y-6),(39,y-1),(34,y+3))
+    wake(f)
+
+
+def beaver(f):
+    a,b,c,d='5c3144','864139','ae5d35','e89345'
+    y=35+f.breathe
+    h=y-8+f.nod
+    # A crosshatched paddle tail and the sprig it carries.
+    v=y-6+round(6*sin(f.t))
+    f.oval(11,v,8,5,a)
+    f.line(a,6,(10,v),(22,y+3))
+    for x in (6,10,14):
+        f.line('a5685c',1,(x,v-3),(x+3,v+2))
+        f.line('a5685c',1,(x+3,v-3),(x,v+2))
+    f.oval(28,y,15,7,b)
+    f.oval(29,y-1,14,7,c)
+    f.line(d,2,(17,y-4),(24,y-8),(33,y-7))
+    f.oval(41,h,12,10,c)
+    for x in (32,47):
+        f.oval(x,h-8,3,4,b)
+        f.oval(x,h-8,2,2,'ec966a')
+    f.oval(42,h+2,12,9,d)
+    f.oval(43,h+5,6,4,'ffca84')
+    f.oval(50,h+5,6,4,'ffca84')
+    f.eye(41,h-1)
+    f.oval(47,h+2,3,2,INK)
+    f.box(46,h+1,2,1,'d69e93')
+    f.oval(36,h+3,2,1,'df674e')
+    end=h+1+round(2*cos(f.t))
+    f.line('623631',3,(34,h+11),(48,h+7),(59,end))
+    f.line('efaa4a',1,(34,h+10),(48,h+6),(59,end-1))
+    f.poly('26a352',(55,end+2),(52,end-6),(57,end-5),(59,end))
+    f.line('bcf269',1,(54,end-4),(56,end))
+    for x in (45,48):
+        f.box(x,h+5,2,4,CREAM)
+    f.oval(36,y+2,4,3,b)
+    f.box(35,y,3,1,d)
+    wake(f)
+
+
+def kingfisher(f):
+    a,b,c,d='103972','1764a1','159acf','68f5e6'
+    y=27+f.breathe
+    wing=round(sin(f.t)*(6 if f.idle else 19))
+    q=round(cos(f.t)*4)
+    f.poly(a,(26,y+3),(22,y+wing),(32,y+wing),(38,y+1))
+    f.poly(c,(20,y+5),(5,y+5+f.nod),(5,y+10+f.nod),(20,y+10))
+    f.line(a,2,(5,y+10+f.nod),(21,y+9))
+    f.oval(26,y+1,13,10,b)
+    f.oval(29,y+4,12,8,'df551a')
+    f.oval(32,y+2,9,8,'ff9823')
+    f.oval(35,y,6,6,CREAM)
+    f.line('ff9568',2,(28,y+12),(23,y+11))
+    h=y-5+f.nod
+    f.oval(37,h,10,9,b)
+    f.oval(37,h-3,10,6,c)
+    f.line(d,2,(30,h-8),(39,h-9),(46,h-5))
+    for i in range(4):
+        f.box(29+i*4,h-5,2,2,d)
+    f.poly('fc7223',(27,h+1),(37,h-1),(40,h+4),(34,h+7),(29,h+5))
+    f.line(CREAM,2,(36,h+5),(42,h+3))
+    f.poly(INK,(43,h-2),(60,h-1),(43,h+3))
+    f.line('e97948',1,(45,h+2),(58,h-1))
+    f.eye(40,h-1,True)
+    for i in range(4):
+        u=12+i*3+q
+        v=y+wing*(1-i*.1)
+        f.poly(a,(30,y),(u-4,v),(u+2,v),(29,y+6))
+        f.line(b,2,(u-1,v),(29,y))
+    f.poly(c,(31,y),(18+q,y+wing*.85),(11+q,y+wing),(22,y+4))
+    f.line(d,2,(16+q,y+wing*.8),(30,y))
+    for i in range(3):
+        f.box(19+q+i*3,y+wing*(.65-i*.1)+2,2,1,'9cfff6')
+
+
 if __name__ == '__main__':
-    render(mallard,capybara,otter,egret,dragonfly)
+    render(mallard,capybara,otter,egret,dragonfly,swan,beaver,kingfisher)
