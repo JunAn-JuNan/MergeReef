@@ -133,6 +133,10 @@ h2{font-size:21px;font-weight:800;letter-spacing:-.35px;overflow-wrap:anywhere}
 .choice{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:10px 0}
 .choice button{border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:13px}
 .choice button[aria-pressed=true]{background:var(--ink);color:white}
+.portraits{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0;background:#edf6ed;padding:8px;border-radius:13px}
+.portraits a{border-radius:8px}
+.portraits a:hover{background:var(--mint)}
+.portraits img{display:block;width:54px;height:47px;image-rendering:pixelated}
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
 .gallery button,.list button{width:100%;border:1px solid #c3d5cf;border-radius:10px;background:#f1f4ec;font-size:12px;min-width:0;overflow-wrap:anywhere}
 .gallery button{flex-direction:column;padding:5px;gap:4px;position:relative}

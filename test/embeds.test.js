@@ -2,6 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {create}=require('../src/embeds.js');
+const {bundle}=require('../src/readme-zip.js');
 const {atlases}=require('../scripts/export.js');
 const core=require('../src/core.js');
 const history=require('../src/history.js');
@@ -35,4 +36,22 @@ test('a full archive can credit a PR author outside the commit sample',()=>{
   assert.equal(output.linked.length,2);
   assert.match(output.scene,/@Octo PR #4/);
   assert.equal(create(commits,catalog,{theme:'lagoon',archive:{...archive,repo:'a/c'}},url).linked.length,1);
+});
+
+test('the downloadable kit uses local paths and only credits linked people',async()=>{
+  const commits=core.commitSnapshot(repo,['A','bot[bot]','Local','C'].map((author,i)=>({
+    author,local:author==='Local',sha:String(i).repeat(40),committedAt:mergedAt
+  })));
+  const kit=create(commits,catalog,{theme:'arctic',pool:['beluga'],bots:true},null,'mergewild/');
+  assert.deepEqual(kit.targets.map(entry=>entry.profile),['https://github.com/C','https://github.com/A']);
+  assert.equal(Object.keys(kit.files).length,1);
+  assert.doesNotMatch(kit.markdown,/Local|bot\[bot\]|github\.io/);
+  assert.match(kit.markdown,/mergewild\/animals\/beluga\.svg/);
+  const file=bundle(kit,'<svg/>','MIT');
+  assert.equal(file.type,'application/zip');
+  const contents=Buffer.from(await file.arrayBuffer());
+  assert.equal(contents.readUInt32LE(0),0x04034b50);
+  assert.equal(contents.readUInt16LE(contents.length-12),4);
+  assert.ok(contents.includes(Buffer.from(kit.markdown)));
+  assert.throws(()=>bundle({...kit,files:{'../README.md':'bad'}},'',''),/Invalid portrait/);
 });

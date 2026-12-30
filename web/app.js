@@ -590,20 +590,51 @@
     const code=el('textarea','code');
     code.readOnly=true;
     code.setAttribute('aria-label','Markdown');
-    const caption='![MergeWild · '+(state.source==='demo'?'Demo':data.repo)+'](reef.svg)';
     const interactive=shareURL();
-    code.value=interactive?'['+caption+']('+interactive+')':caption;
+    const options={...preset,atlases:assets.atlases,
+      archive:state.source==='public'?assets.archive:null,demo:state.source==='demo'};
+    const scene=()=>card.svg(data,assets.animals,assets.scenes[preset.theme],options);
+    const block=ReefEmbeds.create(data,assets.animals,options,interactive,'mergewild/');
+    const simple=block.scene.replace('(mergewild/reef.svg','(reef.svg');
+    const about=p('');
+    const strip=el('div','portraits');
+    const single=button('reef.svg',()=>download('reef.svg',scene(),'image/svg+xml'),'primary','download');
+    const bundle=button(tr('zip'),()=>{
+      download('mergewild.zip',ReefZip.bundle(block,scene(),assets.license));
+    },'primary','download');
+    const modes=el('div','choice');
+    const withPeople=button(tr('withPeople'),()=>show(true));
+    const onlyScene=button(tr('onlyScene'),()=>show(false));
+    modes.append(withPeople,onlyScene);
+    modes.hidden=!block.targets.length;
+    for(const {file,title,profile} of block.targets){
+      const a=link('',profile);
+      const pic=new Image();
+      pic.alt=title;
+      pic.src='data:image/svg+xml,'+encodeURIComponent(block.files[file]);
+      a.title=title;
+      a.append(pic);
+      strip.append(a);
+    }
+    function show(full) {
+      on(withPeople,full);
+      on(onlyScene,!full);
+      strip.hidden=bundle.hidden=!full;
+      single.hidden=full;
+      about.textContent=tr(full?'bundleHelp':'exportHelp');
+      code.value=full?block.markdown:simple;
+      code.scrollTop=0;
+      copyButton.replaceChildren(icon('copy'),tr('snippet'));
+    }
     const copyButton=button(tr('snippet'),()=>copyValue(code.value,copyButton),'outline','copy');
     const actions=el('div','actions');
-    actions.append(button('reef.svg',()=>download('reef.svg',
-      card.svg(data,assets.animals,assets.scenes[state.theme],{...preset,atlases:assets.atlases,
-        archive:state.source==='public'?assets.archive:null,demo:state.source==='demo'}),
-      'image/svg+xml'),'primary','download'),copyButton);
+    actions.append(bundle,single,copyButton);
     if(interactive) {
       const share=button(tr('share'),()=>copyValue(interactive,share),'pale','share');
       actions.append(share);
     }
-    add(p(tr('exportHelp')),code,actions,el('h3','',tr('snapshot')),p(tr('snapHelp')),
+    show(!modes.hidden);
+    add(modes,strip,about,code,actions,el('h3','',tr('snapshot')),p(tr('snapHelp')),
       button('reef.json',()=>download('reef.json',JSON.stringify(data,null,2)+'\n','application/json'),'pale','download'));
     if(state.source==='public'){
       add(el('h3','',tr('config')),p(tr('ownerHelp')),

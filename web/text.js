@@ -51,6 +51,8 @@ window.ReefText = {
   higher:['取样页数','Pages to scan'],bots:['包括 GitHub 标记的机器人','Include GitHub bot accounts'],
   dataHelp:['交互预览与 README 导出使用同一批数据。上方取样不会改变独立保存的完整合并档案。','Preview and README export share a sample. Changing the sample does not edit a saved merge archive.'],
   exportHelp:['下载 reef.svg，放在你的 README 旁边，再粘贴下面这行。动画无需联网，内容是本次快照。','Put reef.svg beside your README, then paste this line. The animation is self-contained and represents this snapshot.'],
+  withPeople:['场景和作者','Scene + authors'],onlyScene:['只要场景','Scene only'],zip:['下载 ZIP','Download ZIP'],
+  bundleHelp:['悬停小动物看作者，点击打开主页，最多显示 12 人。解压 ZIP，把 mergewild 文件夹放到 README 旁边，再粘贴下方 Markdown，一起提交。','Hover over an animal for its author or click for their profile. Up to 12 are shown. Unzip, put the mergewild folder beside your README, paste the Markdown below and commit both.'],
   snippet:['复制 Markdown','Copy Markdown'],config:['主人配置','Owner config'],snapshot:['保存快照','Save JSON'],copy:['复制','Copy'],
   copied:['已复制','Copied'], manual:['请选中文字后复制。','Select the text and copy it manually.'],
   saved:['开始下载','Download started'], snapHelp:['快照可能包含作者名、标题和提交编号，分享前请先检查。','Check the snapshot for author names, titles and identifiers before sharing.'],

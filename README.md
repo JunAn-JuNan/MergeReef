@@ -34,9 +34,11 @@ These galleries use **fictional** contributors. Try the replay slider to watch t
 
 1. Open the [maker](https://junan-junan.github.io/MergeReef/), enter a public GitHub URL or `owner/repo`, and choose a scene.
 2. Use **Animals** to restrict the cast or shuffle it. To pin a species to one contributor, click the author count, select their name, then choose an animal.
-3. Select **Export README**, download `reef.svg`, put it beside your README, paste the provided Markdown and commit both files. The generated viewer link opens the chosen habitat without editing controls.
+3. Select **Export README**. With **Scene + authors**, download the ZIP, put its `mergewild/` folder beside your README, then paste the supplied Markdown into the README and commit both. Hover over the little animals to check the names before publishing. **Scene only** just needs `reef.svg` and its shorter snippet.
 
-The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. On GitHub the whole image is one link. A standalone SVG in a compatible browser also supports individual links. Some readers show the still frame, including reduced-motion mode.
+The ZIP includes a copy of the Markdown in `mergewild-snippet.md`. It never contains a replacement README, your raw data or an access token. Up to 12 linked authors appear as individual animals under the picture. The public viewer link opens the chosen habitat without editing controls and lets visitors browse the entire sample.
+
+The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. On GitHub the whole picture is one link. A standalone SVG in a compatible browser also supports individual links. Some readers show the still frame, including reduced-motion mode.
 
 ## CLI and local use
 

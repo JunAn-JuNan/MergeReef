@@ -2,6 +2,8 @@
 import json
 import sys
 import tempfile
+import zipfile
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -31,6 +33,35 @@ def fake_api(route):
     else:
         rows = {'stargazers_count':829}
     return route.fulfill(json=rows, headers={'Access-Control-Allow-Origin':'*'})
+
+
+def check_bundle(page,count,credit,profile):
+    assert page.locator('.portraits a').count()==count
+    first=page.locator('.portraits a').first
+    assert first.get_attribute('href')==profile
+    assert credit in first.get_attribute('title')
+    assert first.locator('img').evaluate('async img=>{await img.decode();return img.naturalWidth}')==80
+    assert page.eval_on_selector('#dialog','d=>d.scrollWidth<=d.clientWidth')
+    markdown=page.input_value('textarea.code')
+    assert credit in markdown and profile in markdown
+    assert '(mergewild/reef.svg "' in markdown
+    with page.expect_download() as download:
+        page.get_by_role('button',name=re.compile('ZIP')).click()
+    assert download.value.suggested_filename=='mergewild.zip'
+    with zipfile.ZipFile(download.value.path()) as pack:
+        assert pack.testzip() is None
+        assert pack.read('mergewild-snippet.md').decode('utf8')==markdown+'\n'
+        assert b'MIT License' in pack.read('mergewild/LICENSE.txt')
+        paths=set(re.findall(r'\((mergewild/[^ ]+\.svg) "',markdown))
+        assert set(pack.namelist())==paths|{'mergewild-snippet.md','mergewild/LICENSE.txt'}
+        for file in paths:
+            assert b'<svg ' in pack.read(file)
+            assert b'<script' not in pack.read(file)
+    page.locator('#dialog .choice button').last.click()
+    single=page.input_value('textarea.code')
+    assert '(reef.svg' in single and '(mergewild/' not in single
+    assert not page.locator('.portraits').is_visible()
+    assert page.get_by_role('button',name='reef.svg',exact=True).is_visible()
 
 
 def keyboard(browser, width, lang):
@@ -203,6 +234,7 @@ def run(browser, folder, width, lang):
         page.wait_for_selector(f'[data-mode="{mode}"][aria-pressed="true"]')
         assert str(count) in page.text_content('#stats')
     page.click('#export')
+    check_bundle(page,1,'@kelp · Commit aaaaaaa','https://github.com/kelp')
     snippet=page.input_value('textarea.code')
     assert 'repo=example%2Fclams' in snippet and 'mode=commits' in snippet and 'pool=polar' in snippet
     for name in ['reef.svg','reef.json','reef.config.json']:
@@ -270,7 +302,8 @@ def run(browser, folder, width, lang):
         page.get_by_role('button',name='reef.config.json',exact=True).click()
     config=json.loads(download.value.path().read_text(encoding='utf-8'))
     assert config['assign']=={'fin51':'fennec'} and str(config['seed']) in snippet
-    query=snippet.split('?')[-1].rstrip(')')
+    check_bundle(page,12,'@fin51 · PR #51','https://github.com/fin51')
+    query=page.input_value('textarea.code').split('?')[-1].rstrip(')')
     page.goto(url.split('?')[0]+'?'+query)
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     page.click('#people')
@@ -285,6 +318,7 @@ def run(browser, folder, width, lang):
     page.goto(url.split('?')[0]+'?'+query.replace('view=1','view=0'))
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     page.click('#export')
+    page.locator('#dialog .choice button').last.click()
     with page.expect_download() as download:
         page.get_by_role('button',name='reef.svg',exact=True).click()
     card=download.value.path().read_text(encoding='utf-8')
@@ -308,6 +342,7 @@ def run(browser, folder, width, lang):
     page.goto(url.split('?')[0]+'?theme=rainforest&seed=0')
     page.click('#export')
     assert 'seed=0' in page.input_value('textarea.code')
+    assert not page.locator('.portraits a').count() and not page.locator('#dialog .choice').is_visible()
     assert not errors, errors
     print(width,lang,'OK')
     page.close()

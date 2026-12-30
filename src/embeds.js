@@ -15,13 +15,14 @@
       ? core.school(history.asSample(archive,10),bots) : [];
     const cast=merged.length ? merged : people;
     const portraits=demo ? [] : cast.filter(p=>core.profile(p)).slice(0,12);
-    const files={};
+    const files={},targets=[];
     const linked=portraits.map(who=>{
       const {name,detail}=core.credit(who);
       const item=habitats.pick(available,who,data.repo,options);
       const title=name+(detail?' · '+detail:'');
       const file='animals/'+item.id+'.svg';
       files[file]??=card.portrait(item,atlases);
+      targets.push({file,title,profile:core.profile(who)});
       return '[!['+name+']('+prefix+file+' "'+title+'")]('+core.profile(who)+' "'+title+'")';
     });
     const alt=demo?'MergeWild · Demo':'MergeWild · '+data.repo;
@@ -31,7 +32,7 @@
     }).join(' · ');
     const picture='!['+alt+']('+prefix+'reef.svg'+(summary?' "'+summary+'"':'')+')';
     const scene=viewer?'['+picture+']('+viewer+')':picture;
-    return {files,scene,linked,hasPRs:Boolean(data.pulls||merged.length),
+    return {files,scene,linked,targets,hasPRs:Boolean(data.pulls||merged.length),
       markdown:[scene,linked.join(' ')].filter(Boolean).join('\n\n')};
   }
   return {create};
