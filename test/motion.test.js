@@ -41,6 +41,26 @@ test('feeding is bounded, temporary and attracts fish', () => {
   assert.equal(scene.crumbs.length,0);
 });
 
+test('lower patrols pass in front of tall scenery and stay reachable at both densities',()=>{
+  for(const [width,height,cap] of [[288,334,12],[360,342,12],[960,408,24],[1140,468,24]]){
+    const fish=motion.layout(people.concat(people).slice(0,cap),width,height);
+    const scene={width,height,fish,time:0,crumbs:[]};
+    assert.ok(fish.some(f=>f.layer===2),'keep middle depth');
+    assert.ok(fish.filter(f=>f.baseY>=height*.54).every(f=>f.layer===1));
+    assert.ok(fish.filter(f=>f.layer===0).every(f=>f.baseY<height*.38));
+    for(let tick=0;tick<720;tick++){
+      motion.tick(scene,1/30);
+      if(tick%10)continue;
+      for(const f of fish){
+        assert.equal(motion.hit(scene,f.x,f.y),f);
+        // Foreground kelp is wider relative to the narrow composition.
+        const gap=Math.min(f.x,width-f.x)-10*f.size;
+        assert.ok(gap>width*(cap===12?.09:.06));
+      }
+    }
+  }
+});
+
 test('held animals continue breathing without jumping forward when released',()=>{
   for (const gait of ['glide','pulse','scuttle','dart']) {
     const scene={width:960,height:408,time:0,crumbs:[],fish:motion.layout(people.slice(0,1),960,408)};

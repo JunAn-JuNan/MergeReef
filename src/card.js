@@ -205,7 +205,8 @@
       const y = 207 + (i * 53) % 141;
       return `<g transform="translate(${x} ${y})"><circle class="bubble" style="animation-delay:-${(i * 3.73 % 8).toFixed(2)}s;animation-duration:${7+i%5}s" r="${2+i%4}" fill="none" opacity=".45" stroke="#b1ffff" stroke-width="1.5"/></g>`;
     });
-    const near=i=>wild?slots[i].layer===1:i%3===1;
+    // Lower or solo swimmers can cross the dense coral at the sides.
+    const near=i=>wild?slots[i].layer===1:shown.length===1 || slots[i].y>=220 || i%3===1;
     const weatherLayer=weather.svg(options.theme || 'lagoon',style);
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 408" width="960" height="408" role="img" aria-labelledby="title desc">
 <title id="title">${esc(title)}</title>

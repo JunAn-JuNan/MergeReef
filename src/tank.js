@@ -288,7 +288,7 @@
       s.crumbs = [];
       s.tracks=[];
       s.call=null;
-      for (const [i,f] of s.fish.entries()) {
+      for (const f of s.fish) {
         const old=previous?.get(f.person);
         if(old) f.hidden=old.hidden;
         if (this.wild) {
@@ -301,9 +301,6 @@
         }
         f.item = ReefHabitats.pick(this.items,f.person,this.repo,this);
         f.gait = poses.gait(f.item.id);
-        // Keep lower swimmers in front of tall architecture on narrow screens.
-        f.layer = f.baseY > s.height*.53 && i%3===0 ? 1 : i%3;
-        f.size *= [.92,1.04,1][i%3];
       }
       this.hovered = null;
       this.pointer = null;
@@ -349,7 +346,8 @@
       layer('water',0);
       const drawDepth = n => {
         for (const f of fish) {
-          if (f.hidden || f === current || f === this.hovered || f.person === this.focus || f.layer!==n) continue;
+          const layer=!this.wild && (f.interest || t-f.ateAt<1.25) ? 1 : f.layer;
+          if (f.hidden || f === current || f === this.hovered || f.person === this.focus || layer!==n) continue;
           this.actor(f,false);
         }
       };

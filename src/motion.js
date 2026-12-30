@@ -16,7 +16,7 @@
     const n = people.length;
     const cols = n < 2 ? 1 : Math.min(n, Math.ceil(Math.sqrt(n * (narrow ? .79 : 1.48))));
     const rows = Math.ceil(n / cols);
-    const left = width * (narrow ? .032 : .06);
+    const left = width * (narrow ? .096 : .064);
     const top = Math.max(50, height * .13);
     const room = height - top - Math.max(59, height * .19);
     const cellH = room / rows;
@@ -33,7 +33,11 @@
       const dx = Math.max(2, travel);
       const dy = n===1 ? height*.145 : Math.min(cellH*.22, height*.08);
       const speed = (.31 + ((person.seed>>>4) % 97)/320) * (n === 1 ? .46 : 1);
-      return { person, baseX, baseY, dx, dy, size, phase, speed,
+      // Keep lower paths in front of the coral beds. Only shallow patrols
+      // can safely pass behind buildings and other tall landmarks.
+      const deepest = (baseY + dy + 4*size) / height;
+      const layer = deepest > .54 || i%3===1 ? 1 : i%3===0 && deepest<.38 ? 0 : 2;
+      return { person, baseX, baseY, dx, dy, layer, size:size*[.92,1.04,1][i%3], phase, speed,
         x: baseX + Math.sin(phase)*dx, y: baseY + Math.sin(phase*2)*dy,
         flip: Math.cos(phase)<0 ? -1 : 1, interest: null, clock:0, swim:phase, beat:phase };
     });
