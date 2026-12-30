@@ -167,5 +167,112 @@ def roller(f):
     f.line(d,2,(26+q,y+wing*.63),(36,y-1))
 
 
+def rhino(f):
+    y=32+f.bob
+    a,b,c,d='504965','787293','a096ad','dec9c4'
+    f.legs(True,(15,34),y+4,4,6,(a,b,c))
+    t=8+round(3*sin(f.t))
+    f.line(a,2,(12,y-4),(7,y-1),(t,y+7))
+    f.oval(t,y+8,2,2,a)
+    f.oval(24,y,16,12,b)
+    f.oval(23,y-2,14,10,c)
+    f.oval(33,y-2,11,12,b)
+    f.oval(33,y-4,11,10,c)
+    f.line(d,2,(11,y-8),(18,y-12),(26,y-12),(30,y-14),(36,y-14))
+    f.legs(False,(15,33),y+4,4,6,(a,b,c),'595367')
+    f.line(b,2,(36,y-9),(31,y-4),(31,y+2),(34,y+7))
+    f.line(d,1,(34,y-7),(32,y-4),(32,y))
+    h=y+f.nod+(round(3*sin(f.t)) if f.idle else 0)
+    f.oval(43,h+2,10,9,b)
+    for u in [37,43]:
+        f.oval(u-f.ear,h-9,3,5,a)
+        f.oval(u-f.ear,h-10,2,3,'cc8b9e')
+    f.poly(c,(34,h-5),(42,h-10),(50,h-6),(58,h+4),(58,h+10),(44,h+10),(38,h+5))
+    f.oval(52,h+6,8,5,b)
+    f.oval(53,h+5,7,4,c)
+    f.poly(CREAM,(46,h-7),(49,h-11),(51,h-4),(49,h-3))
+    f.poly('c48e79',(49,h-2),(54,h-5),(59,h-15),(60,h-9),(58,h+1),(55,h+2))
+    f.poly('ffeed0',(49,h-3),(54,h-6),(59,h-15),(58,h-6),(56,h))
+    f.eye(44,h)
+    f.line(a,2,(40,h-5),(46,h-4))
+    f.box(55,h+3,3,2,a)
+    f.line(a,1,(58,h+7),(55,h+8),(52,h+7))
+    f.box(40,h+4,4,1,'eda3a5')
+
+
+def ostrich(f):
+    a,b,c,d='33263f','4c415d','fb8878','ffbd92'
+    y=28+f.bob
+    # Bent ankles and a long planted stride keep the two feet out of phase.
+    for side in range(2):
+        t=f.t+side*3.14159
+        x=24+6*side
+        swing=round(8*cos(t)) if not f.idle else side*5-3
+        lift=round(7*max(0,sin(t))) if not f.idle else 0
+        color=c if not side else d
+        f.line(color,3,(x,y),(x-4+swing*.6,y+13-lift*.7),(x+swing,50-lift))
+        f.line(c,2,(x+swing-1,50-lift),(x+swing+6,51-lift))
+    f.oval(28,y,16,10,a)
+    f.oval(30,y-3,14,8,b)
+    for j in range(4):
+        v=y-12+j*3+round(2*sin(f.t+j*.54))
+        f.oval(13-j,v,5,4,CREAM if j!=2 else 'dec9d5')
+    u=y+3+round(2*cos(f.t))
+    f.poly('77718d',(16,u),(23,y-6),(34,y-4),(37,y+1),(32,y+6),(19,u+4))
+    for j in range(3):
+        f.line(CREAM,2,(17+j*4,u+j),(24+j*4,y-1+j))
+    x=48+f.nod
+    h=10+f.breathe+(round(5*(1-cos(f.t))) if f.idle else 0)
+    f.line(c,6,(39,y),(44,y-5),(42,h+5),(x,h))
+    f.line(d,3,(40,y-2),(45,y-5),(43,h+5),(x,h))
+    f.oval(x,h,7,6,d)
+    f.line(CREAM,2,(x-6,h-4),(x-2,h-6),(x+3,h-6))
+    f.poly('ff8b47',(x+4,h),(x+10,h+1),(x+11,h+4),(x+4,h+4))
+    f.line('b95446',1,(x+5,h+3),(x+11,h+3))
+    f.eye(x+1,h-1,True)
+
+
+def meerkat(f):
+    a,b,c,d='7f393b','b95c32','dd9139','ffce75'
+    # The watchful stance extends the back and tucks both front paws in.
+    y=38+f.bob
+    t=12+round(6*sin(f.t))
+    f.line(b,4,(26,y+1),(19,y+5),(13,y+4),(6,t+20))
+    f.line(d,2,(21,y+2),(15,y+2),(6,t+18))
+    f.oval(6,t+18,2,3,'523246')
+    if f.idle:
+        x=32+f.breathe
+        h=16+f.nod
+        for dx in [-4,4]:
+            f.line(b,4,(31+dx,y),(29+dx,y+7),(31+dx,50))
+            f.box(29+dx,50,7,2,a)
+        f.oval(31,y-5,8,13,b)
+        f.oval(33,y-7,7,13,c)
+        f.oval(36,y-6,4,11,CREAM)
+        f.line(b,3,(30,y-12),(30,y-7),(36,y-4+f.nod))
+        f.oval(37,y-4+f.nod,2,2,a)
+    else:
+        x=43
+        h=30+f.nod+f.bob
+        f.legs(True,(24,39),y+1,4,3,(a,b,d))
+        f.oval(31,y,13,7,b)
+        f.oval(32,y-1,12,6,c)
+        f.line(d,2,(23,y-4),(29,y-7),(38,y-6))
+        for u in [24,28,32]:
+            f.line(b,1,(u,y-5),(u+2,y-2))
+        f.legs(False,(24,39),y+2,4,3,(a,c,d),a)
+    f.oval(x,h,10,9,c)
+    for u in [-9,8]:
+        f.oval(x+u,h-4,3,4,b)
+        f.oval(x+u,h-4,2,3,a)
+    f.oval(x+1,h-1,10,8,d)
+    f.oval(x+2,h+4,8,5,CREAM)
+    for dx in [-3,6]:
+        f.oval(x+dx,h-1,4,4,'683342')
+        f.eye(x+dx+1,h-1,True)
+    f.box(x,h+2,5,2,INK)
+    f.line(b,1,(x+2,h+4),(x+2,h+5),(x,h+6))
+
+
 if __name__ == '__main__':
-    render(giraffe,elephant,lion,zebra,roller)
+    render(giraffe,elephant,lion,zebra,roller,rhino,ostrich,meerkat)
