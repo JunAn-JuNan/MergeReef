@@ -2146,6 +2146,8 @@ ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const LIMIT = 24;
+  const SCATTER = .42;
+  const available = (c,height) => !c.eaten && c.age<5 && (c.age<SCATTER || c.y<height*.91);
 
   // Staggered territories prevent a pile of sprites at t=0. Body size is
   // bounded so a high-volume author never obscures newer contributors.
@@ -2186,8 +2188,9 @@ ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v
     scene.time += dt;
     for (const crumb of scene.crumbs) {
       crumb.age += dt;
-      crumb.y += dt * (height * .083);
-      crumb.x += dt * Math.sin(crumb.age*3 + crumb.y)*18;
+      const u=1-Math.max(0,1-crumb.age/SCATTER)**3;
+      crumb.x=lerp(crumb.fromX,crumb.toX,u)+Math.sin(crumb.age*4+crumb.phase)*u*4;
+      crumb.y=lerp(crumb.fromY,crumb.toY,u)+height*.064*crumb.age;
     }
     for (const f of fish) {
       // Pause the patrol clock on hover, so resuming cannot sling an animal
@@ -2220,13 +2223,15 @@ ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v
       f.depth=clamp(1+.076*Math.sin(a*1.58+f.phase)+.07*lunge,.86,1.12);
       let k = 4;
       const food = f.interest;
-      if (food && !food.eaten && food.age < 5 && Math.abs(tx-food.x) < width*.8) {
-        tx = food.x;
-        ty = food.y;
-        k = 3;
-        if (Math.hypot(f.x-tx, f.y-ty) < f.size*6) {
-          food.eaten = true;
-          f.ateAt = scene.time;
+      if (food && available(food,height)) {
+        if(food.age>=food.delay) {
+          tx=food.age<SCATTER?food.toX:food.x;
+          ty=food.age<SCATTER?food.toY:food.y;
+          k=3;
+          if (food.age>=.35 && Math.hypot(f.x-food.x,f.y-food.y)<f.size*6) {
+            food.eaten=true;
+            f.ateAt=scene.time;
+          }
         }
       } else f.interest = null;
       tx = clamp(tx, f.size*10 + 3, width - f.size*10 - 3);
@@ -2243,24 +2248,44 @@ ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v
       f.x = lerp(f.x, tx, ratio);
       f.y = lerp(f.y, ty, ratio);
     }
-    scene.crumbs = scene.crumbs.filter(c => c.age < 5 && c.y < height*.91 && !c.eaten);
+    scene.crumbs = scene.crumbs.filter(c=>available(c,height));
   }
 
   function drop(scene, x, y) {
     const { width, height } = scene;
     const near = scene.fish.filter(f=>!f.hidden).sort((a,b) =>
       Math.hypot(a.x-x, a.y-y) - Math.hypot(b.x-x, b.y-y)).slice(0, 5);
-    near.forEach((f, index) => {
-      const s = Math.min(width*.09, 61);
-      const food = {
-        x: clamp(x + Math.sin(index*2.4)*s, 14, width-14),
-        y: clamp(y + Math.cos(index*2.4)*s*.46, 25, height*.75),
-        age: 0
-      };
+    const n=near.length;
+    if(!n)return;
+    // Scatter towards separate points around the splash. Match the angular
+    // order of approaching swimmers so they needn't all cross the center.
+    const size=Math.max(...near.map(f=>f.size));
+    const rx=n===1?0:Math.min(width*.23,size*(n>=4?17:12));
+    const ry=n<=2?0:Math.min(height*.19,size*(n>=4?12:9));
+    const cx=clamp(x,rx+size*10,width-rx-size*10);
+    const cy=clamp(y,ry+size*7,height*.72-ry);
+    const angle=f=>Math.atan2(f.y-cy,f.x-cx);
+    near.sort((a,b)=>angle(a)-angle(b));
+    const slots=near.map((_,i)=>{
+      const phase=i*TAU/n-(n>2?Math.PI/2:0);
+      return {toX:cx+rx*Math.cos(phase),toY:cy+ry*Math.sin(phase),phase};
+    });
+    let first=0,shortest=Infinity;
+    for(let start=0;start<n;start++){
+      const cost=near.reduce((sum,f,i)=>{
+        const q=slots[(i+start)%n];
+        return sum+(f.x-q.toX)**2+(f.y-q.toY)**2;
+      },0);
+      if(cost<shortest){first=start;shortest=cost;}
+    }
+    near.forEach((f,i)=>{
+      const food={x,y,fromX:x,fromY:y,...slots[(i+first)%n],age:0,delay:.06+(f.person.seed%15)*.015};
       f.interest = food;
       scene.crumbs.push(food);
     });
-    scene.crumbs = scene.crumbs.slice(-28);
+    // Only keep active portions. A repeated click replaces a previous route.
+    const active=new Set(scene.fish.map(f=>f.interest));
+    scene.crumbs=scene.crumbs.filter(crumb=>active.has(crumb));
   }
 
   function hit(scene, x, y) {
