@@ -11,6 +11,7 @@
   // Each water habitat adds its own residents to an existing collection.
   // An explicit legacy collection keeps the exact original selection.
   const SPECIAL = {
+    ruins:['oarfish','cuttlefish','seadragon'],
     lotus:['goldfish','tadpole','medaka'],
     abyss:['nautilus','vampire','barreleye'],
     twilight:['parrotfish','lobster','sailfish'],
@@ -66,6 +67,7 @@
   // Curated draws keep the fictional example varied. Real repositories
   // never depend on these seeds.
   const EXAMPLES = {
+    ruins:436,
     lotus:1064,
     abyss:937,
     twilight:1413,

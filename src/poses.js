@@ -36,6 +36,9 @@
 
   function joint(id,x,y) {
     switch (id) {
+      case 'oarfish': return x<8?'streamer':y<4?'banner':y>8?'fins':'body';
+      case 'cuttlefish': return x>=16 && y>6?'fringeR':y<=3?'wing':y>8?'lowerWing':'body';
+      case 'seadragon': return y>8?'coil':x<6?'gillL':y<3?'antenna':'body';
       case 'goldfish': return x<7?'streamer':y<3?'dorsal':y>9?'fins':'body';
       case 'tadpole': return x<8?'streamer':'body';
       case 'medaka': return x<6?'tail':y>8?'fins':'body';
@@ -127,6 +130,8 @@
   }
 
   function gait(id) {
+    if (['cuttlefish','seadragon'].includes(id)) return 'pulse';
+    if (['oarfish'].includes(id)) return 'glide';
     if (['goldfish'].includes(id)) return 'glide';
     if (['nautilus','vampire'].includes(id)) return 'pulse';
     if (['barreleye'].includes(id)) return 'glide';

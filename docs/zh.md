@@ -60,7 +60,7 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 | `twilight` 落日沉船 | `festival` | `parrotfish` 青绿鹦嘴鱼、`lobster` 赤焰龙虾、`sailfish` 蓝旗鱼 |
 | `abyss` 深海晶洞 | `deep` | `nautilus` 鹦鹉螺、`vampire` 吸血乌贼、`barreleye` 透明头鱼 |
 | `lotus` 夏日荷塘 | `garden` | `goldfish` 琉金金鱼、`tadpole` 小蝌蚪、`medaka` 金色青鳉 |
-| `ruins` 水下遗迹 | `garden` | — |
+| `ruins` 水下遗迹 | `garden` | `oarfish` 皇带鱼、`cuttlefish` 法老乌贼、`seadragon` 叶海龙 |
 | `arctic` 极光冰海 | `polar` | — |
 
 选择「本地物种」会把基础组合与该场景的专属动物放在一起。选经典等具名组合可以保留原搭配。「全部」可跨水下场景选用。以下是基础组合里的 24 种动物，对应的像素图和中英文名称都在 [species](../species/) 目录。
