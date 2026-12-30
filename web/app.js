@@ -197,6 +197,13 @@
     if(profile)window.open(profile,'_blank','noopener,noreferrer');
     else details(who);
   }
+  function sceneHint() {
+    const touch=matchMedia('(pointer: coarse)').matches;
+    if(tank.paused)return tr(touch?'touchStill':'still');
+    if(state.source==='demo')return tr('demoHint');
+    if(touch)return tr(habitat.wild(state.theme)?'touchWild':'touchWater');
+    return tr(habitat.wild(state.theme)?'wildHint':'hint');
+  }
   function pause(value) {
     if(value) museum?.stop();
     tank.paused=value;
@@ -204,13 +211,13 @@
     $('pause').replaceChildren(icon(value?'play':'pause'));
     title($('pause'),value?'resume':'pause');
     on($('pause'),value);
-    $('hint').textContent=tr(value?'still':state.source==='demo'?'demoHint':habitat.wild(state.theme)?'wildHint':'hint');
+    $('hint').textContent=sceneHint();
   }
 
   function stage(skipMuseum=false) {
     const {data,people,page,source,meta,theme}=state;
     const MAX=limit();
-    $('hint').textContent=tr(tank.paused?'still':source==='demo'?'demoHint':habitat.wild(theme)?'wildHint':'hint');
+    $('hint').textContent=sceneHint();
     const kind=core.kind(data);
     document.body.classList.toggle('homeTabs',Boolean(state.home && assets.archive?.rows.length));
     const group=kind==='forks'?'owners':kind==='stars'?'groups':'human';

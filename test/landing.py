@@ -164,6 +164,17 @@ def run(folder):
                 assert page.locator('#animals').is_visible()==(path=='')
                 assert page.locator('[data-mode=pulls]').is_visible()
                 assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                assert '长按' in page.inner_text('#hint')
+                if width<=390:
+                    for selector in ['[data-mode=pulls]','[data-mode=commits]','#people','#pause','#photo','#expand']:
+                        box=page.locator(selector).bounding_box()
+                        assert box['width']>=44 and box['height']>=44 and box['x']+box['width']<=width,(selector,box)
+                    page.tap('#pause')
+                    assert '长按' in page.inner_text('#hint') and '悬停' not in page.inner_text('#hint')
+                    page.tap('#pause')
+                    page.tap('#expand')
+                    assert page.locator('#expand').bounding_box()['y']+44<=page.locator('#sea').bounding_box()['y']
+                    page.tap('#expand')
                 page.locator('#expand').focus()
                 page.keyboard.press('Tab')
                 assert 'examplea' in page.inner_text('#credit strong').lower()

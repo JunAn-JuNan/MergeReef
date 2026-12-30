@@ -346,10 +346,17 @@ body:has(.solo) .solo{inset:37px 0 0}
 @media(max-width:670px){
   .view .viewHeading{margin:20px 0 14px;gap:5px;display:block}
   #viewRepo{font-size:13px;margin-top:6px;line-height:1.45}
-  .view .toolbar{padding:9px 4px}
-  .view.homeTabs .toolbar{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:3px;padding-left:9px}
-  .view.homeTabs .switch{width:auto}
-  .view .sceneMeta{padding:9px}
+  .switch button,.glass,.people{min-width:44px;min-height:44px}
+  .controls,.sceneMeta .pager{gap:0}
+  .waterTag{max-width:calc(100% - 142px)}
+  .hint{font-size:12px}
+  .view .toolbar{padding:5px 2px 5px 8px}
+  .view.homeTabs .toolbar{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:0}
+  .view.homeTabs .switch{width:100%;max-width:177px}
+  .view.homeTabs .switch button{flex:1 0 auto}
+  .view .sceneMeta{padding:6px;gap:4px}
+  .view .hints{padding-inline:10px}
+  body:has(.solo) .solo{inset:52px 0 0}
   .view .tank:not(.solo){aspect-ratio:240/228}
   .view .waterTag,.view .people i{display:none}
   .view nav{gap:12px}
