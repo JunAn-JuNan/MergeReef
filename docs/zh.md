@@ -58,7 +58,7 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 | --- | --- | --- |
 | `lagoon` 珊瑚浅湾 | `classic` | `mandarin` 五彩麒麟鱼、`idol` 角镰鱼、`dolphin` 宽吻海豚 |
 | `twilight` 落日沉船 | `festival` | `parrotfish` 青绿鹦嘴鱼、`lobster` 赤焰龙虾、`sailfish` 蓝旗鱼 |
-| `abyss` 深海晶洞 | `deep` | — |
+| `abyss` 深海晶洞 | `deep` | `nautilus` 鹦鹉螺、`vampire` 吸血乌贼、`barreleye` 透明头鱼 |
 | `lotus` 夏日荷塘 | `garden` | — |
 | `ruins` 水下遗迹 | `garden` | — |
 | `arctic` 极光冰海 | `polar` | — |
