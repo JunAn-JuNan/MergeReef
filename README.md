@@ -52,6 +52,10 @@ Both exports show names directly in the picture. GitHub treats the whole scene a
 
 ## CLI and local use
 
+**Encounters and construction.** On the live page, nearby animals sometimes greet one another, play tag or rest. In PR mode, drag the replay slider to grow the habitat one merge at a time. A beaver adds branches to a dam, a leafcutter ant builds a nest and an elephant plants an acacia. The scene follows the current sample and animal choices. A photo captures the visible growth.
+
+**Release photos.** With Python and Pillow 10.1+ installed, run `node scripts/release-photo.js --demo` for a fictional group portrait in `out/release-demo/`. The release job produces a PNG for every 12 linked contributors and a Markdown snippet. See [release credits and limits](docs/releases.md).
+
 Use Node.js 20+ with no package installation. Run these commands from this checkout.
 
 ```sh
