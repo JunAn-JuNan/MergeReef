@@ -3,7 +3,6 @@ import json
 import sys
 from functools import lru_cache
 from pathlib import Path
-from random import Random
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -70,7 +69,7 @@ def portrait(canvas, person, x, baseline, span, height):
 def photo(data, page, pages, group):
     base = ART / data['theme']
     scene = Image.open(base.with_suffix('.png')).convert('RGBA')
-    for layer in ['middle','near','edge']:
+    for layer in ['middle','near']:
         scene.alpha_composite(Image.open(str(base)+'-'+layer+'.png').convert('RGBA'))
     scene = scene.convert('RGB').resize((W,H), Image.Resampling.NEAREST)
     banner = 106
@@ -81,13 +80,14 @@ def photo(data, page, pages, group):
     if extra:
         # Keep the sky and tree line intact. Widen the strip of ground for
         # the rows in the photograph and keep the foreground at the edge.
-        floor = 509 if data['theme']!='wetland' else 438
-        rng = Random(42)
-        for dest in range(floor,568+extra,3):
-            t = (dest-floor)/(568+extra-floor)
-            src = max(floor,min(564,round((floor+t*(564-floor))/3+rng.uniform(-5,5))*3))
-            frame.paste(scene.crop((0,src,W,src+3)),(0,banner+dest))
-        frame.paste(scene.crop((0,568,W,H)),(0,banner+568+extra))
+        floor = 517 if data['theme']!='wetland' else 452
+        strip = scene.crop((285,floor,W-285,571)).resize((W,571-floor),Image.Resampling.NEAREST)
+        for i in range(2+extra//strip.height):
+            part = strip if i%2==0 else strip.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+            frame.paste(part,(0,banner+floor+i*strip.height))
+        frame.paste(scene.crop((0,571,W,H)),(0,banner+571+extra))
+    edge = Image.open(str(base)+'-edge.png').convert('RGBA').resize((W,H),Image.Resampling.NEAREST)
+    frame.paste(edge,(0,banner+extra),edge)
     d = ImageDraw.Draw(frame)
     label = data['repo']+'   /   '+data['tag']
     d.text((48,30),label,CREAM,fitted(label,1030,35),anchor='lm')
