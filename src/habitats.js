@@ -117,6 +117,11 @@
       animal('pangolin','南非穿山甲','Ground pangolin','walk',16,1.13,.97,52,36)
     ],
     wetland:[
+      animal('hippo','河马','Hippopotamus','paddle',19,1.69,1.19,43,37),
+      animal('flamingo','大红鹳','Greater flamingo','fly',31,0.94,1.13,28,45),
+      animal('platypus','鸭嘴兽','Platypus','paddle',24,0.92,1,43,31),
+      animal('bullfrog','牛蛙','Bullfrog','paddle',18,1.22,0.85,43,34),
+      animal('firefly','萤火虫','Firefly','flutter',12,0.63,0.63,28,42),
       animal('alligator','短吻鳄','Alligator','paddle',22,1.22,1.12,43,27),
       animal('pelican','白鹈鹕','Great white pelican','paddle',23,1.52,1.1,43,41)
     ]
@@ -128,7 +133,7 @@
   // never depend on these seeds.
   const EXAMPLES = {
     arctic:7169,ruins:4012,lotus:3923,abyss:5026,twilight:11465,lagoon:1603,
-    desert:51980,rainforest:38086,savanna:11332,wetland:23215
+    desert:51980,rainforest:38086,savanna:11332,wetland:17415
   };
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };
