@@ -3,11 +3,16 @@
 Run each habitat's .py file with Pillow to rebuild its PNG files. No font or
 external image is used. All actors face right. The foot contact line is y=51.
 """
+import sys
 from functools import lru_cache
 from math import cos, pi, sin, tau
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter
+
+# Habitat generators also run directly as scripts from this subdirectory.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from layers import save_layer
 
 W, H, FRAMES, FOOT = 64, 56, 16, 51
 INK = '241c37'
@@ -136,7 +141,7 @@ class Frame:
         return frame
 
 
-def render(*actors, compact=False):
+def render(*actors):
     for paint in actors:
         sheet=Image.new('RGBA',(W*FRAMES,H*2))
         for row in range(2):
@@ -153,17 +158,6 @@ def render(*actors, compact=False):
             if len(seen) < (4 if row else 8):
                 raise ValueError('insufficient motion in '+paint.__name__)
         path=Path(__file__).with_name(paint.__name__+'.png')
-        # Lossless indexed color keeps README images small.
-        assert len(sheet.getcolors(257))<=256
-        if compact:
-            # Use an exact, tightly sized palette for new atlases.
-            palette=[c for _,c in sorted(sheet.getcolors(256),reverse=True)]
-            lookup={c:i for i,c in enumerate(palette)}
-            pixels=sheet.get_flattened_data() if hasattr(sheet,'get_flattened_data') else sheet.getdata()
-            indexed=Image.frombytes('P',sheet.size,bytes(lookup[c] for c in pixels))
-            indexed.putpalette(bytes(v for c in palette for v in c),rawmode='RGBA')
-            assert indexed.convert('RGBA').tobytes()==sheet.tobytes()
-        else:
-            indexed=sheet.convert('P',palette=Image.Palette.ADAPTIVE,colors=256)
-        indexed.save(path,optimize=True)
+        assert sheet.getcolors(256) is not None
+        save_layer(sheet, path)
         print(paint.__name__,path.stat().st_size)

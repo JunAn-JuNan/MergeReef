@@ -564,5 +564,5 @@ def coyote(f):
 
 if __name__ == '__main__':
     render(fennec,jerboa,camel,falcon,tortoise,oryx,scorpion,owl,hedgehog,scarab)
-    render(sandcat,thornydevil,sidewinder,jackrabbit,hoopoe,compact=True)
-    render(roadrunner,bighorn,armadillo,tarantula,coyote,compact=True)
+    render(sandcat,thornydevil,sidewinder,jackrabbit,hoopoe)
+    render(roadrunner,bighorn,armadillo,tarantula,coyote)

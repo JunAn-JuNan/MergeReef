@@ -658,5 +658,5 @@ def wilddog(f):
 
 if __name__ == '__main__':
     render(giraffe,elephant,lion,zebra,roller,rhino,ostrich,meerkat,pangolin,secretarybird)
-    render(cheetah,warthog,vulture,aardvark,kudu,compact=True)
-    render(hyena,wildebeest,porcupine,guineafowl,wilddog,compact=True)
+    render(cheetah,warthog,vulture,aardvark,kudu)
+    render(hyena,wildebeest,porcupine,guineafowl,wilddog)

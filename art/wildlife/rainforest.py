@@ -572,5 +572,5 @@ def cassowary(f):
 
 if __name__ == '__main__':
     render(jaguar,treefrog,toucan,macaw,morpho,tapir,chameleon,hummingbird,squirrelmonkey,flyingfox)
-    render(redpanda,hornbill,leafcutter,anteater,orangutan,compact=True)
-    render(okapi,tiger,atlasmoth,lemur,cassowary,compact=True)
+    render(redpanda,hornbill,leafcutter,anteater,orangutan)
+    render(okapi,tiger,atlasmoth,lemur,cassowary)
