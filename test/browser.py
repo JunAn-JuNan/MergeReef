@@ -243,7 +243,9 @@ def run(browser, folder, width, lang):
             page.click('#animals')
             assert page.locator('.gallery canvas').count()==int(page.text_content('#animalCount'))>=10
             page.click('[data-pool=special]')
-            assert page.locator('.gallery button[aria-pressed=true]').count()==2
+            selected=page.locator('.gallery button[aria-pressed=true]')
+            assert selected.count()==int(page.text_content('#animalCount'))-8
+            assert selected.count()==page.locator('.gallery button.special').count()
             page.click('#close')
         else:
             assert page.locator('#sea [role=option]').count()==7

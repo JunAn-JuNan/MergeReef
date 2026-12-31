@@ -340,5 +340,125 @@ def scarab(f):
         f.line('fffcd2',1,(51,27-k),(51,27+k))
 
 
+def sandcat(f):
+    a,b,c='994930','e59851','ffce7a'
+    y=36+f.bob
+    h=y-9+f.nod
+    for j in range(13):
+        t=j/12
+        v=y+2-17*t*t+4*sin(f.t-3*t)*t
+        f.oval(23-17*t,v,3,3,a if j in (6,7,10,12) else c)
+    f.walk((24,38),y,8,4,4,(a,b,c),CREAM)
+    for x in (22,27,32):
+        f.poly(a,(x,y-6),(x+3,y-6),(x+1,y))
+    for d in (-1,1):
+        u=44+16*d
+        f.poly(a,(44,h),(u,h-13+f.ear),(u-d,h-3),(44+d*9,h+3))
+        f.poly('f5807d',(44+d*7,h-4),(u-d*2,h-10+f.ear),(u-d*3,h-2))
+    f.oval(44,h,13,11,c)
+    f.oval(44,h+5,11,6,CREAM)
+    for x in (39,49):
+        f.eye(x,h-1,False,'3cb4b7')
+        f.line(a,2,(x,h-9),(x,h-6))
+    f.box(43,h+3,4,2,'b14744')
+    f.line(a,1,(41,h+6),(44,h+5),(47,h+6))
+    for d in (-1,1):
+        for j in (0,3):
+            f.line(INK,1,(44+d*7,h+3+j),(44+d*16,h+1+2*j))
+
+
+def thornydevil(f):
+    a,b,c='702f41','db5223','ffa432'
+    y=40+f.bob
+    for i in range(17):
+        t=i/16
+        v=y+1-14*t*t+sin(f.t-3*t)*t*5
+        f.oval(22-i,v,4-2*t,4-2*t,b if i%5<3 else c)
+    f.walk((23,39),y,6,3,3,(a,b,c))
+    for j in range(6):
+        x=17+5*j
+        k=y-9-j%3*2+f.breathe
+        f.poly(a,(x-2,y-4),(x-4,k),(x+3,y-4))
+        f.line('ffe37a',2,(x-4,k),(x,y-5))
+        f.oval(x,y+j%2,2,2,a if j%2 else 'ffc857')
+    h=y-5+f.nod
+    f.poly(c,(38,y-5),(39,h-14),(46,h-8),(54,h-12),(53,h-4),(60,h+3),(54,h+8),(40,h+6))
+    f.line(a,1,(47,h+4),(51,h+6),(59,h+3))
+    f.eye(49,h-1,False,'fff090')
+    if f.idle:f.line('ff5590',2,(56,h+5),(60,h+6+f.breathe))
+
+
+def sidewinder(f):
+    a,b,c='88412e','d67433','fac75c'
+    for j in range(5):
+        f.oval(6+j,31+j*3+f.nod,2,2,b if j%2 else CREAM)
+    for j in range(42):
+        x=10+j*.93
+        v=44+3*cos(f.t*2-j*.36)-max(0,j-28)**2*.105
+        f.oval(x,v,4,4,a)
+        f.oval(x,v-1,4,3,c if j%8<5 else b)
+        if j%8==3:f.box(x-2,v-3,3,2,'723444')
+    h=24+f.nod
+    f.oval(48,h,10,7,c)
+    f.oval(50,h+4,8,3,CREAM)
+    f.poly(b,(40,h-3),(38,h-12),(46,h-5),(50,h-10),(53,h-4))
+    f.eye(51,h-1,False,'f48832')
+    f.dot(56,h,a)
+    f.line(a,1,(55,h+4),(52,h+5),(49,h+4))
+    if f.idle or f.i<6:
+        f.line('eb3245',1,(56,h+4),(59,h+6),(61,h+4))
+        f.line('eb3245',1,(59,h+6),(60,h+9))
+
+
+def jackrabbit(f):
+    a,b,c='724156','b5755d','edb477'
+    lift=round(11*f.hop)
+    y=37-lift+f.breathe
+    h=y-9+f.nod
+    f.oval(13,y,5,5,CREAM)
+    f.oval(30,y,15,10,b)
+    f.oval(33,y+3,12,7,CREAM)
+    for j in (0,1):
+        u=22+6*j-round(11*f.hop)
+        v=51-lift-j*round(3*f.hop)
+        f.line(a if not j else c,5,(22,y),(u-5,v-3),(u+5,v-1))
+        f.line(b,3,(36+j*4,y),(34+j*5+10*f.hop,v-1))
+        f.box(33+j*5+10*f.hop,v-1,6,2,CREAM)
+    f.oval(23,y,9,9,c)
+    for j in (0,1):
+        u=40-12*j-14*f.hop+f.ear
+        v=h-19+j*3+10*f.hop
+        f.line(c,7,(43-j*5,h),(u,v))
+        f.line('ee8380',3,(43-j*5,h-4),(u,v))
+        f.oval(u,v,3,3,INK)
+    f.oval(43,h,10,9,c)
+    f.oval(50,h+4,7,4,CREAM)
+    f.eye(46,h)
+    f.box(55,h+1,3,2,a)
+    f.box(52,h+7,2,3,CREAM)
+
+
+def hoopoe(f):
+    y=28+f.breathe
+    h=y-6+f.nod
+    bands=(INK,CREAM,'fc942e')
+    f.wings(30,y,18,bands,True)
+    f.poly(INK,(26,y-2),(4,y+3),(6,y+10),(24,y+6))
+    f.line(CREAM,3,(12,y+2),(14,y+9))
+    f.oval(30,y+1,14,7,'db5d28')
+    f.oval(35,y,11,6,'ffa33f')
+    for i in range(6):
+        u=39-3*i
+        v=h-14+i*2+f.ear
+        f.line('ff8a26',3,(41,h),(u,v))
+        f.line(CREAM,2,(u,v),(u+2,v+2))
+        f.box(u-1,v-1,3,3,INK)
+    f.oval(41,h,7,6,'ffae54')
+    f.line(INK,2,(46,h),(55,h+3),(60,h+9))
+    f.eye(43,h-1,True)
+    f.wings(30,y,18,bands)
+
+
 if __name__ == '__main__':
     render(fennec,jerboa,camel,falcon,tortoise,oryx,scorpion,owl,hedgehog,scarab)
+    render(sandcat,thornydevil,sidewinder,jackrabbit,hoopoe,compact=True)

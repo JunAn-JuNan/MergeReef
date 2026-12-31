@@ -26,7 +26,7 @@ Open the author count, choose a public contributor and use **Copy animal link** 
 
 These galleries use **fictional** contributors. Choose Desert, Rainforest, Savanna, Wetland or Ocean. Ocean remembers your last zone while you edit.
 
-Each of the [82 animals](docs/zh.md#物种编号) has one home in the default lineups. See a squirrel monkey reach for a banana in the rainforest or a pangolin curl its tail on the savanna. Choose **Animals → ✦ New arrivals** to meet both newcomers in each land or wetland scene.
+Each of the [87 animals](docs/zh.md#物种编号) has one home in the default lineups. See a squirrel monkey reach for a banana in the rainforest or a pangolin curl its tail on the savanna. Choose **Animals → ✦ New arrivals** to meet the newcomers in each land or wetland scene.
 
 | [Rainforest · 雾瀑雨林](https://junan-junan.github.io/MergeWild/?theme=rainforest) | [Savanna · 金色草原](https://junan-junan.github.io/MergeWild/?theme=savanna) |
 | --- | --- |

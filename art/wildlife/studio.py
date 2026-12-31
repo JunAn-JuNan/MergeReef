@@ -90,6 +90,35 @@ class Frame:
                 self.line(c,1,(x+width//2,root),(kx+width//2-1,ky),(u+width//2-1,y-1))
             self.box(u-width//2,y-1,width+1,2,hoof if not feline or not back else a)
 
+    def walk(self, hips, y, depth, stride, width, colors, paw=INK):
+        """Lay in both pairs of legs and the lit back of a walking animal."""
+        shade,coat,light=colors
+        x=(hips[0]+hips[1])//2
+        radius=(hips[1]-hips[0])//2+width+1
+        root=y+depth-3
+        self.legs(True,hips,root,stride,width,colors,paw)
+        self.oval(x,y,radius,depth,shade)
+        self.oval(x,y-1,radius,depth-1,coat)
+        self.oval(x-1,y-depth//2,radius-3,depth//2,light)
+        self.legs(False,hips,root,stride,width,colors,paw)
+
+    def wings(self, x, y, span, colors, far=False):
+        """Sweep the tips past the wrist with a small phase delay."""
+        dark,mid,light=colors
+        lift=(6 if self.idle else span)*sin(self.t)-(6 if self.idle else 0)
+        u=x+(6 if far else -8)+round(3*cos(self.t))
+        v=y+lift
+        if far:
+            self.poly(dark,(x-5,y),(u-6,v),(u+11,v),(x+8,y+1))
+            self.line(mid,2,(u-5,v),(u+9,v),(x+5,y))
+            return
+        for j in range(5):
+            tip=(u-14+j*4,v*(1-j*.08)+y*j*.08+2*cos(self.t))
+            self.poly(dark,(x-6,y+3),tip,(tip[0]+4,tip[1]),(x+7,y))
+            self.line(mid,1,tip,(x+j-5,y))
+        self.poly(mid,(x+6,y),(u+5,y+lift*.8),(u-12,y+lift*.75),(x-6,y+3))
+        self.line(light,2,(u-10,y+lift*.64),(u+3,y+lift*.69),(x+6,y))
+
     def finish(self):
         # Dilate each silhouette by one native pixel. Preserve interior cuts.
         mask = self.im.getchannel('A')
@@ -107,7 +136,7 @@ class Frame:
         return frame
 
 
-def render(*actors):
+def render(*actors, compact=False):
     for paint in actors:
         sheet=Image.new('RGBA',(W*FRAMES,H*2))
         for row in range(2):
@@ -126,5 +155,15 @@ def render(*actors):
         path=Path(__file__).with_name(paint.__name__+'.png')
         # Lossless indexed color keeps README images small.
         assert len(sheet.getcolors(257))<=256
-        sheet.convert('P',palette=Image.Palette.ADAPTIVE,colors=256).save(path,optimize=True)
+        if compact:
+            # Use an exact, tightly sized palette for new atlases.
+            palette=[c for _,c in sorted(sheet.getcolors(256),reverse=True)]
+            lookup={c:i for i,c in enumerate(palette)}
+            pixels=sheet.get_flattened_data() if hasattr(sheet,'get_flattened_data') else sheet.getdata()
+            indexed=Image.frombytes('P',sheet.size,bytes(lookup[c] for c in pixels))
+            indexed.putpalette(bytes(v for c in palette for v in c),rawmode='RGBA')
+            assert indexed.convert('RGBA').tobytes()==sheet.tobytes()
+        else:
+            indexed=sheet.convert('P',palette=Image.Palette.ADAPTIVE,colors=256)
+        indexed.save(path,optimize=True)
         print(paint.__name__,path.stat().st_size)
