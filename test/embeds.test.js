@@ -31,6 +31,7 @@ test('README portraits give each person a safe hover target and reuse species fi
     assert.doesNotMatch(pack.markdown,/Some|<b>/);
     const svg=Object.values(pack.files)[0];
     assert.match(svg,/prefers-reduced-motion/);
+    assert.doesNotMatch(svg,/nickname|class="paper"/);
     assert.doesNotMatch(svg,/script|href="https?:/);
     assert.deepEqual(create(data,catalog,{...config,demo:true},url).linked,[]);
   }

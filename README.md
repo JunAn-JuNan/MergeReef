@@ -14,9 +14,9 @@
 
 <!-- mergereef:end -->
 
-Hover over the fox or falcon above to see the author and a commit or PR number. Click for their GitHub profile. **Open the landscape** to follow individual animals as they move.
+Each animal carries its author's name. Hover over a **small portrait** above for a commit or PR number, or click it to open the author's GitHub profile. **Open the landscape** to follow individual animals and see their details on hover.
 
-悬停上面的小狐狸查看仓库主人的提交，悬停猎隼查看贡献者的 PR，点击可访问对应的 GitHub 主页。GitHub 把大图作为一张图片显示，点开后能逐只悬停、长按或用键盘选中动物。
+大图里的姓名框跟着动物走。悬停上方的**小头像**，可以看耳廓狐的提交或猎隼的 PR 编号，点击头像可访问作者主页。点开大图进入观赏页后，可以逐只悬停、长按或用键盘查看贡献记录。
 
 [Meet the fox · 找到耳廓狐](https://junan-junan.github.io/MergeWild/?home=1&author=JunAn-JuNan)　·　[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeWild/?home=1&author=Enrilefty)
 
@@ -42,7 +42,7 @@ These galleries use **fictional** contributors. Try the replay slider to watch t
 
 The ZIP includes a copy of the Markdown in `mergewild-snippet.md`. It never contains a replacement README, your raw data or an access token. Up to 12 linked authors appear as individual animals under the picture. The public viewer link opens the chosen habitat without editing controls and lets visitors browse the entire sample.
 
-The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. On GitHub the whole picture is one link. A standalone SVG in a compatible browser also supports individual links. Some readers show the still frame, including reduced-motion mode.
+Both exports show names directly in the picture. GitHub treats the whole scene as a single image, so the individual links work in the portrait row, the interactive viewer and compatible standalone SVG viewers. The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. Names stay visible in the still frame, including reduced-motion mode.
 
 ## CLI and local use
 

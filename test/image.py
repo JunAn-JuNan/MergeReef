@@ -16,13 +16,18 @@ def capture(page):
     return Image.open(BytesIO(page.screenshot())).convert('RGB')
 
 
-def check(page, file, theme, animal, box):
-    # Exercise genuine profile links separately from the fictional fixture.
+def export(file, theme, animal, authors):
     source=file.with_suffix('.json')
     source.write_text(json.dumps({'format':'mergereef/1','repo':'example/test','pulls':[
-        {'number':7,'author':'octocat','mergedAt':'2026-01-01T00:00:00Z'}]}))
+        {'number':7+i,'author':name,'mergedAt':'2026-01-01T00:00:00Z'}
+        for i,name in enumerate(reversed(authors))]}))
     subprocess.run(['node','scripts/export.js','--from',str(source),
                     '--theme',theme,'--animals',animal,'--out',str(file)], check=True)
+
+
+def check(page, file, theme, animal, box):
+    # Exercise genuine profile links separately from the fictional fixture.
+    export(file, theme, animal, ['octocat'])
     # A README uses an image sandbox. Embedded pixels and CSS must work here.
     raw = base64.b64encode(file.read_bytes()).decode('ascii')
     page.goto('about:blank')
@@ -33,20 +38,60 @@ def check(page, file, theme, animal, box):
     second = capture(page)
     diff = ImageChops.difference(first.crop(box),second.crop(box)).convert('L')
     assert sum(diff.histogram()[64:]) > 300, (theme,'frozen')
-    # Opening the SVG directly adds profiles and hover names.
+    # Both the pale plate and dark lettering must paint without mouse input.
+    for frame in [first,second]:
+        colors=dict((rgb,n) for n,rgb in frame.getcolors(960*408))
+        assert colors.get((255,249,228),0)>1200 and colors.get((22,57,74),0)>100, theme
+    # Opening the SVG directly adds a profile, credit and highlight.
     page.goto(file.as_uri())
     assert page.locator('parsererror').count()==0
     page.emulate_media(reduced_motion='reduce')
     assert page.evaluate('document.getAnimations().length')==0
     target=page.locator('.resident').first
-    tag=target.locator('.nickname')
-    assert tag.evaluate('n=>getComputedStyle(n).opacity')=='0'
+    tag=page.locator('#n0 .nickname')
+    assert tag.text_content()=='@octocat' and tag.evaluate('n=>getComputedStyle(n).opacity')=='1'
+    assert target.locator('title').text_content()=='@octocat · PR #7'
     assert target.get_attribute('href')=='https://github.com/octocat'
-    hit=target.locator('ellipse[fill=transparent]').first
+    hit=target.locator('ellipse[fill=transparent],use').last
+    paper=page.locator('#n0 .paper')
+    normal=paper.evaluate('n=>getComputedStyle(n).fill')
     hit.hover()
-    assert tag.evaluate('n=>getComputedStyle(n).opacity')=='1'
+    assert paper.evaluate('n=>getComputedStyle(n).fill')!=normal
     page.mouse.move(0,0)
     page.emulate_media(reduced_motion='no-preference')
+    target.focus()
+    assert page.locator('#r0 .track,#n0 .track').evaluate_all(
+        'els=>els.every(n=>getComputedStyle(n).animationPlayState==="paused")')
+    target.blur()
+
+
+def crowd(page,file,theme,animal,count):
+    # These logins differ only at the end. Never clip or abbreviate them.
+    names=['x'*37+str(10+i) for i in range(count)]
+    export(file,theme,animal,names)
+    page.goto(file.as_uri())
+    assert page.locator('.nickname').all_text_contents()==['@'+s for s in names]
+    result=page.evaluate("""() => {
+        const animations=document.getAnimations();
+        animations.forEach(a=>a.pause());
+        const labels=Array.from(document.querySelectorAll('.paper'));
+        for(let t=0;t<=24000;t+=375) {
+            animations.forEach(a=>a.currentTime=t);
+            const boxes=[];
+            for(const [i,plate] of labels.entries()) {
+                const b=plate.getBoundingClientRect(), m=plate.getCTM();
+                const artist=document.querySelector('#r'+i+' .track').getCTM();
+                if(b.left<2 || b.right>958 || b.top<2 || b.bottom>406)return ['clipped',i,t];
+                if(m.a!==1 || m.d!==1 || m.b || m.c || Math.abs(m.e-artist.e)>.1)
+                    return ['detached or tilted',i,t];
+                if(boxes.some(r=>b.left<r.right && b.right>r.left && b.top<r.bottom && b.bottom>r.top))
+                    return ['overlap',i,t];
+                boxes.push(b);
+            }
+        }
+        return 'ok';
+    }""")
+    assert result=='ok',(theme,result)
 
 
 if __name__=='__main__':
@@ -57,7 +102,11 @@ if __name__=='__main__':
         for theme,animal,box in [('desert','fennec',(200,248,760,380)),
                                 ('rainforest','macaw',(200,24,760,265)),
                                 ('savanna','elephant',(200,244,760,383)),
-                                ('wetland','capybara',(200,215,760,372))]:
+                                ('wetland','capybara',(200,215,760,372)),
+                                ('lagoon','mandarin',(200,100,760,285))]:
             check(page,Path(tmp)/(theme+'.svg'),theme,animal,box)
+        for theme,animal,count in [('rainforest','macaw',6),('wetland','swan,egret',6),
+                                   ('abyss','orchid',15),('desert','fennec,falcon',2)]:
+            crowd(page,Path(tmp)/(theme+'-many.svg'),theme,animal,count)
         browser.close()
-        print('Embedded motion, reduced motion and direct hover passed.')
+        print('Embedded nameplates, motion, crowd layout, reduced motion and direct hover passed.')

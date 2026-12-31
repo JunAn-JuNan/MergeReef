@@ -35,19 +35,39 @@
     }).join('');
   }
 
-  function nameTag(person, scale,margin) {
+  // GitHub embeds the SVG as a single image. Keep names in the picture and
+  // reserve the longer credit for standalone SVGs and the linked portraits.
+  function nameTag(person, columns, size) {
     const {name,detail}=core.credit(person);
-    const size = Math.min(17,Math.floor(2*(margin-8)/(.65*Math.max(name.length,detail.length))));
-    const subtitle=detail ? '<tspan x="0" dy="1.3em" font-size="'+Math.max(8,size-2)+'">'+esc(detail)+'</tspan>' : '';
-    return `<text class="nickname" y="${-7 * scale - (detail?27:10)}" font-size="${size}" text-anchor="middle">${esc(name)}${subtitle}</text>`;
+    // Allow for two moving neighbours, the border and inner padding. Wrap
+    // long logins without dropping a suffix that distinguishes two authors.
+    const limit=Math.min(290,Math.floor(960/columns)-42);
+    const split=name.length*.6*Math.min(15,size)>limit ? Math.ceil(name.length/2) : name.length;
+    const lines=[name.slice(0,split),name.slice(split)].filter(Boolean);
+    const font=Math.min(size,Math.max(10,Math.floor(limit/(.6*split))));
+    const unit=Math.min(font*.6,limit/split);
+    const half=Math.ceil(split*unit/2)+9;
+    const h=lines.length*(font+2)+8;
+    const text=lines.map((line,i)=>{
+      const y=4+Math.round(font*.84)+i*(font+2);
+      return `<tspan x="0" y="${y}" textLength="${Math.round(line.length*unit)}" lengthAdjust="spacingAndGlyphs">${esc(line)}</tspan>`;
+    }).join('');
+    const plate=`<path class="paper" d="M${4-half} 0H${half-4}v2h2v2h2V${h-4}h-2v2h-2v2H6v2H4v2H2v2h-4v-2h-2v-2h-2v-2H${4-half}v-2h-2v-2h-2V4h2V2h2Z"/>`;
+    return {half,height:h+6,credit:esc(name+(detail?' · '+detail:'')),
+      svg:plate+`<text class="nickname" text-anchor="middle" font-size="${font}">${text}</text>`};
   }
 
-  function resident(person, demo, drawing) {
+  function resident(person, demo, slot, i, drawing, style, labels) {
     const url=core.profile(person,demo);
-    const label=esc(person.author);
+    const {badge,head}=slot;
     const tag=url?'a':'g';
     const href=url?' href="'+url+'" target="_blank" rel="noopener noreferrer"':'';
-    return '<'+tag+' class="resident" aria-label="'+label+'"'+href+'>'+drawing+'</'+tag+'>';
+    // Reuse the very same movement in the last paint layer. Leaves and coral
+    // can cover a tail without hiding the name. Pause both tracks together.
+    style.push(`#r${i}:is(:hover,:focus)~#n${i}{--play:paused;--paper:#bcffdf}`);
+    const label=`<g transform="translate(0 ${-head-badge.height})">${badge.svg}</g>`;
+    labels.push(`<g id="n${i}" aria-hidden="true" pointer-events="none">${drawing.move(label)}</g>`);
+    return `<${tag} id="r${i}" class="resident" aria-label="${badge.credit}"${href}><title>${badge.credit}</title>${drawing.move(drawing.art)}</${tag}>`;
   }
 
   // GitHub treats the large scene as a single image. A separate, transparent
@@ -70,19 +90,59 @@
       '<style>'+animation+'@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>'+art+'</svg>\n';
   }
 
-  function positions(n) {
+  // Readable labels require extra headroom in the exported picture. Leave
+  // the interactive Canvas free to use the full patrol and flight paths.
+  function wildlife(slots) {
+    let ceiling=400;
+    for(const air of [false,true]) {
+      const row=slots.filter(f=>f.air===air);
+      if(!row.length)continue;
+      const count=row.length;
+      for(const f of row)f.badge=nameTag(f.person,count,slots.length<=2?21:18);
+      const step=count===1 ? 960 : Math.max(row[1].cx-row[0].cx,
+        ...row.map(f=>f.badge.half*2+24));
+      for(const [i,f] of row.entries()) {
+        f.cx=480+(i-(count-1)/2)*step;
+        f.dx=Math.min(f.dx,step/2-f.badge.half-6);
+        const top=air?26:Math.min(f.item.anchor,f.item.height+2);
+        f.head=Math.ceil(top*f.size)+4;
+        const above=f.head+f.badge.height;
+        if(!air) {
+          ceiling=Math.min(ceiling,f.cy-f.dy-above-6);
+        } else {
+          const minY=above+16;
+          const maxY=Math.max(minY+12,ceiling-26*f.size);
+          f.dy=Math.min(f.dy,(maxY-minY)/2);
+          f.cy=Math.max(minY+f.dy,Math.min(f.cy,maxY-f.dy));
+        }
+      }
+    }
+    return slots;
+  }
+
+  function positions(shown) {
+    const n=shown.length;
     if (!n) return [];
     const rows = n < 3 ? 1 : n <= 8 ? 2 : 3;
+    const scale = n===1 ? 7.2 : n===2 ? 5.8 : n<=4 ? 4.6 : n<=8 ? 3.8 : 3.3;
+    const head=Math.ceil(7*scale)+8;
     const slots = [];
     let left = n;
     for (let row = 0; row < rows; row++) {
       const count = Math.ceil(left / (rows - row));
-      const y = rows === 1 ? 191 : rows === 2 ? 145 + row * 115 : 106 + row * 89;
-      const range = count === 1 ? 550 : 820;
+      const badges=shown.slice(n-left,n-left+count).map(p=>nameTag(p,count,n<=2?21:n<=8?18:16));
+      const step=Math.max(820/count,...badges.map(b=>b.half*2+24));
+      const reach=[0,327,133,83,60,42][count];
+      // Allow for the four-pixel bob and the largest vertical pulse, even
+      // with two-line names at the surface. Keep the seabed for PR keepsakes.
+      const dive=n===1 ? 58 : n<=4 ? 22 : n<=8 ? 12 : 6;
+      const surface=head+Math.max(...badges.map(b=>b.height))+Math.ceil(dive*1.15)+14;
+      const y=Math.max(surface,rows===1 ? 191 : rows===2 ? 125+row*142 : 90+row*109);
       for (let col = 0; col < count; col++) {
-        const x = 480 - range / 2 + (col + .5) * range / count;
-        const travel = (count === 1 ? 327 : count === 2 ? 133 : count === 3 ? 83 : count === 4 ? 60 : 42);
-        slots.push({ x: Math.round(x), y:y+(count>1 ? (col+row*2)%3*10-10 : 0), travel });
+        const badge=badges[col];
+        const x=Math.round(480+(col-(count-1)/2)*step);
+        const travel=Math.floor(Math.min(reach,step/2-badge.half-6));
+        slots.push({x,y,travel,dive,scale,head,badge});
       }
       left -= count;
     }
@@ -116,7 +176,7 @@
     habitats.check(options,available);
     const wild = habitats.wild(options.theme);
     const shown = people.slice(0, wild ? trails.LIMIT : MAX_FISH);
-    const slots = wild ? trails.layout(shown,available,data.repo,options,960,408) : positions(shown.length);
+    const slots = wild ? wildlife(trails.layout(shown,available,data.repo,options,960,408)) : positions(shown);
     const type = { commits: 'COMMIT AUTHOR', pulls: 'PR AUTHOR', forks: 'FORK OWNER', stars: 'STAR' }[core.kind(data)];
     const count = data.stars ?? people.length;
     const demo=options.demo || data.demo===true;
@@ -124,10 +184,10 @@
       ? shown.length + '/' + count : count) + ' ' + type + (count === 1 ? '' : 'S');
     const title = data.repo + ' · ' + caption + ' · MergeWild';
     const style = [
-      'text{font-family:ui-monospace,Consolas,monospace;font-weight:bold}',
-      '.nickname{opacity:0;fill:#173749;stroke:#ffffeb;stroke-width:4px;stroke-linejoin:round;paint-order:stroke;pointer-events:none}',
-      '.resident:hover .nickname,.resident:focus .nickname{opacity:1}',
-      '.resident:hover>g>g,.resident:focus>g>g,.resident:hover .flip,.resident:focus .flip{animation-play-state:paused!important}',
+      '.nickname{font-family:ui-monospace,Consolas,monospace;font-weight:bold;fill:#16394a}',
+      '.paper{fill:#fff9e4;fill:var(--paper,#fff9e4);stroke:#214654;stroke-width:2;stroke-linejoin:round}',
+      '.resident:is(:hover,:focus){--play:paused}',
+      '.track,.flip{animation-play-state:var(--play,running)!important}',
       '.edge,.near,.bubble,.glint{pointer-events:none}',
       wild ? atlas.STYLE : '',
       '.bob{animation:bob 4s ease-in-out infinite}',
@@ -149,28 +209,26 @@
       '@keyframes twinkle{0%,100%{opacity:.08}50%{opacity:1}}',
       '@media(prefers-reduced-motion:reduce){*{animation:none!important}}'
     ];
-    const defs = new Map(), used=new Set();
+    const defs = new Map(), used=new Set(), labels=[];
     const fish = shown.map((person, i) => {
+      const slot=slots[i];
       if (wild) {
-        const f=slots[i];
-        const tag=nameTag(person,f.item.height*f.size*(f.air?.5:1)/7,Math.min(f.cx,960-f.cx)-f.dx);
-        return resident(person,demo,atlas.svg(f,i,options.atlases,defs,style,tag));
+        return resident(person,demo,slot,i,atlas.svg(slot,i,options.atlases,defs,style),style,labels);
       }
-      const { x, y, travel } = slots[i];
+      const { x, y, travel, scale, dive } = slot;
       const solo = shown.length === 1;
-      const scale = solo ? 7.2 : shown.length === 2 ? 5.8 : shown.length <= 4 ? 4.6 : shown.length <= 8 ? 3.8 : 3.3;
       const item = habitats.pick(available, person, data.repo,options);
       if (!defs.has(item.id)) defs.set(item.id, '<g id="s-' + item.id + '">' + swimmer(item,used) + '</g>');
       const gait = poses.gait(item.id);
       const cycle = {dart:1.8,glide:3.5,pulse:1.87,scuttle:2.4}[gait];
       const duration = Math.round(7+travel/28) + (person.seed % 5) + Number(gait==='pulse')*2;
       const delay = solo ? 0 : -Math.round((person.seed % 91) / 100 * duration*100)/100;
-      const dive = solo ? 58 : shown.length<=4 ? 22 : 12;
       const turns = [[0,0,0,1],[6,.20,-.2,1],[9,.46,-.46,1],[17,.82,.1,.94],[22,.97,.84,.87],
         [25,1,1,.84],[30,.926,.5,.82],[37,.63,-.1,.82],[49,.07,-.42,.85],
         [60,-.49,.31,.94],[70,-.94,.97,1],[75,-1,.7,1.02],[80,-.95,.08,1.03],
         [88,-.64,-.43,1.01],[94,-.29,-.28,1],[100,0,0,1]];
-      const timeline = turns.map(([p,dx,dy,s]) => {
+      if(i===0)style.push('@keyframes depth{'+turns.map(([p,,,s])=>p+'%{transform:scale('+s+')}').join('')+'}');
+      const timeline = turns.map(([p,dx,dy]) => {
         const a=p*Math.PI/50;
         if(gait==='glide') {
           dx=Math.sin(a);dy=.88*Math.sin(2*a-.42);
@@ -185,19 +243,21 @@
           if (p===60) dx=-.39;
         }
         return p+'%{transform:translate('+Math.round(dx*travel)+'px,'+
-          Math.round(dy*dive)+'px) scale('+s+')}';
+          Math.round(dy*dive)+'px)}';
       }).join('');
       style.push('@keyframes swim'+i+'{'+timeline+'}');
-      const tag = nameTag(person, scale,Math.min(x,960-x)-travel);
-      return resident(person, demo, `<g transform="translate(${x} ${y})">
-        <g style="animation:swim${i} ${duration}s linear ${delay}s infinite">
-          <g class="bob" style="animation-delay:-${i % 4}s">${tag}
+      const timing=`${duration}s linear ${delay}s infinite`;
+      const move=content=>`<g transform="translate(${x} ${y})">
+        <g class="track" style="animation:swim${i} ${timing}">
+          <g class="bob track" style="animation-delay:-${i % 4}s">${content}</g>
+        </g>
+      </g>`;
+      const art=`<g class="track" style="animation:depth ${timing}">
             <g class="flip" style="animation-duration:${duration}s;animation-delay:${delay}s"><g style="animation:${gait} ${cycle}s ease-in-out ${-i*.33}s infinite">
               <use xlink:href="#s-${item.id}" transform="scale(${scale}) translate(-10 -7)" shape-rendering="crispEdges"/>
             </g></g>
-          </g>
-        </g>
-      </g>`);
+          </g>`;
+      return resident(person,demo,slot,i,{move,art},style,labels);
     });
     if(!wild)style.push(poses.style(used));
     const bubbles = Array.from({ length: wild?0:21 }, (_, i) => {
@@ -224,6 +284,7 @@ ${wild?'':keepsakes(data,options.bots)}
 ${fish.filter((_,i)=>near(i)).join('\n')}
 ${plane('edge', 8)}
 ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v-3h5z"/>'}
+${labels.join('\n')}
 </g></svg>\n`;
   }
 

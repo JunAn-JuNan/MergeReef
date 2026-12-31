@@ -18,7 +18,7 @@
     if (!habitats.THEMES.includes(config.theme)) fail('theme');
     if (!Number.isInteger(config.pages) || config.pages<1 || config.pages>10) fail('pages');
     if (('labels' in config && typeof config.labels!=='boolean') || typeof config.bots!=='boolean') fail('flags');
-    delete config.labels; // Legacy option. Names now appear on hover only.
+    delete config.labels; // Legacy option. README names are always visible.
     habitats.check(config,habitats.pool(items,config.theme,config.pool));
     return config;
   }
