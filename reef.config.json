@@ -2,7 +2,7 @@
   "repo": "JunAn-JuNan/MergeWild",
   "mode": "commits",
   "theme": "desert",
-  "pool": "native",
+  "pool": "regional",
   "assign": { "JunAn-JuNan": "fennec", "Enrilefty": "falcon" },
   "pages": 1,
   "bots": false

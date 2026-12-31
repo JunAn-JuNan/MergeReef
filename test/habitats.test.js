@@ -33,13 +33,31 @@ test('a README portrait filename identifies a single species across all habitats
   }
 });
 
-test('the complete fictional roster shows all eight native species per land habitat',()=>{
+test('default habitats partition the catalogue without repeating a species',()=>{
+  const all=[...fish,...Object.values(hab.LAND).flat()];
+  const ids=hab.THEMES.flatMap(theme=>{
+    const residents=hab.pool(fish,theme);
+    assert.deepEqual(hab.pool(fish,theme,'regional'),residents);
+    assert.ok(residents.length>=(hab.wild(theme)?10:7),theme);
+    return residents.map(item=>item.id);
+  });
+  assert.deepEqual(ids.sort(),all.map(a=>a.id).sort());
+  assert.equal(new Set(ids).size,ids.length);
+});
+
+test('both new arrivals appear on page one, the original eight remain a separate draw',()=>{
   const core=require('../src/core.js'), data=require('../examples/tidepool.json');
   const who=core.school(data);
   for(const [theme,pool] of Object.entries(hab.LAND)){
     const cast=who.map(p=>hab.pick(pool,p,data.repo,{seed:hab.EXAMPLES[theme]}).id);
     assert.equal(new Set(cast.slice(0,5)).size,5,theme);
-    assert.ok(new Set(cast).size>=8,theme);
+    assert.equal(new Set(cast).size,pool.length,theme);
+    const original=hab.pool(fish,theme,'native');
+    assert.equal(original.length,8);
+    for(const item of hab.NEWCOMERS[theme]){
+      assert.ok(cast.slice(0,5).includes(item.id),theme+' '+item.id);
+      assert.ok(!original.includes(item));
+    }
   }
 });
 
@@ -57,11 +75,12 @@ test('ambient motion is deterministic, fades at the seam and works in both aspec
   }
 });
 
-test('each water habitat demonstrates its three new species without changing the named base pool',()=>{
+test('the first page in each aquatic demo shows every resident once',()=>{
   const core=require('../src/core.js'), data=require('../examples/tidepool.json');
   for(const theme of Object.keys(hab.WATER)){
     const native=hab.pool(fish,theme);
     const cast=core.school(data).map(p=>hab.pick(native,p,data.repo,{seed:hab.EXAMPLES[theme]}).id);
+    assert.equal(new Set(cast.slice(0,native.length)).size,native.length,theme);
     assert.equal(hab.SPECIAL[theme].length,3);
     for(const id of hab.SPECIAL[theme])assert.ok(cast.includes(id),theme+' '+id);
   }

@@ -12,8 +12,9 @@ Run `npm test` and `npm run build` with Node.js 20+. Open `out/site/index.html` 
 
 ## Adding art
 
-- **Aquatic animals** use one JSON file in `species/`. Start with an existing 20 × 14 grid, an eight-color palette and a unique lowercase ID. Use a dot for transparency. Add it to an appropriate pool in `src/species.js`. A new joint mapping in `src/poses.js` is optional.
-- **Wildlife** uses 64 × 56 frames facing right. Each PNG has two rows of 16 frames, one for travel and one for resting. The generator lives in `art/wildlife/`. Set the anchor, stride and pace in `src/habitats.js`. Walkers should touch the same baseline in every stance. Check the smallest screen for foreground occlusion.
+- **Aquatic animals** use one JSON file in `species/`. Start with an existing 20 × 14 grid, an eight-color palette and a unique lowercase ID. Use a dot for transparency. Give the animal one home in `REGIONAL` in `src/habitats.js`. A new joint mapping in `src/poses.js` is optional.
+- **Wildlife** uses 64 × 56 frames facing right. Each PNG has two rows of 16 frames, one for travel and one for resting. The generator lives in `art/wildlife/`. Set the anchor, stride and pace in `NEWCOMERS` in `src/habitats.js`. Walkers should touch the same baseline in every stance. Check the smallest screen for foreground occlusion.
+- **Demo draws** use `EXAMPLES` in `src/habitats.js`. Check the first page after adding residents. Keep the original collections intact so existing `pool=native` links stay reproducible.
 - **Habitats** have two compositions, each split into background, middle, near and edge planes. Use `python art/paint.py lagoon` or `python art/landscapes.py wetland` to rebuild one scene with Pillow. The shipped files let everyone else run MergeWild without Python.
 
 Preview an animal using its ID.

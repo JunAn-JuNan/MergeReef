@@ -267,5 +267,88 @@ def hummingbird(f):
     f.line(c,3,(24,y+wing*.43),(33,y+1))
 
 
+def squirrelmonkey(f):
+    a,b,c,d='60334a','ad5933','eb9232','ffd557'
+    y=33+f.bob
+    # Tail curls up behind the back, with its dark tip trailing the root.
+    curve=[]
+    for j in range(26):
+        t=j/25
+        theta=t*5.1
+        x=24-13*sin(theta*.77)-9*t+sin(f.t-3*t)*t*3
+        v=y+1-13*(1-cos(theta))+8*max(0,t-.54)
+        curve.append((x,v))
+    f.line(a,5,*curve)
+    f.line(c,3,*curve[:20])
+    f.line(d,1,*[(x,v-1) for x,v in curve[:17]])
+    f.legs(True,(24,39),y+6,5,3,(a,b,c),a)
+    f.oval(31,y,13,8,b)
+    f.oval(31,y-2,12,7,c)
+    f.oval(34,y+3,9,5,CREAM)
+    f.oval(24,y+2,6,6,d)
+    f.legs(False,(24,) if f.idle else (24,39),y+6,5,4,(a,c,d),a)
+    h=y-10+f.nod
+    x=44+f.breathe
+    for j in (-1,1):
+        f.oval(x+j*11,h,5,5,c)
+        f.oval(x+j*11,h,3,3,'ee8561')
+    f.oval(x,h,12,12,a)
+    f.oval(x,h-2,11,10,b)
+    f.poly(c,(x-6,h-9),(x-8,h-15),(x-2,h-12),(x+1,h-16),(x+5,h-10))
+    for j in (-1,1):
+        f.oval(x+1+j*5,h+1,6,8,CREAM)
+        f.eye(x+2+j*5,h)
+        f.oval(x+1+j*8,h+4,2,1,'ff9273')
+    f.oval(x+2,h+6,6,4,a)
+    f.box(x+1,h+3,3,2,INK)
+    f.line('ffaf81',1,(x,h+7),(x+2,h+8),(x+5,h+6))
+    if f.idle:
+        # Raise a half-peeled banana to the mouth.
+        v=41-round(4*(1+sin(f.t)))
+        f.line(c,4,(38,y),(41,y+8),(50,v+2))
+        f.line('fff6b1',4,(52,v+3),(54,v-3),(52,v-8))
+        f.poly('ffbd16',(48,v+6),(51,v-2),(57,v-3),(60,v+1),(55,v),(54,v+5))
+        f.oval(50,v+3,3,2,b)
+
+
+def flyingfox(f):
+    # Three long fingers stretch each membrane. Fold them in when hovering.
+    a,b,c,d='362043','612862','944278','cf6381'
+    y=26+f.breathe
+    q=sin(f.t)
+    reach=16 if f.idle else 25
+    for s in (-1,1):
+        def pt(dx,dy):
+            return (32+s*dx,y+dy)
+        wrist=pt(reach*.6,-8+(6 if f.idle else 11)*q)
+        tip=pt(reach+round(cos(f.t)*2),(-11 if f.idle else -2)+(6 if f.idle else 18)*q)
+        m=pt(reach*.77,6+q*13)
+        n=pt(reach*.48,12+q*8)
+        f.poly(b,pt(3,-3),wrist,tip,pt(reach*.78,1+q*14),m,
+               pt(reach*.58,6+q*9),n,pt(9,9+q*4),pt(4,14))
+        f.poly(c,wrist,tip,pt(reach*.78,1+q*14),m)
+        for finger in (tip,m,n,pt(4,14)):
+            f.line(a,2,wrist,finger)
+            f.line(d,1,(wrist[0],wrist[1]+1),finger)
+        f.line(a,3,pt(5,0),wrist,tip)
+        f.line('d592d3',1,pt(5,-1),(wrist[0],wrist[1]-1),tip)
+        f.line(CREAM,1,wrist,(wrist[0]-s,wrist[1]-3))
+        f.box(31+s*4,y+13,3,3,'de824a')
+    f.oval(32,y+6,7,10,a)
+    f.oval(33,y+2,8,7,'dc6633')
+    f.poly('ffab42',(26,y-1),(40,y),(37,y+7),(35,y+5),(32,y+10),(30,y+5))
+    h=y-4+f.nod
+    for s in (-1,1):
+        u=33+10*s
+        f.poly(a,(u,h+1),(u+s*2,h-13),(u-s*8,h-6))
+        f.line('f07c78',2,(u+s,h-9),(u-s*3,h-4))
+    f.oval(33,h,10,8,a)
+    f.oval(34,h+3,6,4,'944548')
+    for x in (29,39):
+        f.eye(x,h-1,True,'ffb33d')
+    f.oval(34,h+2,2,1,INK)
+    f.line(CREAM,1,(32,h+4),(34,h+5),(37,h+4))
+
+
 if __name__ == '__main__':
-    render(jaguar,treefrog,toucan,macaw,morpho,tapir,chameleon,hummingbird)
+    render(jaguar,treefrog,toucan,macaw,morpho,tapir,chameleon,hummingbird,squirrelmonkey,flyingfox)

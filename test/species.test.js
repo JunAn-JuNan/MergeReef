@@ -42,7 +42,7 @@ test('original presets and native water pools cover every species, with explicit
   const habitats=require('../src/habitats.js');
   const extra=new Set();
   for (const [theme,name] of Object.entries(habitats.WATER)) {
-    const native=habitats.pool(items,theme);
+    const native=habitats.pool(items,theme,'native');
     const additions=habitats.SPECIAL[theme]||[];
     assert.deepEqual(native.map(i=>i.id),[...species.POOLS[name],...additions]);
     for (const id of additions) {

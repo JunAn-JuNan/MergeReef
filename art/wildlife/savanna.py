@@ -274,5 +274,83 @@ def meerkat(f):
     f.line(b,1,(x+2,h+4),(x+2,h+5),(x,h+6))
 
 
+def pangolin(f):
+    a,b,c,d='542f44','954950','d77846','ffbf68'
+    y=37+f.bob
+    curl=(1-cos(f.t))*.5 if f.idle else 0
+    # Tuck the snout against the chest and swing the tail over the scale armour.
+    def scale(x,v,k):
+        f.poly(a,(x-k,v),(x,v-k),(x+k,v),(x-2,v+k+1))
+        f.poly(b,(x-k,v),(x,v-k),(x+k,v),(x-1,v+k-1))
+        f.poly(c,(x-k,v),(x,v-k),(x+k,v),(x,v+1))
+        f.line(d,1,(x-1,v-k+1),(x+1,v-k+1),(x+k-1,v))
+
+    hips=(26,41-round(curl*4))
+    for back in (True,False):
+        if not back:
+            f.oval(33,y,16,12,a)
+            f.oval(36,y+3,12,9,'f6ac69')
+        f.legs(back,hips,y+8,4,4,(a,b,c),a)
+    h=y+1+f.nod+round(curl*5)
+    x=49-round(curl*10)
+    f.oval(x,h,8,7,c)
+    f.poly('ffc374',(x-6,h+3),(x+2,h-4),(x+12,h+5),(x+10,h+7),(x-1,h+7))
+    f.eye(x+3,h)
+    f.box(x+10,h+4,3,2,INK)
+    f.line(a,1,(x+10,h+7),(x+6,h+6))
+    f.oval(x-2,h+3,2,1,'f48a66')
+    for j in range(3):
+        for i in range(4 if j==1 else 5):
+            u=20+i*6+j%2*3
+            v=y-10+j*5+round((u-32)**2*.027)
+            scale(u,v,4)
+    for j in range(11):
+        t=j/10
+        angle=3.14+t*3.36
+        x=(20-15*t)*(1-curl)+(33+16*cos(angle))*curl
+        v=(y+8*t+t*3*sin(f.t-t*3))*(1-curl)+(y+16*sin(angle))*curl
+        scale(x,v,round(5-3*t))
+
+
+def secretarybird(f):
+    a,b,c,d='283052','657094','b7c6d2','fffcda'
+    y=25+f.bob
+    # Long shanks alternate in a high step. At rest, stamp a foot.
+    for j in (0,1):
+        t=f.t+j*3.1416
+        lift=max(0,sin(t)) if not f.idle else (max(0,sin(f.t))**2 if j else 0)
+        x=29+5*j
+        u=x+(cos(t)*6 if not f.idle else (12*lift+2 if j else -3))
+        v=51-round(lift*(13 if f.idle else 6))
+        f.line(a,5,(x,y+3),(x+1,y+10))
+        f.line('da5530',3,(x+1,y+10),(x-2,40-lift*3),(u,v-1))
+        f.line('ffbd48',1,(x+2,y+10),(x-1,40-lift*3),(u+1,v-1))
+        f.box(u-2,v-1,8,2,INK)
+    for k in (0,1):
+        v=y+11+k*4+f.nod
+        f.line(a,3,(27,y+2),(6+k*2,v))
+        f.line(d,2,(10+k*2,v-2),(5+k*2,v))
+    f.oval(30,y,14,7,c)
+    f.oval(32,y+1,11,5,d)
+    h=12+f.nod
+    f.line(c,8,(38,y),(41,h+6),(45,h))
+    f.line(d,4,(41,y),(44,h+6),(46,h))
+    for j in range(5):
+        end=(24-j%2*4,h-5+3*j+f.ear)
+        f.line(a,1,(44,h),end)
+        f.oval(*end,3,1,a)
+    f.oval(46,h,8,7,c)
+    f.line(d,2,(42,h-6),(47,h-7),(51,h-6))
+    f.oval(49,h,5,4,'fa602b')
+    f.poly('ffbc30',(53,h-1),(58,h),(60,h+4),(57,h+3),(54,h+4))
+    f.eye(49,h,True)
+    f.line(INK,1,(46,h-3),(51,h-3),(52,h-4))
+    f.poly(a,(37,y),(24,y-5),(11,y+2),(9,y+6),(27,y+5))
+    f.poly(b,(38,y),(30,y-7),(21,y-4),(14,y+2),(25,y+4))
+    f.poly(c,(38,y),(30,y-6),(23,y-4),(21,y),(29,y+3))
+    for j in range(3):
+        f.line(d,1,(23+j*4,y-2),(27+j*4,y))
+
+
 if __name__ == '__main__':
-    render(giraffe,elephant,lion,zebra,roller,rhino,ostrich,meerkat)
+    render(giraffe,elephant,lion,zebra,roller,rhino,ostrich,meerkat,pangolin,secretarybird)

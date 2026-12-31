@@ -264,5 +264,73 @@ def kingfisher(f):
         f.box(19+q+i*3,y+wing*(.65-i*.1)+2,2,1,'9cfff6')
 
 
+def alligator(f):
+    a,b,c,d='185049','327b47','84be43','d9e95d'
+    y=36+f.breathe
+    t=y-4+round(4*sin(f.t))
+    f.poly(b,(23,y+6),(8,y+4),(3,t),(4,t-7),(10,t-2),(22,y-3))
+    f.line(d,2,(4,t-6),(11,t-1),(18,y))
+    f.oval(24,y,16,6,b)
+    f.oval(24,y-2,14,5,c)
+    for j in range(5):
+        x=13+4*j
+        v=y-6+abs(j-2)
+        f.poly(a,(x-3,v+2),(x,v-4),(x+3,v+2))
+        f.line(d,1,(x,v-3),(x+2,v+1))
+        f.box(x-2,y+1+j%2*2,3,2,b)
+    f.oval(39,y-2,11,8,c)
+    # The lower jaw stays right at the waterline during a yawn.
+    gape=round(12*max(0,sin(f.t))**2) if f.idle else 0
+    f.oval(46,y+3,14,3,'ffdf7a')
+    f.poly('9d3450',(36,y),(58,y-2-gape),(58,y+2),(42,y+3))
+    f.line('ff8a7c',2,(44,y+1),(55,y+1))
+    for j in range(4):
+        u=42+j*5
+        v=y-2-gape*(u-36)/22
+        f.poly(CREAM,(u-2,v),(u+1,v),(u,v+4))
+    f.poly(c,(34,y-7),(58,y-7-gape),(60,y-3-gape),(42,y-1),(35,y))
+    f.line(d,2,(39,y-7),(57,y-7-gape))
+    f.oval(57,y-7-gape,3,2,c)
+    f.box(57,y-8-gape,2,2,a)
+    for x in (41,34):
+        f.oval(x,y-9,5,6,b)
+        f.oval(x,y-10,4,5,c)
+        f.eye(x,y-10,True,'fff8ae')
+    f.oval(32,y-4,2,1,'f0a448')
+    f.line(a,1,(36,y),(39,y+2),(51,y+2))
+    wake(f)
+
+
+def pelican(f):
+    a,b,c,d='535078','999ac4','ffded1','fff9e6'
+    y=34+f.breathe
+    # Hinge the pouch below a long, rigid upper bill.
+    dip=round(7*(1-cos(f.t))) if f.idle else f.nod
+    h=14+dip
+    x=35+round(2*sin(f.t))
+    neck=[(32,y),(37,y-6),(x-4,h+6),(x,h)]
+    f.line(b,10,*neck)
+    f.line(d,7,*[(u+1,v-1) for u,v in neck])
+    f.oval(25,y,17,8,c)
+    f.oval(25,y-2,16,7,d)
+    f.poly(a,(30,y),(9,y-4),(4,y-9+f.nod),(6,y+2),(15,y+5))
+    f.oval(21,y-2,12,6,b)
+    f.oval(24,y-3,11,6,c)
+    for j in range(4):
+        f.line(d,2,(23+j*3,y-6),(14+j*4,y-2),(12+j*4,y+1))
+    f.poly(c,(x,h-5),(x-13,h-7+f.breathe),(x-10,h-3),(x-14,h-2),(x-5,h+2))
+    f.oval(x,h,8,7,d)
+    f.oval(x+2,h,5,4,'feb175')
+    v=h+4+round(dip*.46)
+    f.poly('db5736',(x,h+3),(59,v),(53,v+4),(x+7,h+13),(x+2,h+11))
+    f.poly('ff9041',(x+1,h+4),(58,v),(53,v+3),(x+7,h+11),(x+3,h+10))
+    f.line('ffcf5a',2,(x+4,h+6),(x+7,h+9),(x+12,h+8))
+    f.poly('ffbd36',(x+5,h-2),(59,v-2),(60,v+2),(57,v),(x+2,h+3))
+    f.line('fff5a5',1,(x+7,h-1),(58,v-2))
+    f.line('ae4134',1,(x+2,h+3),(57,v))
+    f.eye(x+2,h-1,True,'85e2e4')
+    wake(f)
+
+
 if __name__ == '__main__':
-    render(mallard,capybara,otter,egret,dragonfly,swan,beaver,kingfisher)
+    render(mallard,capybara,otter,egret,dragonfly,swan,beaver,kingfisher,alligator,pelican)

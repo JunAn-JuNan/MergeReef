@@ -49,7 +49,7 @@ async function main() {
   if (opts.help || positionals.length + Number(Boolean(opts.from)) + Number(Boolean(opts.config)) !== 1) {
     console.log('node scripts/export.js OWNER/REPO | --from reef.json | --config reef.config.json\n' +
       '  [--mode auto|pulls|commits|forks|stars] [--theme ' + card.THEMES.join('|') + '] [--pages 1..10]\n' +
-      '  [--pool native|classic|all|polar|garden|deep|festival | --animals fennec,camel]\n' +
+      '  [--pool regional|native|classic|all|polar|garden|deep|festival | --animals fennec,camel]\n' +
       '  [--seed 0..4294967295 | --shuffle]\n' +
       '  [--bots] [--out out/reef.svg] [--snapshot out/reef.json]');
     if (!opts.help) process.exitCode = 1;
@@ -64,7 +64,7 @@ async function main() {
   }
   const preset = opts.config ? config.parse(JSON.parse(fs.readFileSync(opts.config, 'utf8')),catalog()) : {};
   const options = { ...preset,...opts };
-  if(opts.theme && opts.theme!==preset.theme && !opts.pool) options.pool='native';
+  if(opts.theme && opts.theme!==preset.theme && !opts.pool) options.pool='regional';
   if(opts.theme && opts.theme!==preset.theme || opts.animals || opts.pool) options.assign={};
   if(opts.seed!==undefined && opts.shuffle) throw new Error('Choose --seed or --shuffle.');
   if(opts.seed!==undefined) options.seed=Number(opts.seed);

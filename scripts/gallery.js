@@ -12,7 +12,7 @@ const dir=path.resolve(__dirname,'../docs/gallery');
 fs.mkdirSync(dir,{recursive:true});
 for (const theme of ['rainforest','savanna','wetland','lagoon']) {
   const seed=EXAMPLES[theme]||0;
-  const people=core.school(demo).slice(0,theme==='lagoon'?12:5);
+  const people=core.school(demo).slice(0,theme==='lagoon'?7:5);
   const data=core.snapshot(demo.repo,demo.pulls.filter(p=>people.some(who=>who.author===p.author)));
   const svg=render(data,{theme,seed,demo:true});
   const file=path.join(dir,theme+'.svg');

@@ -106,8 +106,16 @@ if __name__=='__main__':
         page=browser.new_page(viewport={'width':960,'height':408})
         page.set_default_timeout(4000)
         for theme,animal,box in [('desert','fennec',(200,248,760,380)),
+                                ('desert','hedgehog',(200,248,760,380)),
+                                ('desert','scarab',(200,248,760,380)),
+                                ('rainforest','squirrelmonkey',(200,235,760,380)),
+                                ('rainforest','flyingfox',(200,24,760,265)),
                                 ('rainforest','macaw',(200,24,760,265)),
                                 ('savanna','elephant',(200,244,760,383)),
+                                ('savanna','secretarybird',(200,244,760,383)),
+                                ('savanna','pangolin',(200,244,760,383)),
+                                ('wetland','alligator',(200,215,760,372)),
+                                ('wetland','pelican',(200,215,760,372)),
                                 ('wetland','capybara',(200,215,760,372)),
                                 ('lagoon','mandarin',(200,100,760,285))]:
             check(page,Path(tmp)/(theme+'.svg'),theme,animal,box)

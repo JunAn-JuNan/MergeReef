@@ -263,5 +263,82 @@ def owl(f):
     f.line(d,1,(x-2,h-10),(x+2,h-10))
 
 
+def hedgehog(f):
+    # A desert hedgehog sniffs the air, with a cactus bloom caught in its spines.
+    shadow,rust,sand,tip='583046','a14b38','e88643','ffda7b'
+    y=36+f.bob
+    f.legs(True,(19,39),y+9,3,3,(shadow,rust,sand))
+    f.oval(29,y,21,12,rust)
+    f.oval(30,y+3,20,9,CREAM)
+    f.legs(False,(19,39),y+9,3,3,(shadow,rust,sand),shadow)
+    f.oval(26,y-2,18,13,shadow)
+    for i,(x,v,n) in enumerate([(17,-11,5),(11,-5,6),(10,1,5),(12,6,4)]):
+        for j in range(n):
+            u=x+j*6
+            z=y+v+round((u-26)**2*.021)
+            point=u-6-f.breathe
+            f.poly(rust,(u-4,z+2),(point,z-7),(u+4,z-1),(u+4,z+3))
+            f.poly(sand,(u-2,z),(point,z-7),(u+3,z-2))
+            f.line(tip,2,(point,z-7),(u-2,z-5))
+    h=y+(round(3*cos(f.t)) if f.idle else f.nod)
+    f.oval(44,h,10,10,sand)
+    f.oval(38,h-9,5,6,tip)
+    f.oval(38,h-9,3,4,'d86556')
+    f.poly(CREAM,(33,h+6),(41,h-3),(48,h-6),(52,h-3),(60,h+3),
+           (51,h+8),(41,h+10),(36,h+8))
+    f.eye(47,h-1)
+    f.oval(58,h+2+f.breathe,2,2,INK)
+    f.dot(58,h+1+f.breathe,'fffdf1')
+    f.line(shadow,1,(56,h+5),(52,h+6),(50,h+5))
+    f.oval(43,h+4,3,1,'ff9885')
+    x=25+f.breathe
+    f.poly('258566',(x-2,y-14),(x-12,y-20),(x-5,y-20),(x,y-17),(x+9,y-23),(x+6,y-17))
+    for j in range(5):
+        a=j*1.257+f.breathe*.2
+        f.oval(x+4*sin(a),y-19+4*cos(a),3,3,'fc486a' if j%2 else 'd32658')
+    f.oval(x,y-19,2,2,'ffd439')
+    f.box(x-1,y-20,2,1,CREAM)
+
+
+def scarab(f):
+    # The front feet brace the ball. Its flecks rotate, the highlight stays put.
+    a,b,c,d='242356','24469b','119caa','5ffcdc'
+    x,y=21,40+f.bob
+    for back in (True,False):
+        for i in range(3):
+            t=f.t+i*3.14+back*3.14
+            u=x-10+i*9+(0 if f.idle else 4*cos(t))
+            v=51-(0 if f.idle else 4*max(0,sin(t)))
+            if i==2:
+                u,v=38,39+round(3*sin(t))
+            f.line(a,3,(x-5+i*5,y+2),(u-2,y+4),(u,v-1))
+            f.line(c,1,(x-5+i*5,y+1),(u-2,y+3),(u,v-2))
+            f.box(u-1,v-1,4,2,INK)
+        if back:
+            f.oval(x,y-3,13,10,a)
+            f.oval(x,y-5,12,9,b)
+            f.oval(x,y-7,11,6,c)
+            for j in range(3):
+                f.line(a,1,(x-6+j*5,y-11),(x-9+j*5,y-7),(x-9+j*5,y))
+                f.line(d,1,(x-5+j*5,y-12),(x-7+j*5,y-9))
+            f.line('a0ffe7',2,(14,y-11),(20,y-13),(24,y-13))
+    f.oval(30,y-2,7,7,c)
+    f.line(a,2,(30,y-8),(29,y-12),(32,y-16+f.ear))
+    f.oval(32,y-16+f.ear,2,2,'ffaf3d')
+    f.oval(49,40,11,11,'a6442e')
+    f.oval(49,39,11,10,'e57823')
+    f.oval(49,37,10,8,'ffc435')
+    for j in range(6):
+        angle=j*1.047+(0 if f.idle else f.t/3)
+        f.oval(49+7*cos(angle),40+7*sin(angle),1,1,'dc7522' if j%2 else 'fff187')
+    f.line('fffbaf',2,(41,36),(44,32),(49,31))
+    f.box(44,35,2,2,'fffef0')
+    f.eye(31,y-3,False,'85efdd')
+    if f.idle:
+        k=round(4*(1+cos(f.t)))
+        f.line('fffcd2',1,(51-k,27),(51+k,27))
+        f.line('fffcd2',1,(51,27-k),(51,27+k))
+
+
 if __name__ == '__main__':
-    render(fennec,jerboa,camel,falcon,tortoise,oryx,scorpion,owl)
+    render(fennec,jerboa,camel,falcon,tortoise,oryx,scorpion,owl,hedgehog,scarab)

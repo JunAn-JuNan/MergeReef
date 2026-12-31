@@ -8,8 +8,7 @@
   'use strict';
   const WATER = { lagoon:'classic', twilight:'festival', abyss:'deep',
     lotus:'garden', arctic:'polar', ruins:'garden' };
-  // Each water habitat adds its own residents to an existing collection.
-  // An explicit legacy collection keeps the exact original selection.
+  // Three signature animals per scene, also selectable on their own.
   const SPECIAL = {
     arctic:['narwhal','beluga','seaangel'],
     ruins:['oarfish','cuttlefish','seadragon'],
@@ -18,11 +17,21 @@
     twilight:['parrotfish','lobster','sailfish'],
     lagoon:['mandarin','idol','dolphin']
   };
+  // Each aquatic species has one home in the new default draw. WATER
+  // above still maps old "native" URLs and owner files to their original pools.
+  const REGIONAL = {
+    lagoon:['blueberry','tangerine','sunbeam','bubble'],
+    arctic:['ice','tux','orion','mint'],
+    abyss:['dumbo','midnight','orchid','ribbon'],
+    lotus:['koi','mochi','silk','prawn'],
+    twilight:['poppy','saw','luna','pearl'],
+    ruins:['pistachio','pumpkin','ember','bamboo']
+  };
   // Distance per animation cycle (sprite pixels), cycle seconds, visual scale,
   // vertical anchor and visual height. Wing beats and strides are independent.
   const animal = (id,zh,en,gait,stride,cycle,scale,anchor=52,height=46) =>
     ({ id,name:{zh,en},gait,stride,cycle,scale,anchor,height });
-  const LAND = {
+  const ORIGINAL = {
     desert: [
       animal('fennec','耳廓狐','Fennec fox','walk',20,.79,1,52,46),
       animal('camel','单峰驼','Dromedary','walk',24,1.23,1.19),
@@ -64,29 +73,46 @@
       animal('kingfisher','翠鸟','Common kingfisher','fly',24,.56,.81,28,46)
     ]
   };
+  const NEWCOMERS = {
+    desert:[
+      animal('hedgehog','沙漠刺猬','Desert hedgehog','walk',12,.85,.86,52,42),
+      animal('scarab','圣甲虫','Scarab beetle','walk',22,1.14,.82,52,37)
+    ],
+    rainforest:[
+      animal('squirrelmonkey','松鼠猴','Squirrel monkey','walk',20,.76,.96,52,46),
+      animal('flyingfox','大狐蝠','Large flying fox','fly',25,.74,.94,28,45)
+    ],
+    savanna:[
+      animal('secretarybird','蛇鹫','Secretarybird','walk',24,1.04,1.09,52,50),
+      animal('pangolin','南非穿山甲','Ground pangolin','walk',16,1.13,.97,52,36)
+    ],
+    wetland:[
+      animal('alligator','短吻鳄','Alligator','paddle',22,1.22,1.12,43,27),
+      animal('pelican','白鹈鹕','Great white pelican','paddle',23,1.52,1.1,43,41)
+    ]
+  };
+  const LAND=Object.fromEntries(Object.entries(ORIGINAL).map(([theme,animals])=>
+    [theme,[...NEWCOMERS[theme],...animals]]));
   const THEMES = [...Object.keys(WATER),...Object.keys(LAND)];
   // Curated draws keep the fictional example varied. Real repositories
   // never depend on these seeds.
   const EXAMPLES = {
-    arctic:648,
-    ruins:436,
-    lotus:1064,
-    abyss:937,
-    twilight:1413,
-    desert:4291,rainforest:590,savanna:1230,wetland:1763,
-    lagoon:697
+    arctic:7169,ruins:4012,lotus:3923,abyss:5026,twilight:11465,lagoon:1603,
+    desert:52800,rainforest:18505,savanna:261627,wetland:23215
   };
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };
 
-  function pool(fish,theme='lagoon',choice='native') {
+  function pool(fish,theme='lagoon',choice='regional') {
     if (!THEMES.includes(theme)) throw new core.ReefError('badConfig','theme');
     if (!wild(theme)) {
-      const ids=[...species.POOLS[WATER[theme]],...(SPECIAL[theme]||[])];
-      return species.pool(fish,choice==='native' ? ids : choice);
+      if(choice==='regional')return species.pool(fish,[...SPECIAL[theme],...REGIONAL[theme]]);
+      if(choice==='native')return species.pool(fish,[...species.POOLS[WATER[theme]],...SPECIAL[theme]]);
+      return species.pool(fish,choice);
     }
     const local = LAND[theme];
-    if (choice==='native' || choice==='all') return local;
+    if (choice==='native') return ORIGINAL[theme];
+    if (choice==='regional' || choice==='all') return local;
     if (!Array.isArray(choice) || !choice.length || choice.length>local.length ||
         new Set(choice).size!==choice.length) bad();
     return choice.map(id=>local.find(a=>a.id===id)||bad(id));
@@ -114,5 +140,5 @@
     return species.pick(available,who.author,seed ? repo+'#'+seed : repo);
   }
 
-  return { WATER, SPECIAL, LAND, THEMES, EXAMPLES, wild, pool, check, pick };
+  return { WATER, SPECIAL, LAND, NEWCOMERS, THEMES, EXAMPLES, wild, pool, check, pick };
 });
