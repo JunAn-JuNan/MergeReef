@@ -198,23 +198,17 @@ window.ReefMuseum = function createMuseum(ui) {
     if(mode==='stars'){paintStars(ctx,w,h,time);return;}
     if(!items.length)return;
     if(tank.works && highlight && !tank.paused) {
-      const actor=tank.scene.fish.find(f=>f.person===tank.focus&&!f.hidden);
-      const u=(time-startTime)/.83;
-      if(actor && u>=0 && u<1) {
-        const {site,job}=tank.works;
-        const target=ReefWorks.place(site,w,h);
-        const x=actor.x+(target.x-actor.x)*u;
-        const y=actor.y+(target.y-actor.y)*u-h*.25*Math.sin(Math.PI*u);
-        const z=target.z+1;
+      const u=(time-startTime)/.92;
+      if(u>=0 && u<1) {
+        const {x,y,z}=ReefWorks.place(tank.works.site,w,h);
         ctx.save();
-        ctx.translate(Math.round(x),Math.round(y));
-        ctx.rotate(u*Math.PI);
-        ctx.fillStyle='#173149';
-        ctx.fillRect(-4*z,-2*z,8*z,4*z);
-        ctx.fillStyle=job[2];
-        ctx.fillRect(-3*z,-z,6*z,2*z);
-        ctx.fillStyle='#ffffd1';
-        ctx.fillRect(-2*z,-z,2*z,z);
+        ctx.globalAlpha=Math.sin(Math.PI*u);
+        ctx.fillStyle='#fff5b2';
+        for(let i=0;i<7;i++){
+          const a=x+z*(i-3)*4,b=y-z*(2+u*16+6*Math.cos(i*5));
+          ctx.fillRect(a-z,b,3*z,z);
+          ctx.fillRect(a,b-z,z,3*z);
+        }
         ctx.restore();
       }
     }

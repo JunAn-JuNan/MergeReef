@@ -23,7 +23,8 @@ function build(options = {}) {
   const archive = options.archive ? JSON.parse(fs.readFileSync(options.archive,'utf8')) : null;
   if (archive && history.open(archive).repo !== owner.repo) throw new Error('Wrong repository archive.');
   const published=options.samples ? samples(JSON.parse(fs.readFileSync(options.samples,'utf8'))) : [];
-  const assets = { animals,owner,scenes,demo,archive,published,atlases:atlases(),license:read('LICENSE') };
+  const growth='data:image/png;base64,'+fs.readFileSync(path.join(base,'art/growth.png')).toString('base64');
+  const assets = { growth,animals,owner,scenes,demo,archive,published,atlases:atlases(),license:read('LICENSE') };
   const mark = read('art/mark.svg').trim();
   const favicon = 'data:image/svg+xml;base64,'+Buffer.from(mark).toString('base64');
   const js = ['src/core','src/species','src/github','src/poses','src/history','src/gifts',

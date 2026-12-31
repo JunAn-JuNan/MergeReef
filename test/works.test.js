@@ -24,16 +24,11 @@ test('work follows actual selected animals and the timeline prefix, not PR numbe
 test('every project grows within a bounded layout at both sizes',()=>{
   for(const theme of hab.THEMES) {
     const final=build(theme,1099);
-    assert.equal(final.plots.length,6);
+    assert.equal(final.plots.length,4);
     for(const p of final.plots.filter(Boolean))for(const [w,h] of [[290,320],[1140,480]]) {
-      const {x,y,z}=works.place(p,w,h);
-      let pixels=0;
-      works.blocks(p,(c,a,b,r,s)=>{
-        assert.match(c,/^#[a-f0-9]{6,8}$/);
-        assert.ok(x+a*z>=0&&y+b*z>=0&&x+(a+r)*z<=w&&y+(b+s)*z<=h);
-        pixels+=r*s;
-      });
-      assert.ok(pixels>40);
+      const {x,y,z,cell,stage}=works.place(p,w,h);
+      assert.ok(cell>=0 && cell<8 && stage===2);
+      assert.ok(x-32*z>=0 && x+32*z<=w && y-40*z>=0 && y+8*z<h);
     }
   }
 });
