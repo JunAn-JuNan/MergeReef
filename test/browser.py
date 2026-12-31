@@ -318,7 +318,7 @@ def run(browser, folder, width, lang):
     page.click('#close')
     page.click('#demo')
     assert page.locator('[data-scene=rainforest]').get_attribute('aria-pressed')=='true'
-    assert page.text_content('#animalCount')=='10'
+    assert int(page.text_content('#animalCount'))==page.evaluate('ReefHabitats.LAND.rainforest.length')
     page.set_input_files('#json',folder/'reef.json')
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     page.click('#people')
