@@ -258,8 +258,8 @@ window.ReefMuseum = function createMuseum(ui) {
     prev.setAttribute('aria-label',tr('prev'));next.setAttribute('aria-label',tr('next'));
     const heading=el('strong');
     const lookup=el('input','field');
-    lookup.placeholder=t('PR 号或作者','PR or author');
-    lookup.setAttribute('aria-label',lookup.placeholder);
+    lookup.placeholder=t('#编号 或 @作者','#PR or @author');
+    lookup.setAttribute('aria-label',t('查找 PR 号或作者，纯数字账号请加 @','PR or author. Prefix numeric logins with @.'));
     lookup.type='search';
     const message=el('small');
     message.setAttribute('role','status');
@@ -291,7 +291,11 @@ window.ReefMuseum = function createMuseum(ui) {
       if(matches.firstChild)matches.firstChild.focus();
       else message.textContent=tr('emptySearch');
     };
-    lookup.oninput=clearSearch;
+    lookup.oninput=()=>{
+      clearSearch();
+      const value=lookup.value.trim();
+      if(/^\d+$/.test(value))message.textContent=t('按编号查 PR。查数字账号请加 @。','Digits find a PR. Use @ for numeric logins.');
+    };
     lookup.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();search();}};
     const find=button(t('定位','Find'),search,'ink');
     const tools=el('div','shelfFind');

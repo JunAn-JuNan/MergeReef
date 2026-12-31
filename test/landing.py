@@ -112,6 +112,27 @@ def published_roster(browser, folder, width):
     assert '@USER109' in page.inner_text('#note')
     page.click('#note a')
     assert page.locator('#note a').count()==0 and '100' in page.inner_text('#stats')
+    # A numeric login in the archive must stay distinct from a recent PR
+    # with the same number. Search never loads new records from GitHub.
+    page.click('#shelf')
+    lookup=page.locator('.shelfFind input')
+    lookup.fill('48')
+    assert '@' in page.inner_text('.shelfFind small')
+    lookup.press('Enter')
+    assert page.locator('.shelfGrid .found:focus').get_attribute('data-pr')=='48'
+    lookup.fill('@48')
+    lookup.press('Enter')
+    assert not page.locator('.shelfMatches button').count()
+    assert page.inner_text('.shelfFind small')
+    page.locator('#dialogBody > button.pale').last.click()
+    lookup.fill('@48')
+    lookup.press('Enter')
+    assert page.locator('.shelfMatches button:focus').inner_text().startswith('#6 · ')
+    page.keyboard.press('Enter')
+    assert page.locator('.shelfGrid .found:focus').get_attribute('data-pr')=='6'
+    page.keyboard.press('Enter')
+    assert page.locator('#dialog a').get_attribute('href')=='https://github.com/'+repo+'/pull/6'
+    page.click('#close')
     for path in ['?'+urlsplit(href).query,'?home=1&mode=pulls&author='+old,'?home=1&author='+old]:
         page.goto(url+path)
         assert page.inner_text('#credit strong')=='@'+old
