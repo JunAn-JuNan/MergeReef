@@ -52,7 +52,7 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 
 ## 物种编号
 
-制作页和命令行默认使用「本地物种」`regional`。92 种动物各有一个默认栖息地。下面列出了陆地和湿地的新朋友。
+制作页和命令行默认使用「本地物种」`regional`。97 种动物各有一个默认栖息地。下面列出了陆地和湿地的新朋友。
 
 | 场景 | 新朋友 | 观察提示 |
 | --- | --- | --- |
@@ -64,6 +64,8 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 - **沙漠**　`sandcat` 沙猫、`thornydevil` 棘蜥、`sidewinder` 角响尾蛇、`jackrabbit` 黑尾长耳兔、`hoopoe` 戴胜
 
 - **沙漠**　`roadrunner` 走鹃、`bighorn` 大角羊、`armadillo` 九带犰狳、`tarantula` 沙漠捕鸟蛛、`coyote` 郊狼
+
+- **雨林**　`redpanda` 小熊猫、`hornbill` 犀鸟、`leafcutter` 切叶蚁、`anteater` 大食蚁兽、`orangutan` 红毛猩猩
 
 以下是各场景原有的 8 种动物。选「原版组合」`native` 可单独使用它们。
 
