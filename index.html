@@ -1834,8 +1834,9 @@ body:has(.solo) .solo{inset:37px 0 0}
     const {name,detail}=core.credit(person);
     // Allow for two moving neighbours, the border and inner padding. Wrap
     // long logins without dropping a suffix that distinguishes two authors.
-    const limit=Math.min(290,Math.floor(960/columns)-42);
-    const split=name.length*.6*Math.min(15,size)>limit ? Math.ceil(name.length/2) : name.length;
+    const space=Math.floor(960/columns)-24;
+    const limit=Math.min(290,space-18);
+    const split=name.length*9>limit ? Math.ceil(name.length/2) : name.length;
     const lines=[name.slice(0,split),name.slice(split)].filter(Boolean);
     const font=Math.min(size,Math.max(10,Math.floor(limit/(.6*split))));
     const unit=Math.min(font*.6,limit/split);
@@ -1846,8 +1847,14 @@ body:has(.solo) .solo{inset:37px 0 0}
       return `<tspan x="0" y="${y}" textLength="${Math.round(line.length*unit)}" lengthAdjust="spacingAndGlyphs">${esc(line)}</tspan>`;
     }).join('');
     const plate=`<path class="paper" d="M${4-half} 0H${half-4}v2h2v2h2V${h-4}h-2v2h-2v2H6v2H4v2H2v2h-4v-2h-2v-2h-2v-2H${4-half}v-2h-2v-2h-2V4h2V2h2Z"/>`;
-    return {half,height:h+6,credit:esc(name+(detail?' · '+detail:'')),
-      svg:plate+`<text class="nickname" text-anchor="middle" font-size="${font}">${text}</text>`};
+    // Scale from the pointer tip on small embeds. Budget the largest size
+    // for both patrols, so resizing never detaches a name from its animal.
+    const boost=size===21?1.4:size===18?1.24:1.14;
+    const fits=Math.floor(100*space/(half*2))/100;
+    const zoom=lines.length===1?Math.min(boost,fits):1;
+    const label=plate+`<text class="nickname" text-anchor="middle" font-size="${font}">${text}</text>`;
+    return {half:Math.ceil(half*zoom),height:Math.ceil((h+6)*zoom),credit:esc(name+(detail?' · '+detail:'')),
+      svg:`<g class="badge" style="--zoom:${zoom}"><g transform="translate(0 -${h+6})">${label}</g></g>`};
   }
 
   function resident(person, demo, slot, i, drawing, style, labels) {
@@ -1858,7 +1865,7 @@ body:has(.solo) .solo{inset:37px 0 0}
     // Reuse the very same movement in the last paint layer. Leaves and coral
     // can cover a tail without hiding the name. Pause both tracks together.
     style.push(`#r${i}:is(:hover,:focus)~#n${i}{--play:paused;--paper:#bcffdf}`);
-    const label=`<g transform="translate(0 ${-head-badge.height})">${badge.svg}</g>`;
+    const label=`<g transform="translate(0 ${-head})">${badge.svg}</g>`;
     labels.push(`<g id="n${i}" aria-hidden="true" pointer-events="none">${drawing.move(label)}</g>`);
     return `<${tag} id="r${i}" class="resident" aria-label="${badge.credit}"${href}><title>${badge.credit}</title>${drawing.move(drawing.art)}</${tag}>`;
   }
@@ -1901,10 +1908,10 @@ body:has(.solo) .solo{inset:37px 0 0}
         f.head=Math.ceil(top*f.size)+4;
         const above=f.head+f.badge.height;
         if(!air) {
-          ceiling=Math.min(ceiling,f.cy-f.dy-above-6);
+          ceiling=Math.min(ceiling,f.cy-f.dy-above-4);
         } else {
-          const minY=above+16;
-          const maxY=Math.max(minY+12,ceiling-26*f.size);
+          const minY=above+9;
+          const maxY=Math.max(minY+12,ceiling-23*f.size);
           f.dy=Math.min(f.dy,(maxY-minY)/2);
           f.cy=Math.max(minY+f.dy,Math.min(f.cy,maxY-f.dy));
         }
@@ -1979,6 +1986,7 @@ body:has(.solo) .solo{inset:37px 0 0}
     const style = [
       '.nickname{font-family:ui-monospace,Consolas,monospace;font-weight:bold;fill:#16394a}',
       '.paper{fill:#fff9e4;fill:var(--paper,#fff9e4);stroke:#214654;stroke-width:2;stroke-linejoin:round}',
+      '@media(max-width:560px){.badge{transform:scale(var(--zoom))}}',
       '.resident:is(:hover,:focus){--play:paused}',
       '.track,.flip{animation-play-state:var(--play,running)!important}',
       '.edge,.near,.bubble,.glint{pointer-events:none}',
