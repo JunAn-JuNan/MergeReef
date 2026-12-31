@@ -30,7 +30,10 @@ test('SVG is deterministic and self-contained, with a reduced-motion fallback', 
       const png = Buffer.from(layer.split(',')[1],'base64');
       assert.equal(png.readUInt32BE(16),size ? 240 : 480);
       assert.equal(png.readUInt32BE(20),size ? 228 : 204);
-      if (key !== 'water') assert.equal(png[25],6);
+      if (key !== 'water') {
+        // Transparent planes may be RGBA or losslessly indexed with alpha.
+        assert.ok(png[25]===6 || (png[25]===3 && png.includes('PLTE') && png.includes('tRNS')));
+      }
     }
   }
   assert.ok(svg.indexOf('class="middle"')<svg.indexOf('<use '));

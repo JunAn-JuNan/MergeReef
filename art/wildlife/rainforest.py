@@ -350,5 +350,227 @@ def flyingfox(f):
     f.line(CREAM,1,(32,h+4),(34,h+5),(37,h+4))
 
 
+def redpanda(f):
+    a,b,c='52273c','c63823','fc732a'
+    y=34+f.bob
+    # The fluffy ringed brush swings separately from the short stride.
+    for i in range(17):
+        x=24-i
+        v=y+4-18*(i/16)**2+5*sin(f.t-i*.15)
+        f.oval(x,v,5,5,'ffd274' if i//3%2 else b)
+    f.walk((24,39),y,9,4,5,(a,a,b))
+    f.oval(31,y-3,12,6,c)
+    h=y-10+f.nod
+    for x in (35,53):
+        f.oval(x,h-8+f.ear,5,6,CREAM)
+        f.oval(x,h-7+f.ear,3,4,a)
+    f.oval(44,h,13,11,b)
+    f.oval(44,h-2,12,9,c)
+    for s in (-1,1):
+        x=44+s*6
+        f.poly(CREAM,(x,h-3),(x+6*s,h-6),(x+5*s,h+5),(x+1*s,h+8))
+        f.oval(x,h-5,3,2,CREAM)
+        f.eye(x,h)
+    f.oval(44,h+5,6,4,CREAM)
+    f.oval(44,h+3,2,1,INK)
+    f.line(a,1,(41,h+6),(44,h+7),(47,h+6))
+
+
+def hornbill(f):
+    y=28+f.breathe
+    h=y-6+f.nod
+    wing=('1e1e39','394267','7885ac')
+    f.wings(27,y,18,wing,True)
+    f.line(CREAM,7,(20,y+2),(5,y+7+f.nod))
+    f.line(INK,5,(11,y+2),(13,y+9))
+    f.oval(27,y,13,8,INK)
+    f.oval(30,y+5,9,4,CREAM)
+    f.oval(37,h,8,9,INK)
+    f.poly('ffc339',(43,h-5),(53,h-3),(59,h+1),(61,h+7),(56,h+4),(43,h+4))
+    f.line('dc5423',2,(44,h+3),(54,h+2),(59,h+4))
+    f.poly('f4421d',(39,h-7),(45,h-13),(51,h-13),(56,h-17),(54,h-9),(51,h-5),(44,h-4))
+    f.line('ff9031',2,(42,h-7),(48,h-8),(53,h-11))
+    f.eye(39,h-1,True,'f35830')
+    f.wings(27,y,18,wing)
+
+
+def leafcutter(f):
+    y=41+f.bob
+    for i in range(6):
+        t=f.t+3.14*i
+        x=23+i*3
+        end=x+(i-3)*4+3*cos(t)
+        v=51-(0 if f.idle else max(0,5*sin(t)))
+        f.line('6c2339',2,(x,y),(end+1,y+3),(end,v))
+    for x,w in [(17,9),(30,5),(43,8)]:
+        f.oval(x,y-2,w,w-1,'a62829')
+        f.oval(x,y-4,w-1,w-3,'fa5723')
+        f.box(x-3,y-w,4,1,'ffb042')
+    f.line(INK,1,(43,y-10),(48,y-17+f.breathe),(53,y-17+f.breathe))
+    # A leaf held by its stem sways above the ant.
+    u=12+round(5*cos(f.t))
+    v=9+f.nod
+    f.poly('168149',(48,y-9),(27,v+22),(u+3,v+10),(u,v),(u+17,v+1),(42,v+9))
+    f.poly('94d832',(48,y-9),(u,v),(u+14,v),(37,v+4),(37,v+9),(42,v+8))
+    f.line('f4ff8e',2,(u+3,v+2),(37,y-17),(52,y-1))
+    f.line('adf255',1,(u+6,v+11),(28,v+10),(29,v+3))
+    f.eye(43,y-3,False,'ffce50')
+
+
+def anteater(f):
+    a,b,c='46334c','9c7361','d19761'
+    y=34+f.bob
+    t=26+round(5*sin(f.t))
+    for j in range(6):
+        f.poly(a if j%2 else b,(29,y-5),(15,t-6+j*3),(3+j,t+j*4),(21,y+6))
+    f.walk((24,39),y,9,4,5,(a,b,c),CREAM)
+    f.poly(CREAM,(21,y-7),(38,y-3),(45,y+7),(37,y+9))
+    f.poly(INK,(25,y-5),(40,y-1),(45,y+5),(38,y+6))
+    h=y-3+f.nod
+    f.oval(44,h,7,6,b)
+    f.oval(41,h-5,3,3,a)
+    f.poly(c,(44,h-3),(57,h+8),(58,h+11),(53,h+11),(42,h+4))
+    f.eye(47,h,True)
+    f.box(55,h+8,4,3,INK)
+    f.line('ff6678',2,(57,h+11),(60,h+12+2*sin(f.t)))
+
+
+def orangutan(f):
+    a,b,c='7c2c29','cb4825','fd882c'
+    y=31+f.bob
+    f.legs(True,(20,37),y+4,5,6,(a,b,c),a)
+    f.oval(28,y,14,13,a)
+    f.oval(26,y-5,12,10,b)
+    f.legs(False,(21,),y+4,5,6,(a,b,c),a)
+    for s in (1,-1):
+        u=38+11*s+round(6*cos(f.t)*s)
+        v=49-round(max(0,s*sin(f.t))*5)
+        if f.idle:u,v=36+12*s,49
+        x=34+17*s
+        f.line(b,9,(34,y-6),(x,y+5),(u,v-3))
+        f.line(c,3,(34,y-8),(x,y+4),(u,v-4))
+        f.oval(u,v-1,5,3,'663543')
+    h=y-10+f.nod
+    f.oval(38,h,14,13,b)
+    f.oval(38,h-3,12,10,c)
+    f.oval(39,h,10,9,'713442')
+    f.oval(40,h+6,9,6,'dc895d')
+    f.oval(40,h+2,3,2,INK)
+    for x in (34,44):f.eye(x,h-3,True,CREAM)
+    f.line(a,1,(34,h+7),(39,h+9),(45,h+7))
+
+
+def okapi(f):
+    a,b,c='472543','703045','ad4638'
+    y=32+f.bob
+    f.line(a,3,(14,y-3),(9,y+1),(6+f.breathe,y+10))
+    f.walk((17,36),y,8,5,4,(a,b,c))
+    for j in range(4):
+        v=y-2+3*j
+        f.line(CREAM,2,(11+j,v),(21,v+2),(24,v))
+        f.line(CREAM,1,(31,v+3),(38,v+4))
+    h=17+f.nod
+    f.line(b,11,(36,y),(44,h))
+    f.line(a,3,(33,y-4),(41,h-3))
+    for x in (42,49):
+        f.oval(x-3,h-6,4,6,b)
+        f.oval(x-3,h-6,2,4,'d97867')
+    f.oval(46,h,8,7,'c09380')
+    f.poly(CREAM,(46,h),(56,h),(60,h+6),(55,h+10),(43,h+6))
+    f.oval(57,h+6,3,3,a)
+    f.eye(48,h-1,True)
+    if f.idle:f.line('9a659d',2,(55,h+9),(58,h+12+f.nod))
+
+
+def tiger(f):
+    a,b,c='98392b','ee671b','ffa52c'
+    y=34+f.bob
+    for j in range(20):
+        x=24-j
+        v=y+3-20*(j/20)**2+4*cos(f.t-j*.2)
+        f.oval(x,v,2,2,INK if j%6<3 else c)
+    f.walk((22,41),y,9,5,5,(a,b,c),CREAM)
+    for j in range(5):
+        x=18+j*5
+        f.poly(INK,(x,y-7),(x+3,y-8),(x+2,y+2+j%2*4))
+    h=y-9+f.nod
+    for x in (39,55):
+        f.oval(x,h-8,4,4,INK)
+        f.oval(x,h-8,2,2,'f9a384')
+    f.oval(47,h,12,11,b)
+    for x in (41,47,53):f.poly(INK,(x-2,h-9),(x+2,h-9),(x,h-4))
+    for s in (-1,1):
+        x=47+s*5
+        f.eye(x,h-1,False,'ffe860')
+        f.oval(x-s*2,h+5,6,4,CREAM)
+        f.line(INK,2,(47+11*s,h+1),(47+8*s,h+2))
+    f.oval(47,h+3,3,2,INK)
+    f.line(a,1,(44,h+7),(47,h+6),(50,h+7))
+
+
+def atlasmoth(f):
+    y=27+f.breathe
+    span=20+round((4 if f.idle else 7)*cos(f.t))
+    for s in (-1,1):
+        def pt(t,v):
+            return 32+s*t*span,y+v
+        f.line(INK,1,pt(0,-6),pt(.2,-13),pt(.4,-16))
+        f.poly('892546',pt(0,-2),pt(.64,-19),pt(1,-21),pt(1,-11),pt(.72,1),
+               pt(.8,11),pt(.55,19),pt(.24,16),pt(0,6))
+        f.line('f8862f',4,pt(.1,-1),pt(.66,-17),pt(.93,-19),pt(.85,-10))
+        f.line('ffc138',3,pt(.15,9),pt(.54,16),pt(.73,10),pt(.69,4))
+        f.poly(CREAM,pt(.21,0),pt(.63,-12),pt(.55,-2))
+        f.poly('ffd27c',pt(.23,5),pt(.48,4),pt(.5,12))
+        f.oval(*pt(.88,-15),2,2,INK)
+        f.dot(*pt(.87,-16),CREAM)
+        f.line('f99b97',1,pt(.18,2),pt(.66,0),pt(.82,-8))
+    f.oval(32,y,3,11,'61293a')
+    f.oval(32,y-7,4,5,'ef923a')
+    for x in (30,34):f.eye(x,y-8,True)
+
+
+def lemur(f):
+    lift=round(8*f.hop)
+    y=36-lift
+    for i in range(28):
+        t=i/27
+        x=27-17*sin(t*2.7)+round(3*t*sin(f.t-2*t))
+        v=y+6-(34-lift*.6)*t
+        f.oval(x,v,3,3,INK if i//4%2==0 else CREAM)
+    f.oval(32,y,10,11,'817287')
+    f.oval(36,y,7,11,CREAM)
+    for j in range(2):
+        x=25+6*j-7*f.hop
+        f.line('575068',5,(31,y),(x,y+8),(x+4,49-lift))
+        f.box(x+3,49-lift,7,3,INK)
+    f.line('817287',4,(35,y-3),(41,y+3),(46,y-2+f.breathe))
+    h=y-13+f.nod
+    for x in (31,49):f.oval(x,h-5,4,6,'a18e92')
+    f.oval(40,h,11,10,CREAM)
+    for x in (35,45):
+        f.oval(x,h,5,5,INK)
+        f.eye(x,h,True,'ffad22')
+    f.oval(40,h+5,3,2,INK)
+
+
+def cassowary(f):
+    y=30+f.bob
+    f.legs(True,(21,32),y+5,6,4,('846965','ccb278',CREAM))
+    f.oval(25,y,17,11,'1c203d')
+    for j in range(6):
+        f.line('383561',3,(21+j*3,y-8),(16+j*3,y-1),(9+j*4,y+7+f.breathe))
+    h=15+f.nod
+    f.line('1546a2',8,(38,y),(41,h+7),(45,h))
+    f.line('11ccfa',3,(41,y),(45,h+4),(48,h))
+    f.line('ef243b',4,(46,h+5),(49+f.breathe,h+16))
+    f.oval(46,h,7,6,'0087de')
+    f.poly('923d32',(39,h-3),(44,h-10),(49,h-10),(52,h-4))
+    f.line('ffad64',2,(42,h-7),(45,h-10),(49,h-10))
+    f.poly(INK,(51,h-1),(59,h+3),(51,h+4))
+    f.eye(48,h,True,'ffc033')
+
+
 if __name__ == '__main__':
     render(jaguar,treefrog,toucan,macaw,morpho,tapir,chameleon,hummingbird,squirrelmonkey,flyingfox)
+    render(redpanda,hornbill,leafcutter,anteater,orangutan)
+    render(okapi,tiger,atlasmoth,lemur,cassowary)

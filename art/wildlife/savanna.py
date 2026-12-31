@@ -352,5 +352,311 @@ def secretarybird(f):
         f.line(d,1,(23+j*4,y-2),(27+j*4,y))
 
 
+def cheetah(f):
+    a,b,c,d='9c5538','dd8a34','ffbf46','ffe58e'
+    y=34+f.bob
+    h=y-6+f.nod
+    # Ringed tail balances the long stride. Only the tip curls back up.
+    trail=[]
+    for j in range(20):
+        t=j/19
+        v=y-2+7*sin(t*4)+sin(f.t-t*3)*t*6
+        x=21-16*sin(t*1.87)
+        trail.append((x,v))
+    f.line(b,4,*trail)
+    f.line(c,2,*[(x,v-1) for x,v in trail])
+    for j in (9,13,17):
+        f.line(INK,4,*trail[j:j+2])
+    f.oval(*trail[-1],2,2,CREAM)
+    f.walk((18,39),y,7,6,3,(a,c,d),CREAM)
+    f.oval(19,y,6,7,c)
+    f.oval(38,y-1,6,7,c)
+    f.line(d,2,(16,y-6),(21,y-7),(31,y-6),(39,y-8))
+    f.line(CREAM,2,(24,y+4),(31,y+5),(36,y+4))
+    for x,v in [(16,-3),(18,1),(20,4),(21,-5),(24,-1),(27,2),
+                (29,-4),(33,-1),(37,2),(37,-5),(40,-2)]:
+        f.box(x,y+v,2,2,'523043')
+    f.oval(46,h,9,8,c)
+    f.oval(42-f.ear,h-6,4,4,INK)
+    f.oval(42-f.ear,h-6,2,2,'e47758')
+    f.oval(51,h+4,7,4,CREAM)
+    f.line(INK,2,(48,h),(50,h+4),(53,h+6))
+    f.eye(49,h-1,False,d)
+    f.box(55,h+1,4,2,INK)
+    f.line(a,1,(57,h+4),(55,h+5),(53,h+5))
+    for x,v in [(45,-4),(43,1),(45,4),(49,-6),(52,-5)]:
+        f.box(x,h+v,2,1,INK)
+
+
+def warthog(f):
+    a,b,c,d='713549','ab5250','d97b55','ffb270'
+    y=35+f.bob
+    h=y+f.nod+(round(4*sin(f.t)) if f.idle else -1)
+    x=7+round(2*sin(f.t))
+    f.line(b,2,(16,y-4),(9,y-6),(x,y-16))
+    f.oval(x,y-17,2,4,'492537')
+    f.walk((15,34),y,10,4,5,(a,b,c))
+    f.line(d,2,(12,y-6),(17,y-9),(25,y-9))
+    for j in range(6):
+        u=17+4*j
+        v=y-11-round(sin(j*.6)*5)+f.breathe
+        f.poly('53293f',(u,y-6),(u-5,v),(u+1,v+2),(u+6,y-7))
+        f.line('903343',2,(u-2,v+2),(u+3,y-7))
+    f.oval(41,h,12,10,a)
+    f.poly(c,(30,h-5),(39,h-12),(46,h-10),(57,h),(56,h+9),(43,h+10),(35,h+6))
+    f.poly(b,(35,h-5),(26,h-13+f.ear),(33,h-14+f.ear),(40,h-8))
+    f.line('ff9992',2,(30,h-12+f.ear),(37,h-7))
+    f.oval(51,h+5,9,6,b)
+    f.oval(57,h+4,4,5,'fa9280')
+    f.box(56,h+2,2,3,a)
+    f.box(60,h+2,1,3,a)
+    f.oval(39,h+1,3,2,d)
+    f.eye(44,h-4,True)
+    f.line(a,2,(40,h-8),(46,h-7))
+    f.poly(a,(49,h+9),(43,h+8),(39,h+3),(40,h-2),(46,h+2),(50,h+3))
+    f.poly(CREAM,(48,h+8),(44,h+7),(40,h+3),(40,h-2),(45,h+3),(50,h+4))
+    f.poly(CREAM,(50,h+6),(52,h+3),(53,h-5),(55,h+1),(54,h+6))
+    f.line(a,1,(50,h+8),(56,h+8))
+
+
+def vulture(f):
+    a,b,c,d='34283e','614257','ae7451','f0b476'
+    y=26+f.breathe
+    f.wings(29,y,20,(a,b,c),True)
+    f.poly(a,(26,y-4),(6,y-3+f.nod),(4,y+6+f.nod),(27,y+5))
+    f.line(c,2,(7,y),(20,y+1))
+    f.oval(28,y,16,8,b)
+    f.oval(30,y-2,14,7,c)
+    f.oval(31,y-4,11,5,CREAM)
+    h=y-3+f.nod+(round(4*sin(f.t)) if f.idle else 0)
+    f.line('cb5e57',6,(39,y),(46,y+1),(49,h))
+    f.line('ff9b74',3,(40,y-2),(46,y-1),(49,h-1))
+    for j in range(4):
+        f.oval(39+sin(j)*2,y-7+j*4,4,4,CREAM if j<3 else 'e6bfac')
+    f.oval(50,h,7,7,'e67c65')
+    f.oval(49,h-2,6,5,'ffb67b')
+    f.line(CREAM,2,(45,h-6),(49,h-8),(53,h-7))
+    f.poly('ffb532',(54,h),(59,h+1),(61,h+4),(60,h+8),(58,h+5),(53,h+4))
+    f.line(INK,1,(55,h+4),(59,h+4),(60,h+7))
+    f.eye(51,h-1,True)
+    f.line(a,1,(48,h-4),(53,h-3))
+    f.wings(29,y,20,(a,b,c))
+    f.line(d,2,(24,y-3),(30,y-5),(34,y-3))
+
+
+def aardvark(f):
+    a,b,c,d='843b49','bd6254','ed936a','ffc895'
+    y=36+f.bob
+    h=y-3+f.nod+(round(5*sin(f.t)) if f.idle else 1)
+    v=y+7+round(4*sin(f.t))
+    f.poly(b,(21,y-6),(10,y+3),(3,v),(10,v+1),(22,y+5))
+    f.line(d,2,(4,v),(11,y+3),(18,y-4))
+    f.walk((20,36),y,9,4,5,(a,b,c),'4f3041')
+    f.oval(24,y-3,12,10,c)
+    f.line(d,2,(13,y-7),(20,y-13),(27,y-13),(34,y-9))
+    for j in (1,0):
+        x=32+11*j+f.ear
+        tip=h-19-j*3
+        f.poly(b,(37+j*5,h-1),(x-4,tip+3),(x-3,tip),(x+1,tip-1),
+               (x+4,tip+3),(42+j*5,h-3))
+        f.line('ffb2a9',3,(x,tip+2),(39+j*5,h-6))
+    f.oval(42,h,10,8,c)
+    f.poly(c,(44,h+6),(42,h-7),(59,h+5),(58,h+10),(50,h+8))
+    f.line(d,2,(44,h-7),(49,h-4),(58,h+4))
+    f.oval(58,h+7,3,3,a)
+    f.box(58,h+5,3,2,'f89e8c')
+    f.line(a,1,(50,h+6),(54,h+8))
+    f.eye(45,h-1)
+    f.oval(41,h+3,3,1,'ee7467')
+
+
+def kudu(f):
+    a,b,c,d='794138','ac633e','d89257','ffd38b'
+    y=32+f.bob
+    h=20+f.breathe
+    x=45+f.nod
+    tail=7+round(2*sin(f.t))
+    f.line(b,3,(17,y-4),(9,y-2),(tail,y+5))
+    f.oval(tail,y+6,2,3,CREAM)
+    f.walk((17,34),y,8,5,3,(a,b,c))
+    for j in range(5):
+        f.line(CREAM,1,(14+4*j,y-6),(16+4*j,y+2+j%2*2))
+    f.poly(b,(29,y+4),(31,y-8),(x-4,h-4),(x+3,h+2),(38,y+7))
+    f.line(a,2,(30,y-7),(x-6,h-5))
+    f.line(d,2,(39,y+3),(x+2,h+2))
+    for j in (0,1):
+        u=x-5+j*9
+        horn=[(u,h-4),(u-4,h-9),(u,h-13),(u-4,h-16)]
+        f.line('412a3a',3,*horn)
+        f.line('bf8461',1,*horn)
+        f.line(d,2,(u-4,h-9),(u-2,h-10))
+    f.oval(x,h,8,7,c)
+    f.poly(c,(x-5,h+1),(x-15,h-5+f.ear),(x-15,h-9+f.ear),(x-8,h-8),(x-3,h-4))
+    f.line('ae5152',2,(x-13,h-6+f.ear),(x-6,h-3))
+    f.oval(x+7,h+5,6,4,CREAM)
+    f.line(CREAM,2,(x+1,h-5),(x+6,h-1),(x+7,h-4))
+    f.eye(x+1,h,True)
+    f.oval(x+11,h+3,2,2,INK)
+    f.line(a,1,(x+10,h+6),(x+7,h+6))
+
+
+def hyena(f):
+    a,b,c,d='6c3944','a65d3f','dc964e','ffcb76'
+    y=35+f.bob
+    h=y-7+f.nod
+    t=7+round(2*sin(f.t))
+    f.line(a,5,(16,y-2),(9,y),(t,y+7))
+    f.oval(t,y+7,3,5,'493042')
+    f.legs(True,(16,35),y+3,5,4,(a,b,c))
+    f.poly(a,(12,y+3),(15,y-7),(34,y-17),(38,h-1),(35,y+6))
+    for j in range(5):
+        u=20+j*4
+        f.poly('593042',(u-2,y-6),(u-5,y-9-j*2+f.breathe),(u+4,y-7-j*2),(u+4,y))
+    f.oval(20,y,10,7,b)
+    f.oval(34,y-4,11,11,b)
+    f.poly(c,(11,y+2),(14,y-5),(34,y-14),(42,h-3),(41,y+3),(34,y+6))
+    f.line(d,2,(15,y-5),(31,y-12),(37,y-13))
+    f.legs(False,(17,36),y+3,5,4,(a,c,d),INK)
+    for u,v in [(16,-2),(21,-5),(22,1),(26,-2),(28,-8),(32,-5),(31,1),(36,-1),(18,5)]:
+        f.oval(u,y+v,2 if u%3==1 else 1,1,'743841')
+    f.oval(46,h,10,9,c)
+    for u in [49,40-f.ear]:
+        f.oval(u,h-8,4,5,b)
+        f.oval(u,h-9,3,3,'723447')
+        f.line(d,1,(u-3,h-11),(u,h-13),(u+3,h-11))
+    f.oval(52,h+4,8,5,'593144')
+    f.oval(54,h+2,6,3,'75404a')
+    f.oval(58,h+1,2,2,INK)
+    f.line('ff9380',1,(57,h+5),(53,h+6),(49,h+4))
+    f.eye(47,h-2,False,d)
+    f.box(41,h+2,4,1,'ec7558')
+
+
+def wildebeest(f):
+    a,b,c,d='40344d','70526b','957482','e1a37c'
+    y=32+f.bob
+    h=y-3+f.nod+(round(5*sin(f.t)) if f.idle else 0)
+    f.line(a,3,(17,y-5),(10,y-3),(7,y+7))
+    f.oval(7+f.breathe,y+10,3,6,INK)
+    f.walk((17,33),y,8,5,4,(a,b,c))
+    f.oval(31,y-4,12,10,c)
+    for j in range(5):
+        x=17+j*4
+        f.line(b,2,(x,y-7-j),(x-2,y-3),(x,y+3))
+        f.poly(INK,(x-3,y-6-j),(x,y-12-j),(x+4,y-15-j),(x+4,y-9-j))
+    f.line(d,2,(15,y-7),(27,y-12),(34,y-13))
+    f.poly(INK,(35,h-4),(38,h+10),(42,h+15),(43,h+10),(46,h+14),(49,h+5))
+    f.oval(44,h,10,11,a)
+    f.poly(b,(40,h-6),(49,h-8),(58,h+4),(55,h+10),(45,h+7))
+    f.oval(54,h+7,6,5,a)
+    f.oval(55,h+6,5,3,b)
+    f.box(56,h+4,3,2,INK)
+    f.line(INK,1,(57,h+9),(51,h+9))
+    f.poly(c,(38,h-5),(28,h-9+f.ear),(32,h-4+f.ear),(39,h-1))
+    for u,j in [(49,1),(43,-1)]:
+        horn=[(u,h-7),(u+j*6,h-8),(u+j*9,h-11),(u+j*8,h-16)]
+        f.line(INK,4,*horn)
+        f.line('dfb890',2,*[(x,v-1) for x,v in horn])
+    f.eye(46,h-1,True,d)
+    f.line(c,2,(47,h-5),(52,h+1))
+
+
+def porcupine(f):
+    a,b,c,d='36263d','653649','ad5a49','eb9867'
+    y=37+f.bob
+    h=y+f.nod
+    f.walk((22,40),y+2,8,3,5,(a,b,c),a)
+    # Two fans of banded quills bristle independently when pausing.
+    rise=(1-cos(f.t))*.17 if f.idle else sin(f.t)*.04
+    for j in range(14):
+        t=j/13
+        angle=-.12+1.38*t+rise
+        u=30+7*t
+        v=y+4-8*t
+        w=26-3*(j%2)
+        x=u-w*cos(angle)
+        tip=v-w*sin(angle)
+        f.line(a,4,(u,v),(x,tip))
+        f.line(CREAM,2,(x,tip),(x*.8+u*.2,tip*.8+v*.2))
+        f.line('f0c8ad',2,(x*.58+u*.42,tip*.58+v*.42),
+               (x*.4+u*.6,tip*.4+v*.6))
+    f.oval(37,y,12,9,b)
+    for j in range(6):
+        f.line(a,3,(34,y+3-j),(19+3*j,y+7-4*j))
+        f.line(d,1,(34,y+3-j),(22+3*j,y+6-4*j))
+    f.oval(45,h,10,9,c)
+    f.oval(41,h-6,4,4,b)
+    f.oval(41,h-6,2,2,'fa9380')
+    f.oval(52,h+4,7,4,d)
+    f.oval(57,h+2,2,2,INK)
+    f.eye(48,h-2)
+    f.line(a,1,(51,h+6),(55,h+6))
+    f.box(44,h+3,4,2,'ed756b')
+
+
+def guineafowl(f):
+    a,b,c,d='272543','4f4866','827c99','c9d5df'
+    y=30+f.bob
+    for j in (0,1):
+        t=f.t+3.1416*j
+        u=25+j*7
+        x=u+(0 if f.idle else round(4*cos(t)))
+        v=50-(0 if f.idle else round(4*max(0,sin(t))))
+        f.line('c0654d',3,(u,y+5),(u-2,43),(x,v))
+        f.box(x-2,v-1,8,2,'f59a54')
+    f.poly(a,(20,y-5),(6,y+4+f.nod),(9,y+10+f.nod),(25,y+7))
+    f.oval(28,y,18,13,a)
+    f.oval(28,y-2,17,12,b)
+    f.line(c,2,(15,y-10),(25,y-14),(34,y-13))
+    f.oval(24,y,13,9,a)
+    for j in range(5):
+        for k in range(6-j%2):
+            u=15+k*4+j%2*2
+            v=y-9+j*4+round((u-25)**2*.02)
+            f.box(u,v,2,2,CREAM if j in (1,3) else d)
+    h=16+f.nod+(round(5*(1-cos(f.t))) if f.idle else 0)
+    f.line('2468a1',8,(40,y),(42,h+7),(46,h))
+    f.oval(46,h,8,7,'36bfcc')
+    f.poly('bf5940',(41,h-5),(44,h-12),(48,h-11),(50,h-6))
+    f.line('ffbd4e',2,(43,h-8),(45,h-11),(47,h-11))
+    f.oval(43,h+5,4,5,'ed3f37')
+    f.oval(44,h+4,2,3,'ff8d5c')
+    f.poly('ffaf39',(52,h),(59,h+3),(52,h+5))
+    f.eye(48,h-1,True,CREAM)
+
+
+def wilddog(f):
+    a,b,c,d='38253b','693f3e','d27738','ffb638'
+    y=33+f.bob
+    h=y-8+f.nod
+    v=y+2+round(7*cos(f.t))
+    f.line(a,6,(19,y-4),(11,y-1),(6,v))
+    f.oval(6,v,3,4,CREAM)
+    f.walk((18,37),y,8,5,4,(a,b,c),CREAM)
+    f.oval(20,y,7,8,d)
+    f.poly(a,(14,y-2),(17,y-8),(23,y-6),(22,y),(25,y+6),(20,y+4),(18,y))
+    f.poly(CREAM,(24,y-7),(31,y-7),(32,y-2),(36,y+3),(30,y+6),(27,y+2))
+    f.poly(a,(28,y-5),(34,y-9),(42,y-7),(39,y+6),(35,y+2),(30,y+1))
+    f.oval(38,y-3,4,5,d)
+    f.line(a,4,(17,y+7),(17,y+10))
+    f.oval(45,h,10,9,c)
+    for j in (1,0):
+        u=38+12*j-f.ear*(1-j)
+        f.oval(u,h-8,6,7,a)
+        f.oval(u,h-9,4,5,'ad5553')
+        f.oval(u,h-10,3,3,'fb9381')
+    f.poly(a,(38,h-6),(42,h-7),(50,h-2),(56,h+1),(52,h+8),(40,h+6))
+    f.line(d,2,(42,h-6),(47,h-4),(49,h-6))
+    f.oval(53,h+4,7,5,a)
+    f.oval(56,h+2,4,3,INK)
+    f.dot(57,h+1,'ab8794')
+    f.eye(46,h-1,True,'f8bd64')
+    f.line(CREAM,1,(50,h+5),(53,h+6),(58,h+5))
+    if f.idle:
+        f.oval(55,h+8+f.breathe,2,3,'ff8386')
+
+
 if __name__ == '__main__':
     render(giraffe,elephant,lion,zebra,roller,rhino,ostrich,meerkat,pangolin,secretarybird)
+    render(cheetah,warthog,vulture,aardvark,kudu)
+    render(hyena,wildebeest,porcupine,guineafowl,wilddog)

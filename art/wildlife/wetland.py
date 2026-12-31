@@ -332,5 +332,295 @@ def pelican(f):
     wake(f)
 
 
+def hippo(f):
+    a,b,c,d='4f4069','856087','af80a0','edacca'
+    y=33+f.breathe
+    h=24+f.nod
+    f.oval(24,y,19,8,a)
+    f.oval(25,y-2,18,8,b)
+    f.line(c,2,(10,y-7),(17,y-10),(28,y-10))
+    f.oval(38,h+4,16,13,b)
+    for j,x in enumerate((26-f.ear,46+f.breathe)):
+        f.oval(x,h-9,4,5,a)
+        f.oval(x,h-10,3,3,'f0959a')
+        f.oval(x+1,h-10,2,2,'b45673')
+    f.oval(38,h+1,14,10,c)
+    f.line(d,2,(30,h-6),(36,h-9),(42,h-8))
+    for x in (35,48):
+        f.oval(x,h-3,5,5,c)
+        f.eye(x,h-3,True)
+    f.oval(45,36,15,5,a)
+    f.oval(46,36,13,4,'8c405d')
+    y=h+6-(round(4*max(0,sin(f.t))) if f.idle else 0)
+    for x in (37,52):
+        f.oval(x,y+7,2,3,CREAM)
+    f.oval(46,y,15,7,'b46180')
+    f.oval(46,y-1,15,6,'e9969f')
+    for x in (43,55):
+        f.oval(x,y-4,3,3,'e9969f')
+        f.oval(x,y-4,1,2,a)
+    f.line(d,2,(34,y-4),(39,y-6))
+    f.oval(29,h+2,3,2,'f08c95')
+    wake(f)
+
+
+def flamingo(f):
+    a,b,c,d='60243c','dc3253','ff7291','ffc7ba'
+    y=27+f.breathe
+    f.wings(28,y,18,(a,b,c),True)
+    for j in (0,1):
+        tip=y+2+j*4+round(2*sin(f.t+j))
+        f.line(b,2,(25,y+2),(14,tip-2),(4,tip))
+        f.line(a,1,(6,tip),(2,tip+j))
+    f.oval(27,y,11,6,b)
+    f.oval(28,y-2,11,5,c)
+    h=y-7+f.nod
+    # A folded neck and a two-tone downturned bill.
+    neck=[(34,y),(42,y+1),(45,y-2),(43,h-2),(48,h-5),(52,h-5)]
+    f.line(c,5,*neck)
+    f.line(d,2,*[(x,v-2) for x,v in neck])
+    f.oval(52,h-4,6,5,d)
+    f.line(c,2,(48,h-8),(54,h-9))
+    f.poly('fff5dc',(54,h-4),(59,h-3),(61,h+2),(56,h+5),(53,h+1))
+    f.poly(INK,(58,h),(61,h+2),(59,h+6),(55,h+7),(56,h+3))
+    f.eye(52,h-4,True)
+    f.wings(28,y,18,(INK,b,c))
+    f.line(d,2,(25,y-3),(30,y-4),(34,y-2))
+
+
+def platypus(f):
+    a,b,c,d='553048','88423a','b66236','ec9c51'
+    y=35+f.breathe
+    v=31+round(4*sin(f.t))
+    f.poly(a,(24,y-3),(11,v-5),(4,v-4),(3,v+1),(7,v+5),(24,y+5))
+    f.line(b,3,(6,v-2),(13,v),(20,y))
+    f.oval(29,y,16,7,b)
+    f.oval(28,y-2,15,6,c)
+    f.line(d,2,(17,y-5),(24,y-8),(31,y-8))
+    h=26+f.nod
+    f.oval(40,h+2,11,10,b)
+    f.oval(40,h,10,8,c)
+    f.line(d,2,(34,h-6),(39,h-8),(44,h-7))
+    f.oval(40,h+4,7,4,'ffcd78')
+    f.oval(50,h+5,11,5,'4d4664')
+    f.oval(51,h+4,10,4,'89809b')
+    f.line('cab3b5',2,(45,h+2),(49,h),(56,h+1))
+    f.line(a,1,(47,h+6),(56,h+7),(60,h+6))
+    f.box(55,h+2,2,1,a)
+    f.eye(40,h-1,False,'ffe4aa')
+    f.oval(34,h+2,2,1,'df715a')
+    u=29+round(5*cos(f.t))
+    f.poly('d67b43',(32,36),(u-4,38),(u-6,43),(u,41),(u+3,43),(u+4,38))
+    wake(f)
+
+
+def bullfrog(f):
+    a,b,c,d='275449','528339','92b839','dbe953'
+    y=34+f.breathe
+    h=25+f.nod
+    kick=round(5*cos(f.t)) if not f.idle else f.breathe
+    f.oval(28,y,15,8,a)
+    f.oval(25,y-3,14,8,b)
+    f.line(c,2,(14,y-6),(21,y-11),(29,y-10))
+    f.line(b,4,(21,y+4),(14,y+4),(10+kick,y))
+    for j in range(3):
+        f.line(c,2,(10+kick,y),(8+kick,y-4+j*3))
+    f.oval(20,y,8,7,c)
+    for x,v in [(16,-1),(19,-4),(24,-1),(22,3)]:
+        f.oval(x,y+v,1,1,b)
+    f.oval(40,h+4,14,10,b)
+    # An inflated throat sac settles back down between calls.
+    r=round((1+sin(f.t))*(3 if f.idle else 1))
+    throat=min(h+9,37-r)
+    f.oval(45,throat,8+r,5+r,'d58432')
+    f.oval(46,throat-1,7+r,5+r,'ffcb3e')
+    f.oval(49+r,throat+2,3,2,CREAM)
+    f.oval(41,h,15,8,c)
+    for x in (35,48):
+        f.oval(x,h-5,6,7,c)
+        f.oval(x,h-6,5,5,'ffcc49')
+        f.eye(x+1,h-6)
+    f.line(a,1,(32,h+2),(39,h+5),(51,h+5),(55,h+3))
+    f.box(52,h,2,1,a)
+    f.oval(32,h,2,1,'ffa45b')
+    f.line(c,4,(32,h+5),(30,36),(35+f.nod,40))
+    f.box(33+f.nod,40,7,2,d)
+    wake(f)
+
+
+def firefly(f):
+    a,b,c,d='302854','544179','56b8ce','b3f7e3'
+    y=27+f.breathe
+    pulse=(1+sin(f.t-.6))/2
+    tip=round(y+6+3*cos(f.t))
+    u=round(19+sin(f.t)*4)
+    v=y-(9 if f.idle else 12)-round((5 if f.idle else 10)*cos(f.t))
+    f.poly(c,(32,y),(u+3,v+1),(u+5,v-1),(u+13,v),(38,y))
+    for x in [32,39]:
+        f.line(a,2,(x,y+3),(x-1,y+10),(x+3+f.nod,y+12))
+    f.oval(28,y+2,13,7,a)
+    f.oval(18,tip,8,7,'f08c33' if pulse<.4 else 'ffd138')
+    f.oval(17,tip,6,5,'ffcf34' if pulse<.4 else 'fff966')
+    f.oval(15,tip-1,2+round(pulse*2),2+round(pulse*2),CREAM)
+    f.line(b,3,(27,y-3),(29,y+2),(29,y+8))
+    f.oval(36,y,7,8,'ee5735')
+    for j in (0,1):
+        x=45+10*j+f.nod
+        f.line(a,1,(44+j*4,y-5),(x-2,y-15),(x,y-17))
+        f.oval(x,y-17,2,2,'ffb835')
+    f.oval(46,y-2,10,9,a)
+    f.oval(46,y-4,9,7,b)
+    f.eye(50,y-4,False,d)
+    f.box(44,y,4,2,'ff8289')
+    f.poly(c,(35,y-1),(u-8,v),(u-12,v+4),(u-10,v+9),(20,y+4),(32,y+3))
+    f.line(d,2,(u-10,v+4),(u-8,v+1),(33,y))
+    f.line(b,1,(u-7,v+6),(31,y+1))
+    if pulse>.4:
+        def glow(draw):
+            for x,h in [(6,tip-6),(11,tip+10),(24,tip+10)]:
+                r=1+round((pulse-.4)*2)
+                draw.line((x-r,h,x+r,h),'#ffcd34')
+                draw.line((x,h-r,x,h+r),'#fffd97')
+        f.overlays.append(glow)
+
+
+def grebe(f):
+    a,b,c,d='2a213a','623749','cb5b2b','ff9f45'
+    y=34+f.breathe
+    h=17+f.nod
+    f.poly(b,(28,y-7),(9,y-5),(6,y+1),(18,y+6),(33,y+5))
+    f.oval(28,y,18,8,'c0b1b1')
+    f.oval(33,y-1,14,8,CREAM)
+    f.line(a,9,(37,y),(40,h+6),(43,h))
+    f.line(CREAM,6,(41,y),(44,h+7),(44,h))
+    for j in range(4):
+        f.poly(a,(44,h-2),(30+j*4,h-10-j%2*2+f.breathe),(34+j*4,h-10),(49,h-3))
+    f.oval(41,h+1,10,9,a)
+    f.oval(42,h+1,9,7,c)
+    f.oval(45,h-2,8,5,a)
+    f.oval(46,h+1,7,5,CREAM)
+    f.poly('ed8c64',(51,h),(61,h-2),(57,h+2),(50,h+3))
+    f.eye(47,h,True,'ef6440')
+    f.line(d,1,(35,h-1),(34,h+3),(37,h+6))
+    # A striped chick rides just above the folded wing.
+    v=y-14+round(2*cos(f.t))
+    f.oval(18,v+5,8,6,a)
+    f.oval(18,v,6,6,CREAM)
+    f.line(a,2,(13,v),(17,v-3),(19,v-6))
+    f.line(a,2,(13,v+3),(17,v+1),(17,v+4),(20,v+6))
+    f.poly('ff9551',(23,v),(27,v+1),(23,v+2))
+    f.eye(21,v-1,True)
+    f.oval(22,y-1,14,6,b)
+    f.line('ab775a',2,(11,y-3),(18,y-7),(29,y-6),(34,y-4))
+    for j in range(3):
+        f.line('d29466',1,(14+j*5,y+1),(17+j*5,y-2))
+    wake(f)
+
+
+def ibis(f):
+    a,b,c,d='402041','b72445','fe4637','ff9171'
+    y=28+f.breathe
+    f.wings(27,y,19,(a,b,c),True)
+    for j in (0,1):
+        v=y+2+j*3+round(2*sin(f.t+j))
+        f.line('e23c60',2,(26,y+2),(13,v-1),(4,v))
+        f.box(2,v,4,1,a)
+    f.poly(b,(11,y+2),(18,y-3),(27,y+5),(15,y+5))
+    f.oval(28,y,12,7,b)
+    f.oval(29,y-2,12,6,c)
+    h=y-7+f.nod
+    neck=[(35,y),(40,y-2),(41,h+1),(45,h)]
+    f.line(c,7,*neck)
+    f.line(d,2,*[(x-1,v-3) for x,v in neck])
+    f.oval(45,h,6,6,c)
+    f.line(d,2,(41,h-5),(46,h-6),(49,h-4))
+    f.poly(a,(48,h),(53,h),(58,h+4),(61,h+11),(56,h+6),(49,h+3))
+    f.eye(46,h-1,True)
+    f.wings(27,y,19,(a,c,d))
+    f.line(d,2,(25,y-4),(32,y-4),(36,y-2))
+
+
+def coot(f):
+    a,b,c,d='24203e','393657','5a587a','807e9f'
+    y=33+f.breathe
+    h=22+f.nod
+    x=42+round((1 if f.idle else 3)*cos(f.t))
+    f.poly(a,(24,y),(10,y-9+f.ear),(9,y-2),(15,y+5))
+    f.oval(29,y,18,9,b)
+    f.oval(29,y-2,16,7,c)
+    f.oval(26,y,13,6,b)
+    f.line(d,2,(15,y-4),(22,y-7),(29,y-6))
+    for j in range(3):
+        f.line(c,2,(16+j*5,y+2),(21+j*5,y-2))
+    f.oval(40,y-3,9,9,a)
+    f.oval(x,h,10,10,a)
+    f.oval(x,h-2,9,8,'312c4e')
+    f.line(c,2,(x-8,h-5),(x-3,h-10),(x+2,h-10))
+    f.oval(x+7,h-5,4,7,'fffced')
+    f.poly(CREAM,(x+6,h),(x+11,h),(x+16,h+3),(x+9,h+5),(x+6,h+3))
+    f.line('c9a9ae',1,(x+9,h+3),(x+14,h+3))
+    f.oval(x+1,h-1,3,4,'ff542e')
+    f.eye(x+1,h-1,True)
+    wake(f)
+
+
+def softshell(f):
+    a,b,c,d='384146','56644b','8c9448','c9ca72'
+    y=35+f.breathe
+    h=29+f.nod
+    x=47+round(3*cos(f.t))
+    f.line(b,9,(32,y),(41,y-1),(x,h))
+    f.line('ebc872',4,(38,y+2),(45,y+1),(x+4,h+2))
+    f.oval(24,y,18,7,a)
+    f.oval(23,y-2,17,8,b)
+    f.oval(23,y-5,13,6,c)
+    f.line(d,2,(11,y-8),(19,y-11),(26,y-11))
+    for u,v in [(12,-4),(17,-7),(24,-4),(31,-6),(35,-2)]:
+        f.oval(u,y+v,3,2,b)
+        f.oval(u,y+v,1,1,a)
+    f.line(d,2,(7,y+1),(19,y+4),(31,y+3),(39,y+1))
+    u=28+round(6*cos(f.t))
+    f.poly(c,(33,y+2),(u-6,40),(u-5,42),(u,41),(u+2,42),(u+6,39))
+    f.oval(x,h,8,6,c)
+    f.oval(x+2,h+3,7,3,'f5cf7d')
+    f.line(d,3,(x+4,h),(x+10,h-2-f.breathe))
+    f.box(x+9,h-3-f.breathe,3,2,a)
+    f.line(a,1,(x+1,h+2),(x+4,h+3),(x+8,h+2))
+    f.eye(x+1,h-2,True,d)
+    f.box(x-5,h+1,3,2,'df863d')
+    wake(f)
+
+
+def watersnake(f):
+    a,b,c,d='26354a','1c736f','38b093','a0ecaa'
+    # The travelling wave rolls along the back even as the head rises.
+    posture=round(4*sin(f.t)) if f.idle else f.breathe
+    wave=[]
+    for j in range(40):
+        amp=min(j/6,1)*(2 if f.idle else 4)
+        wave.append((5+j,35+amp*sin(f.t-j*.31)))
+    for j,(x,v) in enumerate(wave):
+        k=min(4,1+j//4)
+        f.oval(x,v,k,k,b)
+        f.oval(x,v-1,k-1,k-1,c if j%8>2 else a)
+        f.dot(x,v-k,d)
+    h=23+posture
+    f.line(b,9,wave[-5],(44,34),(40,h+5),(45,h))
+    f.line('ffcf71',4,(42,36),(48,34),(44,h+6),(47,h))
+    f.oval(47,h,9,7,b)
+    f.oval(48,h-2,8,6,c)
+    f.oval(50,h+3,7,3,'ffe398')
+    f.line(d,2,(41,h-5),(45,h-8),(51,h-8))
+    f.eye(49,h-2,True,'ffdb53')
+    f.dot(55,h,a)
+    f.line(a,1,(49,h+2),(52,h+3),(56,h+2))
+    if f.i in (2,3,4,5,11,12):
+        f.line('ee4764',1,(56,h+3),(59,h+4),(61,h+3))
+        f.line('ee4764',1,(59,h+4),(61,h+5))
+    wake(f)
+
+
 if __name__ == '__main__':
     render(mallard,capybara,otter,egret,dragonfly,swan,beaver,kingfisher,alligator,pelican)
+    render(hippo,flamingo,platypus,bullfrog,firefly)
+    render(grebe,ibis,coot,softshell,watersnake)

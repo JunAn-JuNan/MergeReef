@@ -10,6 +10,7 @@ from random import Random
 
 from PIL import Image, ImageColor, ImageDraw
 import depths
+from layers import save_layer
 
 HERE = Path(__file__).resolve().parent
 WATER = {
@@ -444,17 +445,17 @@ class Reef:
         depths.landmark(self)
         self.floor()
         depths.sand(self)
-        self.img.save(HERE / (name+'-middle.png'), optimize=True)
+        save_layer(self.img, HERE / (name+'-middle.png'))
         self.img = Image.new('RGBA',(self.w,self.h))
         self.d = ImageDraw.Draw(self.img)
         self.foreground()
         depths.reef(self)
-        self.img.save(HERE / (name+'-near.png'), optimize=True)
+        save_layer(self.img, HERE / (name+'-near.png'))
         self.img = Image.new('RGBA',(self.w,self.h))
         self.d = ImageDraw.Draw(self.img)
         self.border()
         depths.frame(self)
-        self.img.save(HERE / (name+'-edge.png'), optimize=True)
+        save_layer(self.img, HERE / (name+'-edge.png'))
 
 
 if __name__ == '__main__':

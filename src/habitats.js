@@ -75,18 +75,58 @@
   };
   const NEWCOMERS = {
     desert:[
+      animal('roadrunner','走鹃','Roadrunner','walk',26,0.66,1,52,45),
+      animal('bighorn','大角羊','Desert bighorn','walk',20,1.05,1.1,52,46),
+      animal('armadillo','九带犰狳','Nine-banded armadillo','walk',12,0.82,0.97,52,32),
+      animal('tarantula','沙漠捕鸟蛛','Desert tarantula','walk',14,1.06,0.78,52,31),
+      animal('coyote','郊狼','Coyote','walk',20,0.85,1.06,52,44),
+      animal('sandcat','沙猫','Sand cat','walk',16,0.86,0.97,52,41),
+      animal('thornydevil','棘蜥','Thorny devil','walk',12,1.15,0.88,52,33),
+      animal('sidewinder','角响尾蛇','Sidewinder','walk',17,1.13,0.9,52,37),
+      animal('jackrabbit','黑尾长耳兔','Black-tailed jackrabbit','hop',38,1.08,0.93,52,51),
+      animal('hoopoe','戴胜','Hoopoe','fly',23,0.79,0.91,28,47),
       animal('hedgehog','沙漠刺猬','Desert hedgehog','walk',12,.85,.86,52,42),
       animal('scarab','圣甲虫','Scarab beetle','walk',22,1.14,.82,52,37)
     ],
     rainforest:[
+      animal('okapi','霍加狓','Okapi','walk',20,1.03,1.1,52,50),
+      animal('tiger','孟加拉虎','Bengal tiger','walk',20,0.91,1.1,52,40),
+      animal('atlasmoth','皇蛾','Atlas moth','flutter',13,0.85,0.86,28,45),
+      animal('lemur','环尾狐猴','Ring-tailed lemur','hop',31,1.29,0.9,52,49),
+      animal('cassowary','鹤鸵','Southern cassowary','walk',24,0.98,1.1,52,49),
+      animal('redpanda','小熊猫','Red panda','walk',16,0.88,1.03,52,40),
+      animal('hornbill','犀鸟','Rhinoceros hornbill','fly',30,0.93,1.05,28,48),
+      animal('leafcutter','切叶蚁','Leafcutter ant','walk',12,0.78,0.79,52,46),
+      animal('anteater','大食蚁兽','Giant anteater','walk',16,1.32,1.13,52,36),
+      animal('orangutan','红毛猩猩','Orangutan','walk',20,1.2,1.08,52,43),
       animal('squirrelmonkey','松鼠猴','Squirrel monkey','walk',20,.76,.96,52,46),
       animal('flyingfox','大狐蝠','Large flying fox','fly',25,.74,.94,28,45)
     ],
     savanna:[
+      animal('hyena','斑鬣狗','Spotted hyena','walk',20,0.93,1.02,52,43),
+      animal('wildebeest','角马','Blue wildebeest','walk',20,1.11,1.12,52,42),
+      animal('porcupine','冠豪猪','Crested porcupine','walk',12,1.13,0.96,52,43),
+      animal('guineafowl','珍珠鸡','Helmeted guineafowl','walk',16,0.74,0.88,52,44),
+      animal('wilddog','非洲野犬','African wild dog','walk',20,0.8,1.03,52,43),
+      animal('cheetah','猎豹','Cheetah','walk',24,0.66,1.03,52,39),
+      animal('warthog','疣猪','Warthog','walk',16,0.94,0.97,52,38),
+      animal('vulture','白背兀鹫','White-backed vulture','fly',30,1.26,1.08,28,48),
+      animal('aardvark','土豚','Aardvark','walk',16,1.04,0.97,52,43),
+      animal('kudu','大捻角羚','Greater kudu','walk',20,0.95,1.12,52,51),
       animal('secretarybird','蛇鹫','Secretarybird','walk',24,1.04,1.09,52,50),
       animal('pangolin','南非穿山甲','Ground pangolin','walk',16,1.13,.97,52,36)
     ],
     wetland:[
+      animal('grebe','凤头䴙䴘','Great crested grebe','paddle',23,1.35,0.95,43,42),
+      animal('ibis','美洲红鹮','Scarlet ibis','fly',30,0.92,1,28,46),
+      animal('coot','白骨顶','Eurasian coot','paddle',22,0.88,0.85,43,37),
+      animal('softshell','中华鳖','Chinese softshell turtle','paddle',18,1.29,0.93,43,30),
+      animal('watersnake','水蛇','Water snake','paddle',24,1.15,0.87,43,35),
+      animal('hippo','河马','Hippopotamus','paddle',19,1.69,1.19,43,37),
+      animal('flamingo','大红鹳','Greater flamingo','fly',31,0.94,1.13,28,45),
+      animal('platypus','鸭嘴兽','Platypus','paddle',24,0.92,1,43,31),
+      animal('bullfrog','牛蛙','Bullfrog','paddle',18,1.22,0.85,43,34),
+      animal('firefly','萤火虫','Firefly','flutter',12,0.63,0.63,28,42),
       animal('alligator','短吻鳄','Alligator','paddle',22,1.22,1.12,43,27),
       animal('pelican','白鹈鹕','Great white pelican','paddle',23,1.52,1.1,43,41)
     ]
@@ -98,7 +138,7 @@
   // never depend on these seeds.
   const EXAMPLES = {
     arctic:7169,ruins:4012,lotus:3923,abyss:5026,twilight:11465,lagoon:1603,
-    desert:52800,rainforest:18505,savanna:261627,wetland:23215
+    desert:51980,rainforest:38086,savanna:11332,wetland:27017
   };
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };

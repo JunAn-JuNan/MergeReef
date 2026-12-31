@@ -45,19 +45,18 @@ test('default habitats partition the catalogue without repeating a species',()=>
   assert.equal(new Set(ids).size,ids.length);
 });
 
-test('both new arrivals appear on page one, the original eight remain a separate draw',()=>{
+test('the demo shows distinct animals with newcomers on page one and preserves the original draw',()=>{
   const core=require('../src/core.js'), data=require('../examples/tidepool.json');
   const who=core.school(data);
   for(const [theme,pool] of Object.entries(hab.LAND)){
     const cast=who.map(p=>hab.pick(pool,p,data.repo,{seed:hab.EXAMPLES[theme]}).id);
     assert.equal(new Set(cast.slice(0,5)).size,5,theme);
-    assert.equal(new Set(cast).size,pool.length,theme);
+    assert.equal(new Set(cast).size,Math.min(who.length,pool.length),theme);
     const original=hab.pool(fish,theme,'native');
     assert.equal(original.length,8);
-    for(const item of hab.NEWCOMERS[theme]){
-      assert.ok(cast.slice(0,5).includes(item.id),theme+' '+item.id);
-      assert.ok(!original.includes(item));
-    }
+    const fresh=hab.NEWCOMERS[theme];
+    assert.ok(fresh.filter(a=>cast.slice(0,5).includes(a.id)).length>=2,theme);
+    assert.deepEqual(pool,[...fresh,...original]);
   }
 });
 

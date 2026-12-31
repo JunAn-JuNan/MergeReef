@@ -223,13 +223,33 @@ def run(browser, folder, width, lang):
     assert 'solo' in page.locator('#tankBox').get_attribute('class')
     page.keyboard.press('Escape')
     page.click('#pause')
+    assert page.locator('#scenes .caption').count()==5
+    assert page.locator('#scenes .landmark .pixel').count()==5
+    assert page.locator('#zones').is_hidden()
+    page.click('#ocean')
+    assert page.locator('#zoneList button:visible').count()==6
+    assert page.locator('#zoneList [aria-pressed=true]').get_attribute('data-scene')=='lagoon'
+    page.click('[data-scene=lotus]')
+    page.click('[data-scene=desert]')
+    assert page.locator('#zones').is_hidden()
+    page.click('#ocean')
+    assert page.locator('#zoneList [aria-pressed=true]').get_attribute('data-scene')=='lotus'
+    assert page.locator('#scenes [aria-pressed=true]').count()==1
     for scene in ['abyss','arctic','ruins','lotus','twilight','rainforest','savanna','desert','wetland','lagoon']:
+        if scene=='lagoon':
+            page.click('#ocean')
         page.click(f'[data-scene="{scene}"]')
         assert page.locator(f'[data-scene="{scene}"]').get_attribute('aria-pressed')=='true'
         if scene in ['rainforest','savanna','desert','wetland']:
             page.click('#animals')
-            assert page.locator('.gallery canvas').count()==int(page.text_content('#animalCount'))>=5
+            assert page.locator('.gallery canvas').count()==int(page.text_content('#animalCount'))>=20
+            page.click('[data-pool=special]')
+            selected=page.locator('.gallery button[aria-pressed=true]')
+            assert selected.count()==int(page.text_content('#animalCount'))-8
+            assert selected.count()==page.locator('.gallery button.special').count()
             page.click('#close')
+        else:
+            assert page.locator('#sea [role=option]').count()==7
     for mode in ['commits','pulls']:
         page.click(f'[data-mode="{mode}"]')
         assert page.locator(f'[data-mode="{mode}"]').get_attribute('aria-pressed')=='true'
@@ -298,6 +318,8 @@ def run(browser, folder, width, lang):
             assert json.loads(dest.read_text(encoding='utf-8'))['repo']=='example/clams'
     page.click('#close')
     page.click('#demo')
+    assert page.locator('[data-scene=rainforest]').get_attribute('aria-pressed')=='true'
+    assert int(page.text_content('#animalCount'))==page.evaluate('ReefHabitats.LAND.rainforest.length')
     page.set_input_files('#json',folder/'reef.json')
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     page.click('#people')
@@ -347,7 +369,6 @@ def run(browser, folder, width, lang):
     page.click('#shuffle')
     page.click('#surprise')
     assert page.locator('[data-scene=desert]').get_attribute('aria-pressed')=='false'
-    assert page.locator('#scenes .caption').count()==10
     page.click('[data-scene=desert]')
     page.click('#export')
     snippet=page.input_value('textarea.code')
@@ -414,6 +435,14 @@ def run(browser, folder, width, lang):
         assert 'theme=wetland' in page.input_value('textarea.code')
         assert 'pin=' not in page.input_value('textarea.code')
         page.click('#close')
+    page.goto(url.split('?')[0]+'?theme=ruins&pool=native')
+    assert page.text_content('#animalCount')=='11'
+    assert page.locator('#ocean').get_attribute('aria-pressed')=='true'
+    page.click('#animals')
+    assert page.locator('[data-pool=native]').get_attribute('aria-pressed')=='true'
+    page.click('[data-pool=regional]')
+    page.click('.animalActions .primary')
+    assert page.text_content('#animalCount')=='7'
     page.goto(url.split('?')[0]+'?theme=rainforest&seed=0')
     page.click('#export')
     assert 'seed=0' in page.input_value('textarea.code')

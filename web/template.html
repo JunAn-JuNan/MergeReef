@@ -76,7 +76,14 @@
           </div>
       </div>
       <div class="dock">
-        <div class="sceneChoice"><div id="scenes" role="group" data-title="scenes"></div><span id="sceneName" class="sr-only" aria-live="polite"></span></div>
+        <div class="sceneChoice">
+          <div id="scenes" role="group" data-title="scenes"></div>
+          <div id="zones" role="group" aria-labelledby="zoneTitle" hidden>
+            <span id="zoneTitle" data-i="zones"></span>
+            <div id="zoneList"></div>
+          </div>
+          <span id="sceneName" class="sr-only" aria-live="polite"></span>
+        </div>
         <div class="dockActions">
           <button class="pale" id="surprise"><i data-icon="shuffle"></i><span data-i="surprise"></span></button>
           <button class="outline" id="animals"><i data-icon="paw"></i><span data-i="animals"></span><span class="counter" id="animalCount"></span></button>
