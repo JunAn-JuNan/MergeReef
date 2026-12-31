@@ -168,6 +168,30 @@ def run(browser, folder, width, lang):
     assert page.evaluate('document.body.scrollWidth === innerWidth')
     page.click('#pause')
     page.click('#shelf')
+    lookup=page.locator('.shelfFind input')
+    matches=page.locator('.shelfMatches button')
+    slot=page.locator('.shelfGrid .found:focus')
+    for author in ('@SoDa','soda'):
+        lookup.fill(author)
+        lookup.press('Enter')
+        assert matches.all_text_contents()==['#106 · 2026-11-10','#128 · 2026-11-27']
+        assert page.eval_on_selector('#dialog','d=>d.scrollWidth<=d.clientWidth')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        assert slot.get_attribute('data-pr')=='128'
+    page.keyboard.press('Enter')
+    assert '#128' in page.text_content('#dialogTitle')
+    assert 'Draw a citrus clownfish' in page.text_content('#dialogBody')
+    page.click('#dialog .actions .pale')
+    lookup.fill('99')
+    lookup.press('Enter')
+    assert slot.get_attribute('data-pr')=='99'
+    lookup.fill('missing-author')
+    lookup.press('Enter')
+    assert page.text_content('.shelfFind small') and not matches.count()
+    assert not page.locator('.shelfGrid .found').count()
+    lookup.fill('')
+    assert not page.text_content('.shelfFind small') and page.locator('.shelfGrid button').count()
     page.fill('.shelfFind input','#99')
     page.press('.shelfFind input','Enter')
     assert page.locator('.shelfGrid .found').get_attribute('data-pr')=='99'

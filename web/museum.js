@@ -258,20 +258,41 @@ window.ReefMuseum = function createMuseum(ui) {
     prev.setAttribute('aria-label',tr('prev'));next.setAttribute('aria-label',tr('next'));
     const heading=el('strong');
     const lookup=el('input','field');
-    lookup.placeholder=t('查 PR 号','PR number');
+    lookup.placeholder=t('PR 号或作者','PR or author');
     lookup.setAttribute('aria-label',lookup.placeholder);
-    lookup.inputMode='numeric';
+    lookup.type='search';
     const message=el('small');
+    message.setAttribute('role','status');
+    const matches=el('div','shelfMatches');
     const grid=el('div','shelfGrid');
-    const search=()=>{
-      const number=Number(lookup.value.trim().replace(/^#/,''));
-      const row=map.find(number);
+    function locate(row){
       if(!row){message.textContent=tr('emptySearch');return;}
       i=keys.indexOf(row.shelf);draw();
-      const b=grid.querySelector('[data-pr="'+number+'"]');
-      b.focus();b.classList.add('found');
+      const b=grid.querySelector('[data-pr="'+row.number+'"]');
+      b.classList.add('found');b.focus();
+    }
+    function clearSearch(){
+      message.textContent='';
+      matches.replaceChildren();
+      grid.querySelector('.found')?.classList.remove('found');
+    }
+    const search=()=>{
+      clearSearch();
+      const query=lookup.value.trim();
+      if(!query)return;
+      if(/^#?\d+$/.test(query))return locate(map.find(Number(query.replace(/^#/,''))));
+      const author=query.replace(/^@/,'').toLowerCase();
+      // The current sample or archive is already in merge order.
+      for(const row of map.rows){
+        if(row.author?.toLowerCase()===author){
+          matches.append(button(ref(row)+' · '+date(row),()=>locate(row),'pale'));
+        }
+      }
+      if(matches.firstChild)matches.firstChild.focus();
+      else message.textContent=tr('emptySearch');
     };
-    lookup.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();search();}};
+    lookup.oninput=clearSearch;
+    lookup.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();search();}};
     const find=button(t('定位','Find'),search,'ink');
     const tools=el('div','shelfFind');
     tools.append(lookup,find,message);
@@ -297,7 +318,7 @@ window.ReefMuseum = function createMuseum(ui) {
       }
     }
     nav.append(prev,heading,next);
-    add(tools,nav,grid);
+    add(tools,matches,nav,grid);
     if(!full && state.source==='public' && WHOLE===map.repo.toLowerCase() && archive.rows.length){
       add(button(t('查看发布存档','Published archive'),()=>shelf(archive,archive.rows.at(-1)?.shelf,true),'pale'));
     }
