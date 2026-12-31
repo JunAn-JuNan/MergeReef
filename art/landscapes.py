@@ -9,6 +9,7 @@ from random import Random
 from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageColor
+from layers import save_layer
 
 HERE = Path(__file__).resolve().parent
 LAND = ('desert', 'rainforest', 'savanna', 'wetland')
@@ -625,7 +626,7 @@ class Landscape:
         getattr(self,self.name)()
         for key,im in self.layers.items():
             suffix='' if key=='water' else '-'+key
-            im.save(HERE/(self.base+suffix+'.png'),optimize=True)
+            save_layer(im,HERE/(self.base+suffix+'.png'))
 
 
 if __name__=='__main__':
