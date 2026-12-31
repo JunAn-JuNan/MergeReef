@@ -1,5 +1,7 @@
 # Working on MergeWild
 
+Use a topic branch for every change, including small fixes and documentation. Commit and push each independently tested change promptly. Open a pull request to `main` and use GitHub's normal review and merge process. AI contributors must follow [AGENTS.md](AGENTS.md).
+
 Run `npm test` and `npm run build` with Node.js 20+. Open `out/site/index.html` directly and check both desktop and phone layouts. The bundled authors are fictional.
 
 ## Your first animal
