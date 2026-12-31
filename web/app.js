@@ -97,6 +97,8 @@
   // Only the five top-level destinations participate in a random trip.
   // Shared links, saved casts and exports always use a concrete theme.
   const sceneOrder=[...Object.keys(habitat.LAND),'ocean'];
+  // Keep the habitat icons stable when new residents enter the lineup.
+  const mascots={desert:'sandcat',rainforest:'redpanda',savanna:'giraffe',wetland:'capybara',ocean:'mandarin'};
   const zones=Object.keys(habitat.WATER);
   const region=theme=>habitat.wild(theme)?theme:'ocean';
   let oceanZone='lagoon';
@@ -395,7 +397,8 @@
         b.id='ocean';
         b.setAttribute('aria-controls','zones');
       }
-      b.append(landmark(theme,habitat.pool(assets.animals,theme)[0]),el('span','caption',tr('short'+key)));
+      const mascot=habitat.pool(assets.animals,theme).find(item=>item.id===mascots[key]);
+      b.append(landmark(theme,mascot),el('span','caption',tr('short'+key)));
       $('scenes').append(b);
     }
     $('zoneList').replaceChildren(...zones.map(key=>{

@@ -224,6 +224,7 @@ def run(browser, folder, width, lang):
     page.keyboard.press('Escape')
     page.click('#pause')
     assert page.locator('#scenes .caption').count()==5
+    assert page.locator('#scenes .landmark .pixel').count()==5
     assert page.locator('#zones').is_hidden()
     page.click('#ocean')
     assert page.locator('#zoneList button:visible').count()==6
@@ -241,7 +242,7 @@ def run(browser, folder, width, lang):
         assert page.locator(f'[data-scene="{scene}"]').get_attribute('aria-pressed')=='true'
         if scene in ['rainforest','savanna','desert','wetland']:
             page.click('#animals')
-            assert page.locator('.gallery canvas').count()==int(page.text_content('#animalCount'))>=10
+            assert page.locator('.gallery canvas').count()==int(page.text_content('#animalCount'))>=20
             page.click('[data-pool=special]')
             selected=page.locator('.gallery button[aria-pressed=true]')
             assert selected.count()==int(page.text_content('#animalCount'))-8
