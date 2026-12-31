@@ -98,11 +98,7 @@ form .primary:hover{background:#93e5c6}
 .message{background:#061a35ec;color:white;box-shadow:0 8px 30px #09274144;position:absolute;max-width:80%;width:max-content;text-align:center;top:50%;left:50%;transform:translate(-50%,-50%);padding:15px 24px;border-radius:14px;font-size:15px;line-height:1.7}
 .dock{padding:16px 21px 18px}
 .sceneChoice{gap:13px}
-#scenes{gap:7px}
-#scenes button{position:relative;overflow:hidden;width:50px;height:38px;border-radius:8px;background:var(--ink);border:1px solid var(--ink)}
-#scenes button[aria-pressed=true]{outline:2px solid var(--sea);outline-offset:2px}
 #scenes button:hover{translate:0 -2px}
-#scenes img{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated;object-fit:fill}
 #sceneName{color:var(--soft);font-size:13px;font-weight:650;white-space:nowrap}
 .dockActions{gap:12px}
 .counter{background:#e9eee2;padding:2px 6px;border-radius:6px;font:700 12px var(--mono)}
@@ -185,9 +181,7 @@ html:lang(en) h1{font-size:clamp(29px,3.35vw,46px);letter-spacing:-1.6px}
 @media(max-width:1050px){
   .shell{width:calc(100% - 56px)}
   .sceneChoice{gap:10px}
-  #sceneName{display:none}
   .dockActions button{padding-inline:12px}
-  #scenes button{width:43px;height:35px}
   .intro{padding-block:20px}
   .headline p{max-width:450px}
   .load{width:47%}
@@ -203,7 +197,6 @@ html:lang(en) h1{font-size:clamp(29px,3.35vw,46px);letter-spacing:-1.6px}
   .people{font-size:12px}
   .switch button{font-size:13px;padding-inline:9px}
   .dock{padding:14px 12px 17px}
-  #scenes button{width:34px;height:32px}
   .dockActions{gap:9px}
   .dockActions button{padding-inline:9px;font-size:13px}
 }
@@ -240,8 +233,6 @@ html:lang(en) h1{font-size:clamp(29px,3.35vw,46px);letter-spacing:-1.6px}
   .dock{display:grid;grid-template-columns:1fr;gap:13px;padding-inline:14px}
   .dockActions,.sceneChoice{justify-content:space-between}
   .dockActions button{flex:1;min-height:39px;font-size:13px}
-  #scenes{width:100%;justify-content:space-between}
-  #scenes button{width:calc((100% - 46px)/6);height:35px}
   .statusline{align-items:start;gap:6px;font-size:11px}
   .mini{font-size:12px}
   .gallery{grid-template-columns:repeat(4,1fr)}
@@ -281,12 +272,8 @@ body:has(.solo) .solo{inset:37px 0 0}
   .dock{display:grid;grid-template-columns:minmax(0,1fr);gap:15px;padding-inline:15px}
   .dockActions{justify-content:space-between}
   .dockActions button{flex:1}
-  #scenes{width:100%;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
-  #scenes button{width:100%;height:40px}
 }
 @media(max-width:560px){
-  #scenes{grid-template-columns:repeat(5,minmax(0,1fr))}
-  #scenes button{height:36px}
   .toolbar{display:flex;gap:4px}
   .switch{width:auto}
   .switch button{flex:none}
@@ -384,15 +371,25 @@ body:has(.solo) .solo{inset:37px 0 0}
  .shelfGrid button,.shelfGrid .void{min-height:68px;font-size:11px}
  .shelfGrid button svg{width:30px}
 }
-/* Captions stay outside the scenery. Every habitat is a single tap away. */
-.dock{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding:12px 19px 21px}
-.sceneChoice{min-width:0}
-#scenes{width:100%;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px}
-#scenes button{display:grid;grid-template-rows:50px auto;gap:5px;width:100%;height:auto;min-width:0;padding:3px;background:transparent;color:#415e6a;border:0;border-radius:10px}
+/* The five habitats stay in place while the ocean opens a second level. */
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:24px;padding:12px 19px 21px}
+.sceneChoice{display:block;min-width:0}
+#scenes{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#scenes button{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:50px auto;gap:5px;width:100%;min-width:0;padding:3px;color:#415e6a;border-radius:10px}
 #scenes button[aria-pressed=true]{outline:2px solid var(--sea);outline-offset:0;color:#075c52;background:#d2f3e7}
-#scenes .landmark{display:block;width:100%;height:100%;position:relative;overflow:hidden;border-radius:7px}
-#scenes img{object-fit:cover}
-#scenes button{grid-template-columns:minmax(0,1fr)}
+.landmark{display:grid;place-items:center;width:100%;height:100%;position:relative;overflow:hidden;border-radius:7px;isolation:isolate}
+.landmark img{position:absolute;width:100%;height:100%;inset:0;image-rendering:pixelated;object-fit:cover;z-index:-1}
+.landmark .pixel{height:100%;width:100%;max-width:100%;position:absolute;object-fit:contain;filter:drop-shadow(0 1px 1px #102e4077)}
+.landmark svg.pixel{height:74%}
+#zones{display:flex;align-items:center;gap:10px;border-radius:12px;background:#e5f5ef;padding:7px 8px;margin-top:10px}
+#zoneTitle{color:#146957;font-size:12px;font-weight:700;padding-left:4px}
+#zoneList{display:grid;flex:1;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#zoneList button{gap:6px;min-width:0;padding:5px;font-size:12px;min-height:40px;border-radius:8px}
+#zoneList .landmark{width:40px;height:30px;flex-shrink:1}
+#zoneList button>span:last-child{flex:none}
+#zoneList button:hover{background:#fffef6}
+#zoneList button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--sea);background:#fffef6;color:#075c52}
+#ocean .caption:after{content:'▾';margin-left:4px}
 #scenes .caption{font-size:12px;line-height:17px;color:inherit;white-space:nowrap;margin:0}
 .dockActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .dockActions button{min-height:36px;font-size:13px;gap:6px;padding:0 10px}
@@ -405,8 +402,11 @@ body:has(.solo) .solo{inset:37px 0 0}
   .dockActions #surprise{margin-right:auto}
 }
 @media(max-width:740px){
-  #scenes{grid-template-columns:repeat(5,minmax(0,1fr))}
   #scenes button{grid-template-rows:43px auto}
+  #zones{display:block;padding:6px 6px 8px;margin-top:8px}
+  #zoneTitle{display:block;margin-bottom:5px}
+  #zoneList{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #zoneList button{font-size:11px;gap:4px;min-height:44px}
   .dock{padding:9px 13px 16px}
   .dockActions{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:6px}
   .dockActions button{font-size:12px;padding:0 5px;gap:4px;min-height:39px}

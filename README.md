@@ -24,7 +24,9 @@ Open the author count, choose a public contributor and use **Copy animal link** 
 
 ## Explore the habitats · 逛逛其他场景
 
-These galleries use **fictional** contributors. Try the replay slider to watch the cast grow. The maker includes [10 habitats and 74 animals](docs/zh.md#物种编号).
+These galleries use **fictional** contributors. Choose Desert, Rainforest, Savanna, Wetland or Ocean. Ocean remembers your last zone while you edit.
+
+Each of the [82 animals](docs/zh.md#物种编号) has one home in the default lineups. See a squirrel monkey reach for a banana in the rainforest or a pangolin curl its tail on the savanna. Choose **Animals → ✦ New arrivals** to meet both newcomers in each land or wetland scene.
 
 | [Rainforest · 雾瀑雨林](https://junan-junan.github.io/MergeWild/?theme=rainforest) | [Savanna · 金色草原](https://junan-junan.github.io/MergeWild/?theme=savanna) |
 | --- | --- |
@@ -32,7 +34,9 @@ These galleries use **fictional** contributors. Try the replay slider to watch t
 | [Wetland · 霞光湿地](https://junan-junan.github.io/MergeWild/?theme=wetland) | [Lagoon · 珊瑚浅湾](https://junan-junan.github.io/MergeWild/?theme=lagoon) |
 | [![Wetland demo](docs/gallery/wetland.svg)](https://junan-junan.github.io/MergeWild/?theme=wetland) | [![Lagoon demo](docs/gallery/lagoon.svg)](https://junan-junan.github.io/MergeWild/?theme=lagoon) |
 
-[Desert · 沙漠](https://junan-junan.github.io/MergeWild/?theme=desert) ／ [Ice floes · 冰海](https://junan-junan.github.io/MergeWild/?theme=arctic) ／ [Shipwreck · 沉船](https://junan-junan.github.io/MergeWild/?theme=twilight) ／ [Lotus pond · 荷塘](https://junan-junan.github.io/MergeWild/?theme=lotus) ／ [Abyss · 晶洞](https://junan-junan.github.io/MergeWild/?theme=abyss) ／ [Sunken gate · 遗迹](https://junan-junan.github.io/MergeWild/?theme=ruins)
+[Desert · 沙漠](https://junan-junan.github.io/MergeWild/?theme=desert)
+
+**Ocean zones · 海底分区**　[Lagoon · 浅湾](https://junan-junan.github.io/MergeWild/?theme=lagoon) ／ [Ice floes · 冰海](https://junan-junan.github.io/MergeWild/?theme=arctic) ／ [Abyss · 晶洞](https://junan-junan.github.io/MergeWild/?theme=abyss) ／ [Shipwreck · 沉船](https://junan-junan.github.io/MergeWild/?theme=twilight) ／ [Lotus pond · 荷塘](https://junan-junan.github.io/MergeWild/?theme=lotus) ／ [Sunken gate · 遗迹](https://junan-junan.github.io/MergeWild/?theme=ruins)
 
 ## Put one in your README
 
@@ -63,7 +67,7 @@ node scripts/export.js --from out/authors.json --theme rainforest --seed 143 --o
 node scripts/export.js --config reef.config.json --out out/owner.svg
 ```
 
-Save the [owner config](reef.config.json) to reproduce a draw. An entry such as `"assign": { "octo": "fennec" }` pins an account. Use `"pool": "native"` for local species or a list of IDs to limit the selection. The seed is stable across changes to the author list. A preview never writes to a repository.
+Save the [owner config](reef.config.json) to reproduce a draw. An entry such as `"assign": { "octo": "fennec" }` pins an account. Use `"pool": "regional"` for the current residents or a list of IDs to limit the selection. The maker and CLI default to `regional`. Older configs with `"pool": "native"` or no pool keep the original lineups. The seed is stable across changes to the author list. A preview never writes to a repository.
 
 ## Keyboard walkthrough · 键盘操作
 
