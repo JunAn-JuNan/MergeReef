@@ -42,6 +42,11 @@ def check(page, file, theme, animal, box):
     for frame in [first,second]:
         colors=dict((rgb,n) for n,rgb in frame.getcolors(960*408))
         assert colors.get((255,249,228),0)>1200 and colors.get((22,57,74),0)>100, theme
+    # A phone-sized README should give more of the image to the nameplate.
+    page.locator('img').evaluate('img=>img.width=324')
+    small=capture(page).crop((0,0,324,138))
+    palette={rgb:n for n,rgb in small.getcolors(324*138)}
+    assert palette.get((255,249,228),0)>colors[(255,249,228)]*(324/960)**2*1.2,theme
     # Opening the SVG directly adds a profile, credit and highlight.
     page.goto(file.as_uri())
     assert page.locator('parsererror').count()==0
@@ -65,9 +70,10 @@ def check(page, file, theme, animal, box):
     target.blur()
 
 
-def crowd(page,file,theme,animal,count):
+def crowd(page,file,theme,animal,count,small=False):
     # These logins differ only at the end. Never clip or abbreviate them.
-    names=['x'*37+str(10+i) for i in range(count)]
+    names=[('river' if small else 'x'*37)+str(10+i) for i in range(count)]
+    page.set_viewport_size({'width':390 if small else 960,'height':408})
     export(file,theme,animal,names)
     page.goto(file.as_uri())
     assert page.locator('.nickname').all_text_contents()==['@'+s for s in names]
@@ -82,7 +88,7 @@ def crowd(page,file,theme,animal,count):
                 const b=plate.getBoundingClientRect(), m=plate.getCTM();
                 const artist=document.querySelector('#r'+i+' .track').getCTM();
                 if(b.left<2 || b.right>958 || b.top<2 || b.bottom>406)return ['clipped',i,t];
-                if(m.a!==1 || m.d!==1 || m.b || m.c || Math.abs(m.e-artist.e)>.1)
+                if(m.a<1 || m.d!==m.a || m.b || m.c || Math.abs(m.e-artist.e)>.1)
                     return ['detached or tilted',i,t];
                 if(boxes.some(r=>b.left<r.right && b.right>r.left && b.top<r.bottom && b.bottom>r.top))
                     return ['overlap',i,t];
@@ -107,6 +113,7 @@ if __name__=='__main__':
             check(page,Path(tmp)/(theme+'.svg'),theme,animal,box)
         for theme,animal,count in [('rainforest','macaw',6),('wetland','swan,egret',6),
                                    ('abyss','orchid',15),('desert','fennec,falcon',2)]:
-            crowd(page,Path(tmp)/(theme+'-many.svg'),theme,animal,count)
+            for small in (False,True):
+                crowd(page,Path(tmp)/(theme+'-many.svg'),theme,animal,count,small)
         browser.close()
         print('Embedded nameplates, motion, crowd layout, reduced motion and direct hover passed.')
