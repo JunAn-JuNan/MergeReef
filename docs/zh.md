@@ -52,7 +52,7 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 
 ## 物种编号
 
-制作页和命令行默认使用「本地物种」`regional`。117 种动物各有一个默认栖息地。下面列出了陆地和湿地的新朋友。
+制作页和命令行默认使用「本地物种」`regional`。122 种动物各有一个默认栖息地。下面列出了陆地和湿地的新朋友。
 
 | 场景 | 新朋友 | 观察提示 |
 | --- | --- | --- |
@@ -74,6 +74,8 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 - **草原**　`hyena` 斑鬣狗、`wildebeest` 角马、`porcupine` 冠豪猪、`guineafowl` 珍珠鸡、`wilddog` 非洲野犬
 
 - **湿地**　`hippo` 河马、`flamingo` 大红鹳、`platypus` 鸭嘴兽、`bullfrog` 牛蛙、`firefly` 萤火虫
+
+- **湿地**　`grebe` 凤头䴙䴘、`ibis` 美洲红鹮、`coot` 白骨顶、`softshell` 中华鳖、`watersnake` 水蛇
 
 以下是各场景原有的 8 种动物。选「原版组合」`native` 可单独使用它们。
 
