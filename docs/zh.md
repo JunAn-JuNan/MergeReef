@@ -52,30 +52,16 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 
 ## 物种编号
 
-制作页和命令行默认使用「本地物种」`regional`。122 种动物各有一个默认栖息地。下面列出了陆地和湿地的新朋友。
+制作页和命令行默认使用「本地物种」`regional`。122 种动物各有一个默认栖息地。沙漠、雨林、草原和湿地各有 20 种，海底六个分区合计 42 种。搜索时可以输入中文名、英文名或物种编号。
+
+点 **动物 → ✦ 新朋友** 可以选中下表中当前场景的 12 种动物。悬停在头像上可预览动作。
 
 | 场景 | 新朋友 | 观察提示 |
 | --- | --- | --- |
-| 沙漠 | `hedgehog` 沙漠刺猬、`scarab` 圣甲虫 | 找找刺猬背上的花和甲虫推着的金色沙球。 |
-| 雨林 | `squirrelmonkey` 松鼠猴、`flyingfox` 大狐蝠 | 松鼠猴停下会吃香蕉，悬停在狐蝠身上看它收翅。 |
-| 草原 | `pangolin` 南非穿山甲、`secretarybird` 蛇鹫 | 看穿山甲把尾巴卷过背，蛇鹫抬脚踩地。 |
-| 湿地 | `alligator` 短吻鳄、`pelican` 白鹈鹕 | 短吻鳄会打哈欠，鹈鹕会低头把喙探进水里。 |
-
-- **沙漠**　`sandcat` 沙猫、`thornydevil` 棘蜥、`sidewinder` 角响尾蛇、`jackrabbit` 黑尾长耳兔、`hoopoe` 戴胜
-
-- **沙漠**　`roadrunner` 走鹃、`bighorn` 大角羊、`armadillo` 九带犰狳、`tarantula` 沙漠捕鸟蛛、`coyote` 郊狼
-
-- **雨林**　`redpanda` 小熊猫、`hornbill` 犀鸟、`leafcutter` 切叶蚁、`anteater` 大食蚁兽、`orangutan` 红毛猩猩
-
-- **雨林**　`okapi` 霍加狓、`tiger` 孟加拉虎、`atlasmoth` 皇蛾、`lemur` 环尾狐猴、`cassowary` 鹤鸵
-
-- **草原**　`cheetah` 猎豹、`warthog` 疣猪、`vulture` 白背兀鹫、`aardvark` 土豚、`kudu` 大捻角羚
-
-- **草原**　`hyena` 斑鬣狗、`wildebeest` 角马、`porcupine` 冠豪猪、`guineafowl` 珍珠鸡、`wilddog` 非洲野犬
-
-- **湿地**　`hippo` 河马、`flamingo` 大红鹳、`platypus` 鸭嘴兽、`bullfrog` 牛蛙、`firefly` 萤火虫
-
-- **湿地**　`grebe` 凤头䴙䴘、`ibis` 美洲红鹮、`coot` 白骨顶、`softshell` 中华鳖、`watersnake` 水蛇
+| 沙漠 | `roadrunner` 走鹃、`bighorn` 大角羊、`armadillo` 九带犰狳、`tarantula` 沙漠捕鸟蛛、`coyote` 郊狼、`sandcat` 沙猫、`thornydevil` 棘蜥、`sidewinder` 角响尾蛇、`jackrabbit` 黑尾长耳兔、`hoopoe` 戴胜、`hedgehog` 沙漠刺猬、`scarab` 圣甲虫 | 沙漠刺猬背着花，圣甲虫推着沙球走。 |
+| 雨林 | `okapi` 霍加狓、`tiger` 孟加拉虎、`atlasmoth` 皇蛾、`lemur` 环尾狐猴、`cassowary` 鹤鸵、`redpanda` 小熊猫、`hornbill` 犀鸟、`leafcutter` 切叶蚁、`anteater` 大食蚁兽、`orangutan` 红毛猩猩、`squirrelmonkey` 松鼠猴、`flyingfox` 大狐蝠 | 松鼠猴停下会吃香蕉，切叶蚁扛着一整片叶子走。 |
+| 草原 | `hyena` 斑鬣狗、`wildebeest` 角马、`porcupine` 冠豪猪、`guineafowl` 珍珠鸡、`wilddog` 非洲野犬、`cheetah` 猎豹、`warthog` 疣猪、`vulture` 白背兀鹫、`aardvark` 土豚、`kudu` 大捻角羚、`secretarybird` 蛇鹫、`pangolin` 南非穿山甲 | 冠豪猪竖起背刺，非洲野犬停下会吐舌头。 |
+| 湿地 | `grebe` 凤头䴙䴘、`ibis` 美洲红鹮、`coot` 白骨顶、`softshell` 中华鳖、`watersnake` 水蛇、`hippo` 河马、`flamingo` 大红鹳、`platypus` 鸭嘴兽、`bullfrog` 牛蛙、`firefly` 萤火虫、`alligator` 短吻鳄、`pelican` 白鹈鹕 | 凤头䴙䴘背着幼鸟游，牛蛙会鼓起鸣囊。 |
 
 以下是各场景原有的 8 种动物。选「原版组合」`native` 可单独使用它们。
 
