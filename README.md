@@ -6,19 +6,21 @@
 
 <!-- mergereef:begin -->
 
-[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
+[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@JunAn-JuNan Commit 270c912 · @Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
 
-[**PR authors · 合并作者**](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)
+[**Contributors · 贡献者**](https://junan-junan.github.io/MergeWild/?home=1)　·　[PR history · 合并记录](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)
 
-[![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #5 #4")](https://github.com/Enrilefty "@Enrilefty · PR #5 #4")
+[![@JunAn-JuNan](.mergereef/animals/fennec.svg "@JunAn-JuNan · Commit 270c912")](https://github.com/JunAn-JuNan "@JunAn-JuNan · Commit 270c912") [![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #5 #4")](https://github.com/Enrilefty "@Enrilefty · PR #5 #4")
 
 <!-- mergereef:end -->
 
-Hover over a small animal above to see its author and PR numbers, or click it for their GitHub profile. **Click the landscape** for the interactive view of this repository. Try tapping the sand to call an animal over.
+Hover over the fox or falcon above to see the author and a commit or PR number. Click for their GitHub profile. **Open the landscape** to follow individual animals as they move.
 
-上方是本仓真实作者。悬停小动物可看作者和 PR 编号，点击前往 GitHub 主页。GitHub 把大图作为整张图片显示，点开后能逐只悬停、长按或用键盘选中动物。未关联 GitHub 的作者只显示记录。
+悬停上面的小狐狸查看仓库主人的提交，悬停猎隼查看贡献者的 PR，点击可访问对应的 GitHub 主页。GitHub 把大图作为一张图片显示，点开后能逐只悬停、长按或用键盘选中动物。
 
-[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls&author=Enrilefty)　Open the author count, choose a public contributor and use **Copy animal link** to share their place in the scene.
+[Meet the fox · 找到耳廓狐](https://junan-junan.github.io/MergeWild/?home=1&author=JunAn-JuNan)　·　[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeWild/?home=1&author=Enrilefty)
+
+Open the author count, choose a public contributor and use **Copy animal link** to share their place in the scene.
 
 ## Explore the habitats · 逛逛其他场景
 

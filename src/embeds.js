@@ -19,11 +19,30 @@
     // The twelve most recent *people* may span more than 1,000 merges.
     // Use the same public author index as the published roster.
     const merged=data.commits && archive?.repo.toLowerCase()===data.repo.toLowerCase()
-      ? Array.from(history.byAuthor(archive).values()).slice(0,12).map(({author,rows})=>({
-          author,entries:rows.map(([number])=>({number})).reverse()
-        })) : [];
-    const cast=merged.length ? merged : people;
-    const portraits=demo ? [] : cast.filter(p=>core.profile(p)).slice(0,12);
+      ? history.byAuthor(archive) : new Map();
+    // Direct pushes count too. An owner gets the first slot only when the
+    // sample or archive actually credits their linked GitHub account.
+    const owner=data.repo.split('/')[0].toLowerCase();
+    const linkedPeople=people.filter(p=>core.profile(p));
+    const cast=new Map();
+    function include(who){
+      if(!who || !core.profile(who))return;
+      const key=who.author.toLowerCase();
+      if(!cast.has(key))cast.set(key,who);
+    }
+    if(!demo) {
+      if(data.commits)include(merged.get(owner)||linkedPeople.find(p=>p.author.toLowerCase()===owner));
+      for(const who of merged.values()){
+        if(cast.size===12)break;
+        include(who);
+      }
+      for(const who of linkedPeople){
+        if(cast.size===12)break;
+        include(who);
+      }
+    }
+    const portraits=Array.from(cast.values(),who=>who.rows
+      ? {author:who.author,entries:who.rows.map(([number])=>({number})).reverse()} : who);
     const files={},targets=[];
     const linked=portraits.map(who=>{
       const {name,detail}=core.credit(who);
@@ -41,7 +60,8 @@
     }).join(' · ');
     const picture='!['+alt+']('+prefix+'reef.svg'+(summary?' "'+summary+'"':'')+')';
     const scene=viewer?'['+picture+']('+viewer+')':picture;
-    return {files,scene,linked,targets,hasPRs:Boolean(data.pulls||merged.length),
+    return {files,scene,linked,targets,hasPRs:Boolean(data.pulls||merged.size),
+      hasCommits:portraits.some(p=>p.entries[0]?.sha),
       markdown:[scene,linked.join(' ')].filter(Boolean).join('\n\n')};
   }
   return {create,ownerHome};

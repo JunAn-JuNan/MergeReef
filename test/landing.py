@@ -164,6 +164,14 @@ def run(folder):
                 assert page.locator('#animals').is_visible()==(path=='')
                 assert page.locator('[data-mode=pulls]').is_visible()
                 assert page.evaluate('document.body.scrollWidth<=innerWidth')
+                if not path:
+                    page.click('#export')
+                    links=page.locator('.portraits a')
+                    assert links.count()==2
+                    assert links.first.get_attribute('title')=='@exampleA · PR #91 #65'
+                    assert links.last.get_attribute('title')=='@other · Commit aaaaaaa'
+                    assert links.last.get_attribute('href')=='https://github.com/other'
+                    page.click('#close')
                 assert '长按' in page.inner_text('#hint')
                 if width<=390:
                     for selector in ['[data-mode=pulls]','[data-mode=commits]','#people','#pause','#photo','#expand']:

@@ -38,8 +38,10 @@ const start='<!-- mergereef:begin -->',end='<!-- mergereef:end -->';
 const doc=read('README.md');
 if(doc.split(start).length!==2 || doc.split(end).length!==2 || doc.indexOf(start)>doc.indexOf(end))
   throw new Error('Missing or ambiguous README block.');
-const title=block.hasPRs?'PR authors · 合并作者':'Commit authors · 提交作者';
-const group=block.linked.length?'[**'+title+'**]('+viewer+(block.hasPRs?'&mode=pulls':'')+')':'';
+const title=block.hasPRs && block.hasCommits?'Contributors · 贡献者':
+  block.hasPRs?'PR authors · PR 作者':'Commit authors · 提交作者';
+const historyLink=block.hasPRs&&useCommits?'　·　[PR history · 合并记录]('+viewer+'&mode=pulls)':'';
+const group=block.linked.length?'[**'+title+'**]('+viewer+')'+historyLink:'';
 const section=[start,block.scene,group,block.linked.join(' '),end].filter(Boolean).join('\n\n');
 update('.mergereef/reef.svg',render(data,options));
 for(const [file,svg] of Object.entries(block.files))update('.mergereef/'+file,svg);

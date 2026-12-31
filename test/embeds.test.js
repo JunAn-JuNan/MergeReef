@@ -40,9 +40,46 @@ test('a full archive can credit a PR author outside the commit sample',()=>{
   const archive=history.fromSample(data);
   const commits=core.commitSnapshot(repo,[{author:'solo',sha:'e'.repeat(40),committedAt:mergedAt}]);
   const output=create(commits,catalog,{theme:'lagoon',archive},url);
-  assert.equal(output.linked.length,2);
+  assert.equal(output.linked.length,3);
+  assert.match(output.scene,/@solo Commit eeeeeee/);
   assert.match(output.scene,/@Octo PR #4/);
   assert.equal(create(commits,catalog,{theme:'lagoon',archive:{...archive,repo:'a/c'}},url).linked.length,1);
+});
+
+test('a linked owner keeps a hoverable fox beside a PR author, with no invented PR',()=>{
+  const repo='Keeper/Wild';
+  const archive=history.pack(repo,[4,5].map(number=>({number,author:{login:'guest'},mergedAt})));
+  const commits=core.commitSnapshot(repo,['keeper','Guest','keeper','helper[bot]'].map((author,i)=>({
+    author,local:i===2,sha:String(i+1).repeat(40),committedAt:mergedAt
+  })));
+  const opts={theme:'desert',assign:{Keeper:'fennec',Guest:'falcon'},bots:true,archive,atlases:atlases('desert')};
+  const kit=create(commits,catalog,opts,url);
+  assert.deepEqual(kit.targets,[
+    {file:'animals/fennec.svg',title:'@keeper · Commit 1111111',profile:'https://github.com/keeper'},
+    {file:'animals/falcon.svg',title:'@guest · PR #5 #4',profile:'https://github.com/guest'}
+  ]);
+  assert.ok(kit.hasCommits && kit.hasPRs);
+  assert.match(kit.scene,/@keeper Commit 1111111 · @guest PR #5 #4/);
+  assert.doesNotMatch(kit.markdown,/helper|@keeper · PR/);
+  const unlinked=core.commitSnapshot(repo,commits.commits.filter(c=>c.local));
+  assert.doesNotMatch(create(unlinked,catalog,opts,url).markdown,/@keeper/i);
+  assert.doesNotMatch(create(history.asSample(archive),catalog,opts,url).markdown,/@keeper/i);
+});
+
+test('the 12-portrait cap cannot displace a direct author who owns the repository',()=>{
+  const archive=history.pack(repo,Array.from({length:16},(_,n)=>({
+    number:n+1,author:{login:'guest'+n},mergedAt
+  })));
+  const commits=core.commitSnapshot(repo,[{author:'A',sha:'b'.repeat(40),committedAt:mergedAt}]);
+  const kit=create(commits,catalog,{theme:'lagoon',archive},url);
+  assert.equal(kit.linked.length,12);
+  assert.equal(kit.targets[0].title,'@A · Commit bbbbbbb');
+  assert.equal(kit.targets[1].title,'@guest15 · PR #16');
+  const older=history.pack(repo,[{number:1,author:{login:'A'},mergedAt},
+    ...Array.from({length:16},(_,n)=>({number:n+2,author:{login:'guest'+n},mergedAt}))]);
+  const archived=create(core.commitSnapshot(repo,[]),catalog,{theme:'lagoon',archive:older},url);
+  assert.equal(archived.targets[0].title,'@A · PR #1');
+  assert.equal(archived.targets.length,12);
 });
 
 test('recent portraits count the whole archive even after 1,000 merges by one author',()=>{
@@ -71,7 +108,8 @@ test('the downloadable kit uses local paths and only credits linked people',asyn
     author,local:author==='Local',sha:String(i).repeat(40),committedAt:mergedAt
   })));
   const kit=create(commits,catalog,{theme:'arctic',pool:['beluga'],bots:true},null,'mergewild/');
-  assert.deepEqual(kit.targets.map(entry=>entry.profile),['https://github.com/C','https://github.com/A']);
+  // A is the owner of a/b, independent of the login's case.
+  assert.deepEqual(kit.targets.map(entry=>entry.profile),['https://github.com/A','https://github.com/C']);
   assert.equal(Object.keys(kit.files).length,1);
   assert.doesNotMatch(kit.markdown,/Local|bot\[bot\]|github\.io/);
   assert.match(kit.markdown,/mergewild\/animals\/beluga\.svg/);
