@@ -19,7 +19,10 @@ test('walkers stay grounded, paddlers stay in water and fliers clear the canopy 
               const pos=trails.path(f,i/100);
               const x=f.cx+pos.x, y=f.cy+pos.y;
               assert.ok(x>=29*f.size && x<=w-29*f.size);
-              if (f.air) assert.ok(y>=f.size*23 && y<h*.65);
+              if (f.air) {
+                assert.ok(y>=f.size*23 && y<h*.65);
+                if(theme==='savanna')assert.equal(f.layer,1);
+              }
               else if (theme==='wetland') assert.ok(y>h*.62 && y<h*.9);
               else assert.ok(y===f.cy && y>=h*.77 && y<h*.93);
               assert.ok(pos.turn>=.65);

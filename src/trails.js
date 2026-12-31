@@ -55,7 +55,9 @@
         const total=steps*4+rest*2;
         const period=cycle*total;
         const phase=solo?0:(person.seed%113)/113;
-        const layer=!isAir && (ground>.87 || (narrow && (col===0 || col===n-1))) ? 1 : 2;
+        // The savanna's foreground acacia covers the right end of the flight path.
+        const inFront=isAir ? theme==='savanna' : ground>.87 || (narrow && (col===0 || col===n-1));
+        const layer=inFront?1:2;
         Object.assign(f,{cx,cy,dx,dy,size,steps,cycle,rest,total,period,phase,
           layer,air:isAir,localTime:phase*period});
         position(f);
