@@ -6,11 +6,11 @@
 
 <!-- mergereef:begin -->
 
-[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@JunAn-JuNan Commit 270c912 · @Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
+[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@JunAn-JuNan Commit da8ea68 · @Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
 
 [**Contributors · 贡献者**](https://junan-junan.github.io/MergeWild/?home=1)　·　[PR history · 合并记录](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)
 
-[![@JunAn-JuNan](.mergereef/animals/fennec.svg "@JunAn-JuNan · Commit 270c912")](https://github.com/JunAn-JuNan "@JunAn-JuNan · Commit 270c912") [![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #5 #4")](https://github.com/Enrilefty "@Enrilefty · PR #5 #4")
+[![@JunAn-JuNan](.mergereef/animals/fennec.svg "@JunAn-JuNan · Commit da8ea68")](https://github.com/JunAn-JuNan "@JunAn-JuNan · Commit da8ea68") [![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #5 #4")](https://github.com/Enrilefty "@Enrilefty · PR #5 #4")
 
 <!-- mergereef:end -->
 
