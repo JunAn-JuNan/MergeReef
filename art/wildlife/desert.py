@@ -459,6 +459,110 @@ def hoopoe(f):
     f.wings(30,y,18,bands)
 
 
+def roadrunner(f):
+    y=31+f.bob
+    h=17+f.nod
+    f.legs(False,(26,34),y+4,6,2,('532e40','c16a2e','ffe594'))
+    t=21+round(5*sin(f.t))
+    f.poly('38324a',(23,y-2),(5,t-4),(3,t+3),(21,y+4))
+    f.line(CREAM,2,(9,t-2),(7,t+3))
+    f.oval(29,y,13,6,'754338')
+    f.line(CREAM,6,(23,y+3),(35,y+3),(46,h))
+    for j in range(4):
+        f.line('cc864a',2,(19+j*4,y+2),(25+j*4,y-4))
+    f.oval(46,h,8,6,'463448')
+    for j in range(3):
+        f.line('463448',3,(45,h-3),(32+j*3,h-7-j+f.ear))
+    f.poly('ffa231',(51,h-1),(61,h+2),(50,h+3))
+    f.line('21d7dd',2,(39,h+1),(44,h))
+    f.box(38,h-2,4,2,'ff3d38')
+    f.eye(48,h-1,True,CREAM)
+
+
+def bighorn(f):
+    a,b,c='643540','ab6145','e6a364'
+    y=33+f.bob
+    f.walk((16,36),y,10,5,4,(a,b,c))
+    f.oval(11,y,4,6,CREAM)
+    f.line(b,11,(37,y),(43,y-10))
+    h=18+f.nod+(round(6*(1-cos(f.t))) if f.idle else 0)
+    f.oval(48,h+3,8,10,c)
+    f.oval(54,h+9,6,5,CREAM)
+    f.box(56,h+6,4,3,INK)
+    for i in range(27):
+        t=i/26
+        r=13-9*t
+        x=38+r*cos(-5.5*t)
+        v=h+r*sin(-5.5*t)
+        f.oval(x,v,4-t*2,4-t*2,a)
+        f.oval(x,v-1,3-t*2,3-t*2,'f7cb81' if i%3 else 'b47f53')
+    f.line(CREAM,1,(30,h-9),(36,h-12),(42,h-11))
+    f.eye(52,h+2,False,CREAM)
+
+
+def armadillo(f):
+    a,b,c='542f46','b96b71','f3b18a'
+    y=38+f.bob
+    f.walk((21,41),y,8,3,3,(a,b,c),CREAM)
+    f.poly(a,(23,y+1),(4,y+7+f.nod),(18,y+7))
+    f.oval(30,y-1,16,12,'6b4058')
+    for j in range(9):
+        x=17+j*3
+        v=y-11+round((x-30)**2/28)
+        f.line(b,2,(x,v),(x-2,y-3),(x,y+5))
+        f.box(x-1,v,2,3,c)
+        f.dot(x,y+1,c)
+    h=y+f.nod
+    f.oval(48,h,6,6,c)
+    f.poly(c,(47,h),(53,h-1),(60,h+6),(48,h+6))
+    f.oval(45-f.ear,h-7,2,5,b)
+    f.eye(50,h,True)
+    f.box(58,h+5,3,2,INK)
+
+
+def tarantula(f):
+    y=40+f.bob
+    for j in range(8):
+        side=1 if j%2 else -1
+        t=f.t+j*1.7
+        u=32+side*(10+(j//2)*4)
+        v=51-(0 if f.idle else round(4*max(0,sin(t))))
+        k=(u+side*3,y-10+j+2*cos(t))
+        f.line('3e2849',4,(32,y),k,(u+2*cos(t),v-1))
+        f.oval(*k,3,3,'ed6430')
+        f.box(k[0]-1,k[1]-2,3,1,'ffce68')
+    f.oval(29,y-2,13,10,'40243f')
+    f.oval(29,y-5,10,6,'bc412b')
+    f.line('ffad29',3,(21,y-8),(29,y-5),(36,y-9))
+    f.oval(38,y,10,9,'51344e')
+    for x in [33,43]:
+        f.eye(x,y-2,False,'f6be54')
+        f.oval(x,y+6+f.breathe,2,2,'dc695a')
+    f.line(CREAM,1,(37,y+3),(39,y+4),(41,y+3))
+
+
+def coyote(f):
+    a,b,c='58354a','b66744','d9a56e'
+    y=33+f.bob
+    t=y+4+round(5*cos(f.t))
+    f.poly(a,(20,y),(11,y-3),(3,t+9),(12,t+7),(19,y+5))
+    f.line(c,4,(18,y-1),(9,t+3))
+    f.walk((22,39),y,8,5,3,(a,b,c))
+    f.line('76505a',4,(16,y-3),(24,y-6),(38,y-5))
+    h=y-10+f.nod
+    f.line(b,12,(38,y),(44,h))
+    f.oval(46,h,8,8,c)
+    for x in (40,48):
+        f.poly(b,(x,h-2),(x-5,h-13+f.ear),(x+4,h-6))
+        f.line('fa9473',2,(x,h-6),(x-2,h-10+f.ear))
+    up=round(11*(1-cos(f.t))*.5) if f.idle else 0
+    f.poly(CREAM,(38,h+3),(49,h),(60,h+1-up),(57,h+6-up*.6),(45,h+10),(41,h+12))
+    f.box(57,h-up,4,3,INK)
+    f.eye(48,h-2)
+    f.line(a,2,(50,h+5),(56,h+4-up*.6))
+
+
 if __name__ == '__main__':
     render(fennec,jerboa,camel,falcon,tortoise,oryx,scorpion,owl,hedgehog,scarab)
     render(sandcat,thornydevil,sidewinder,jackrabbit,hoopoe,compact=True)
+    render(roadrunner,bighorn,armadillo,tarantula,coyote,compact=True)

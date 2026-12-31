@@ -75,6 +75,11 @@
   };
   const NEWCOMERS = {
     desert:[
+      animal('roadrunner','走鹃','Roadrunner','walk',26,0.66,1,52,45),
+      animal('bighorn','大角羊','Desert bighorn','walk',20,1.05,1.1,52,46),
+      animal('armadillo','九带犰狳','Nine-banded armadillo','walk',12,0.82,0.97,52,32),
+      animal('tarantula','沙漠捕鸟蛛','Desert tarantula','walk',14,1.06,0.78,52,31),
+      animal('coyote','郊狼','Coyote','walk',20,0.85,1.06,52,44),
       animal('sandcat','沙猫','Sand cat','walk',16,0.86,0.97,52,41),
       animal('thornydevil','棘蜥','Thorny devil','walk',12,1.15,0.88,52,33),
       animal('sidewinder','角响尾蛇','Sidewinder','walk',17,1.13,0.9,52,37),
@@ -103,7 +108,7 @@
   // never depend on these seeds.
   const EXAMPLES = {
     arctic:7169,ruins:4012,lotus:3923,abyss:5026,twilight:11465,lagoon:1603,
-    desert:39923,rainforest:18505,savanna:261627,wetland:23215
+    desert:51980,rainforest:18505,savanna:261627,wetland:23215
   };
   const wild = theme => Object.hasOwn(LAND,theme);
   const bad = id => { throw new core.ReefError('badPool',id); };
