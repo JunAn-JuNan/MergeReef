@@ -172,7 +172,10 @@
         if (f) controls.select(f.person);
         else if (controls.interact?.(x,y)) return;
         else if (this.treasure(x,y)) controls.treasure();
-        else if (!this.paused) this.engine.drop?.(this.scene,x,y);
+        else if (!this.paused) {
+          ReefEncounters.finish(this.scene);
+          this.engine.drop?.(this.scene,x,y);
+        }
         else controls.pause(false);
       });
     }
@@ -306,6 +309,8 @@
 
     fill(resizing=false) {
       const s = this.scene;
+      s.pair=null;
+      s.nextMeet=undefined;
       const previous=resizing ? new Map(s.fish.map(f=>[f.person,f])) : null;
       s.fish = this.wild
         ? ReefTrails.layout(this.people,this.items,this.repo,this,s.width,s.height)
@@ -348,7 +353,9 @@
     frameStep(now) {
       const delta = now-this.last;
       if (delta >= 1000/32) {
-        this.engine.tick(this.scene,Math.min(.08,delta/1000));
+        const dt=Math.min(.08,delta/1000);
+        ReefEncounters.tick(this.scene,dt);
+        this.engine.tick(this.scene,dt);
         this.hover();
         this.parallax += (this.target-this.parallax)*.08;
         this.last = now;
@@ -417,6 +424,7 @@
           ctx.fillRect(food.x+i-2,food.y+i*2,5,3);
         }
       }
+      ReefEncounters.draw(ctx,this.scene);
       if (this.controls.overlay) this.controls.overlay(ctx,w,h,t);
       for (const f of fish) {
         if (!f.hidden && f !== current && (f === this.hovered || f.person === this.focus)) this.actor(f,true);

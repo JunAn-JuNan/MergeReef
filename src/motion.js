@@ -55,6 +55,7 @@
       crumb.y=lerp(crumb.fromY,crumb.toY,u)+height*.064*crumb.age;
     }
     for (const f of fish) {
+      if (f.meeting) continue;
       // Pause the patrol clock on hover, so resuming cannot sling an animal
       // across the screen to catch up with elapsed wall time.
       if (scene.held===f) {
