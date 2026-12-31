@@ -44,7 +44,9 @@ def check_bundle(page,count,credit,profile):
     assert page.eval_on_selector('#dialog','d=>d.scrollWidth<=d.clientWidth')
     markdown=page.input_value('textarea.code')
     assert credit in markdown and profile in markdown
-    assert '(mergewild/reef.svg "' in markdown
+    scene,portraits=markdown.split('\n\n')
+    assert credit.replace(' · ',' ') in scene and '](mergewild/reef.svg)' in scene
+    assert f'.svg "{credit}"' in portraits
     with page.expect_download() as download:
         page.get_by_role('button',name=re.compile('ZIP')).click()
     assert download.value.suggested_filename=='mergewild.zip'
@@ -52,14 +54,18 @@ def check_bundle(page,count,credit,profile):
         assert pack.testzip() is None
         assert pack.read('mergewild-snippet.md').decode('utf8')==markdown+'\n'
         assert b'MIT License' in pack.read('mergewild/LICENSE.txt')
-        paths=set(re.findall(r'\((mergewild/[^ ]+\.svg) "',markdown))
+        paths=set(re.findall(r'\((mergewild/[^ )]+\.svg)(?= "|\))',markdown))
         assert set(pack.namelist())==paths|{'mergewild-snippet.md','mergewild/LICENSE.txt'}
+        picture=pack.read('mergewild/reef.svg').decode('utf8')
+        assert 'class="nickname"' in picture and '>'+credit.split()[0]+'</tspan>' in picture
         for file in paths:
             assert b'<svg ' in pack.read(file)
             assert b'<script' not in pack.read(file)
+            if '/animals/' in file:
+                assert b'class="nickname"' not in pack.read(file)
     page.locator('#dialog .choice button').last.click()
     single=page.input_value('textarea.code')
-    assert '(reef.svg' in single and '(mergewild/' not in single
+    assert single==scene.replace('(mergewild/reef.svg)','(reef.svg)')
     assert not page.locator('.portraits').is_visible()
     assert page.get_by_role('button',name='reef.svg',exact=True).is_visible()
 
