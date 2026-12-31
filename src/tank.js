@@ -386,6 +386,15 @@
       };
       drawDepth(0);
       layer('middle',1);
+      if(this.works) {
+        for(const plot of this.works.plots)if(plot) {
+          const {x,y,z}=ReefWorks.place(plot,w,h);
+          ReefWorks.blocks(plot,(ink,a,b,r,s)=>{
+            ctx.fillStyle=ink;
+            ctx.fillRect(x+a*z,y+b*z,r*z,s*z);
+          });
+        }
+      }
       ReefWeather.draw(ctx,this.weather,w,h,t,this.small);
       if(this.wild)this.tracks();
       ctx.fillStyle = '#c8ffff';
