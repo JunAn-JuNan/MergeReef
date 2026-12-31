@@ -58,7 +58,9 @@
       const {name,detail}=core.credit(who);
       return name+(detail?' '+detail:'');
     }).join(' · ');
-    const picture='!['+alt+']('+prefix+'reef.svg'+(summary?' "'+summary+'"':'')+')';
+    // A title on the entire image would show the same list over every
+    // animal. Keep credits in the alt text and tooltips on portraits only.
+    const picture='!['+alt+(summary?' · '+summary:'')+']('+prefix+'reef.svg)';
     const scene=viewer?'['+picture+']('+viewer+')':picture;
     return {files,scene,linked,targets,hasPRs:Boolean(data.pulls||merged.size),
       hasCommits:portraits.some(p=>p.entries[0]?.sha),

@@ -60,7 +60,8 @@ test('a linked owner keeps a hoverable fox beside a PR author, with no invented 
     {file:'animals/falcon.svg',title:'@guest · PR #5 #4',profile:'https://github.com/guest'}
   ]);
   assert.ok(kit.hasCommits && kit.hasPRs);
-  assert.match(kit.scene,/@keeper Commit 1111111 · @guest PR #5 #4/);
+  assert.equal(kit.scene,'[![MergeWild · Keeper/Wild · @keeper Commit 1111111 · @guest PR #5 #4](reef.svg)]('+url+')');
+  assert.match(kit.linked[1],/falcon\.svg "@guest · PR #5 #4"/);
   assert.doesNotMatch(kit.markdown,/helper|@keeper · PR/);
   const unlinked=core.commitSnapshot(repo,commits.commits.filter(c=>c.local));
   assert.doesNotMatch(create(unlinked,catalog,opts,url).markdown,/@keeper/i);

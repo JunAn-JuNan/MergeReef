@@ -6,7 +6,7 @@
 
 <!-- mergereef:begin -->
 
-[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@JunAn-JuNan Commit da8ea68 · @Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
+[![MergeWild · JunAn-JuNan/MergeWild · @JunAn-JuNan Commit da8ea68 · @Enrilefty PR #5 #4](.mergereef/reef.svg)](https://junan-junan.github.io/MergeWild/?home=1)
 
 [**Contributors · 贡献者**](https://junan-junan.github.io/MergeWild/?home=1)　·　[PR history · 合并记录](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)
 
