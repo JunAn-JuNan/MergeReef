@@ -4,11 +4,11 @@ Run `npm test` and `npm run build` with Node.js 20+. Open `out/site/index.html` 
 
 ## Your first animal
 
-1. Pick a task in [open issues](https://github.com/JunAn-JuNan/MergeReef/issues) or suggest a species. Check the [existing IDs](docs/zh.md#物种编号) across land and water. The README stores portraits by ID, so the wetland otter (`otter`) and the proposed sea otter (`seaotter`) need different names.
+1. Pick a task in [open issues](https://github.com/JunAn-JuNan/MergeWild/issues) or suggest a species. Check the [existing IDs](docs/zh.md#物种编号) across land and water. The README stores portraits by ID, so the wetland otter (`otter`) and the proposed sea otter (`seaotter`) need different names.
 2. Copy a nearby species file, change the filename and `id` together and draw your own sprite. Register the ID in its pool, then run `node scripts/catalog.js` to check the file format.
 3. Run `npm run build` and open **Animals** in the maker. Search by ID and choose **Just one** to see your animal in motion. Try it against two backgrounds and include a preview with your PR. For a Chinese and English name, use `name.zh` and `name.en`.
 
-第一次画动物可以从[开放任务](https://github.com/JunAn-JuNan/MergeReef/issues)开始。先查[物种编号](docs/zh.md#物种编号)，避免水下、湿地和陆地动物重名。构建后在「动物」里按编号搜索，点「只用一种」预览动作。欢迎附上一张预览图和复现步骤。
+第一次画动物可以从[开放任务](https://github.com/JunAn-JuNan/MergeWild/issues)开始。先查[物种编号](docs/zh.md#物种编号)，避免水下、湿地和陆地动物重名。构建后在「动物」里按编号搜索，点「只用一种」预览动作。欢迎附上一张预览图和复现步骤。
 
 ## Adding art
 

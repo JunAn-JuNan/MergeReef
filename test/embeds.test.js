@@ -14,7 +14,7 @@ const data=core.snapshot(repo,[{author:'Octo',number:4,mergedAt,title:'Some "tex
   {author:'kai',number:3,mergedAt},{author:'Kai',number:2,mergedAt}]);
 
 test('maintainer README links use the configured project or user Pages site',()=>{
-  assert.equal(ownerHome('JunAn-JuNan/MergeReef'),'https://junan-junan.github.io/MergeReef/?home=1');
+  assert.equal(ownerHome('JunAn-JuNan/MergeWild'),'https://junan-junan.github.io/MergeWild/?home=1');
   assert.equal(ownerHome('Other/NewHome'),'https://other.github.io/NewHome/?home=1');
   assert.equal(ownerHome('Other/other.github.io'),'https://other.github.io/?home=1');
   assert.throws(()=>ownerHome('other/name?key'));

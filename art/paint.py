@@ -1,4 +1,4 @@
-"""Regenerate MergeReef's original pixel-art backgrounds. Requires Pillow.
+"""Regenerate MergeWild's original pixel-art backgrounds. Requires Pillow.
 
     python art/paint.py
 

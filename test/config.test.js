@@ -10,7 +10,7 @@ test('one owner config drives the renderer with no user-defined script or asset 
   const defaults=config.parse({repo:demo.repo},catalog);
   const selected=config.parse({...defaults,pool:['tux'],theme:'arctic'},catalog);
   assert.match(render(demo,selected),/s-tux/);
-  assert.deepEqual(config.parse(require('../reef.config.json'),catalog).repo,'JunAn-JuNan/MergeReef');
+  assert.deepEqual(config.parse(require('../reef.config.json'),catalog).repo,'JunAn-JuNan/MergeWild');
   for (const invalid of [{html:'<img>'},{pages:42},{mode:'other'},{bots:2},{pool:[]},{theme:'url'}]) {
     assert.throws(()=>config.parse({...defaults,...invalid},catalog));
   }

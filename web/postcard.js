@@ -77,5 +77,5 @@ window.ReefPostcard = function postcard(ui, row, repo, demo, name, sprite) {
   text(new Date(row.at).toISOString().slice(0,10),864,592,29,ink,237);
   text(row.number?'MERGED':row.sha?'COMMITTED':'FORKED',864,644,31,teal,230);
   text('UTC  ·  '+state.theme.toUpperCase(),864,705,21,'#4d6b6d',241);
-  pic.toBlob(blob=>{if(blob)download('mergereef-'+(row.number||row.sha?.slice(0,8)||'fork')+'.png',blob);});
+  pic.toBlob(blob=>{if(blob)download('mergewild-'+(row.number||row.sha?.slice(0,8)||'fork')+'.png',blob);});
 };

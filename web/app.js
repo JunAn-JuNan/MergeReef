@@ -89,7 +89,7 @@
   }
   const personName = who => (who.local || who.star ? '' : '@')+who.author;
   const repoURL = () => 'https://github.com/'+state.data.repo;
-  const project = 'https://github.com/JunAn-JuNan/MergeReef';
+  const project = 'https://github.com/JunAn-JuNan/MergeWild';
   const limit = (small=tank.small) => habitat.wild(state.theme)
     ? (state.source==='demo'||small ? 5 : ReefTrails.LIMIT)
     : (small ? 12 : ReefMotion.LIMIT);
@@ -794,7 +794,7 @@
   // never enter the URL. Only a validated public slug can cause a request.
   function shareURL(extraAuthor) {
     if(state.source==='file'||state.meta.imported)return null;
-    const base=new URL('https://junan-junan.github.io/MergeReef/');
+    const base=new URL('https://junan-junan.github.io/MergeWild/');
     if(location.protocol==='https:' && !location.search.includes('preview=')) {
       base.host=location.host;
       base.pathname=location.pathname;
@@ -975,7 +975,7 @@
   $('export').onclick=save;
   $('options').onclick=settings;
   $('pause').onclick=()=>pause(!tank.paused);
-  $('photo').onclick=()=>$('sea').toBlob(blob=>{if(blob)download('mergereef.png',blob);});
+  $('photo').onclick=()=>$('sea').toBlob(blob=>{if(blob)download('mergewild.png',blob);});
   $('prev').onclick=()=>{state.page--;stage();};
   $('next').onclick=()=>{state.page++;stage();};
   $('expand').onclick=zoom;

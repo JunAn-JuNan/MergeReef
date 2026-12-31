@@ -2,15 +2,15 @@
 
 **Who lives in your repo?** Each author becomes a pixel animal. Choose a habitat, follow their footsteps and replay the commits that brought them here.
 
-**[Make your own · 制作我的栖息地](https://junan-junan.github.io/MergeReef/)**　·　[Visit this repo · 看真实作者](https://junan-junan.github.io/MergeReef/?home=1)　·　[中文指南](docs/zh.md)
+**[Make your own · 制作我的栖息地](https://junan-junan.github.io/MergeWild/)**　·　[Visit this repo · 看真实作者](https://junan-junan.github.io/MergeWild/?home=1)　·　[中文指南](docs/zh.md)
 
 <!-- mergereef:begin -->
 
-[![MergeWild · JunAn-JuNan/MergeReef](.mergereef/reef.svg "@Enrilefty PR #4")](https://junan-junan.github.io/MergeReef/?home=1)
+[![MergeWild · JunAn-JuNan/MergeWild](.mergereef/reef.svg "@Enrilefty PR #5 #4")](https://junan-junan.github.io/MergeWild/?home=1)
 
-[**PR authors · 合并作者**](https://junan-junan.github.io/MergeReef/?home=1&mode=pulls)
+[**PR authors · 合并作者**](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)
 
-[![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #4")](https://github.com/Enrilefty "@Enrilefty · PR #4")
+[![@Enrilefty](.mergereef/animals/falcon.svg "@Enrilefty · PR #5 #4")](https://github.com/Enrilefty "@Enrilefty · PR #5 #4")
 
 <!-- mergereef:end -->
 
@@ -18,23 +18,23 @@ Hover over a small animal above to see its author and PR numbers, or click it fo
 
 上方是本仓真实作者。悬停小动物可看作者和 PR 编号，点击前往 GitHub 主页。GitHub 把大图作为整张图片显示，点开后能逐只悬停、长按或用键盘选中动物。未关联 GitHub 的作者只显示记录。
 
-[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeReef/?home=1&mode=pulls&author=Enrilefty)　Open the author count, choose a public contributor and use **Copy animal link** to share their place in the scene.
+[Meet the falcon · 找到猎隼](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls&author=Enrilefty)　Open the author count, choose a public contributor and use **Copy animal link** to share their place in the scene.
 
 ## Explore the habitats · 逛逛其他场景
 
 These galleries use **fictional** contributors. Try the replay slider to watch the cast grow. The maker includes [10 habitats and 74 animals](docs/zh.md#物种编号).
 
-| [Rainforest · 雾瀑雨林](https://junan-junan.github.io/MergeReef/?theme=rainforest) | [Savanna · 金色草原](https://junan-junan.github.io/MergeReef/?theme=savanna) |
+| [Rainforest · 雾瀑雨林](https://junan-junan.github.io/MergeWild/?theme=rainforest) | [Savanna · 金色草原](https://junan-junan.github.io/MergeWild/?theme=savanna) |
 | --- | --- |
-| [![Rainforest demo](docs/gallery/rainforest.svg)](https://junan-junan.github.io/MergeReef/?theme=rainforest) | [![Savanna demo](docs/gallery/savanna.svg)](https://junan-junan.github.io/MergeReef/?theme=savanna) |
-| [Wetland · 霞光湿地](https://junan-junan.github.io/MergeReef/?theme=wetland) | [Lagoon · 珊瑚浅湾](https://junan-junan.github.io/MergeReef/?theme=lagoon) |
-| [![Wetland demo](docs/gallery/wetland.svg)](https://junan-junan.github.io/MergeReef/?theme=wetland) | [![Lagoon demo](docs/gallery/lagoon.svg)](https://junan-junan.github.io/MergeReef/?theme=lagoon) |
+| [![Rainforest demo](docs/gallery/rainforest.svg)](https://junan-junan.github.io/MergeWild/?theme=rainforest) | [![Savanna demo](docs/gallery/savanna.svg)](https://junan-junan.github.io/MergeWild/?theme=savanna) |
+| [Wetland · 霞光湿地](https://junan-junan.github.io/MergeWild/?theme=wetland) | [Lagoon · 珊瑚浅湾](https://junan-junan.github.io/MergeWild/?theme=lagoon) |
+| [![Wetland demo](docs/gallery/wetland.svg)](https://junan-junan.github.io/MergeWild/?theme=wetland) | [![Lagoon demo](docs/gallery/lagoon.svg)](https://junan-junan.github.io/MergeWild/?theme=lagoon) |
 
-[Desert · 沙漠](https://junan-junan.github.io/MergeReef/?theme=desert) ／ [Ice floes · 冰海](https://junan-junan.github.io/MergeReef/?theme=arctic) ／ [Shipwreck · 沉船](https://junan-junan.github.io/MergeReef/?theme=twilight) ／ [Lotus pond · 荷塘](https://junan-junan.github.io/MergeReef/?theme=lotus) ／ [Abyss · 晶洞](https://junan-junan.github.io/MergeReef/?theme=abyss) ／ [Sunken gate · 遗迹](https://junan-junan.github.io/MergeReef/?theme=ruins)
+[Desert · 沙漠](https://junan-junan.github.io/MergeWild/?theme=desert) ／ [Ice floes · 冰海](https://junan-junan.github.io/MergeWild/?theme=arctic) ／ [Shipwreck · 沉船](https://junan-junan.github.io/MergeWild/?theme=twilight) ／ [Lotus pond · 荷塘](https://junan-junan.github.io/MergeWild/?theme=lotus) ／ [Abyss · 晶洞](https://junan-junan.github.io/MergeWild/?theme=abyss) ／ [Sunken gate · 遗迹](https://junan-junan.github.io/MergeWild/?theme=ruins)
 
 ## Put one in your README
 
-1. Open the [maker](https://junan-junan.github.io/MergeReef/), enter a public GitHub URL or `owner/repo`, and choose a scene.
+1. Open the [maker](https://junan-junan.github.io/MergeWild/), enter a public GitHub URL or `owner/repo`, and choose a scene.
 2. In **Animals**, search by name, hover to preview the motion, or use **Just one** for a uniform cast. Underwater, **✦ Specials** picks the habitat’s three signature species. To pin a species to one contributor, click the author count, select their name, then choose an animal.
 3. Select **Export README**. With **Scene + authors**, download the ZIP, put its `mergewild/` folder beside your README, then paste the supplied Markdown into the README and commit both. Hover over the little animals to check the names before publishing. **Scene only** just needs `reef.svg` and its shorter snippet.
 
@@ -47,8 +47,8 @@ The picture is a **snapshot** with embedded CSS and pixel art. It works without 
 Use Node.js 20+ with no package installation. Run these commands from this checkout.
 
 ```sh
-git clone https://github.com/JunAn-JuNan/MergeReef.git
-cd MergeReef
+git clone https://github.com/JunAn-JuNan/MergeWild.git
+cd MergeWild
 npm run build
 ```
 
@@ -81,7 +81,7 @@ Try moving the replay slider to the start and tabbing back to the reef. Only ani
 
 ## Artwork and development
 
-[Draw a pixel animal · 画一只新动物](CONTRIBUTING.md#your-first-animal)　·　[Open tasks · 领取任务](https://github.com/JunAn-JuNan/MergeReef/issues)
+[Draw a pixel animal · 画一只新动物](CONTRIBUTING.md#your-first-animal)　·　[Open tasks · 领取任务](https://github.com/JunAn-JuNan/MergeWild/issues)
 
 [Animal IDs and owner options](docs/zh.md#物种编号) · [Art sources](art/) · [Contribution guide](CONTRIBUTING.md)
 

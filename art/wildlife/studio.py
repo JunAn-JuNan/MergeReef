@@ -1,4 +1,4 @@
-"""Original pixel sprites for MergeReef. Paint atlas rows for travel and rest.
+"""Original pixel sprites for MergeWild. Paint atlas rows for travel and rest.
 
 Run each habitat's .py file with Pillow to rebuild its PNG files. No font or
 external image is used. All actors face right. The foot contact line is y=51.
