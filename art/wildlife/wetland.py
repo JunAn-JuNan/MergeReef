@@ -40,11 +40,12 @@ def mallard(f):
     wake(f)
 
 
-def capybara(f):
+def capybara(f, *, sleeping=False):
     a,b,c,d='753c3b','a95432','db8546','ffbf6c'
-    y=34+f.breathe
-    h=27+f.nod
-    f.oval(28,y,19,8,b)
+    # Keep the belly at the waterline as the back rises under a sleeping head.
+    y=(35 if sleeping else 34)+f.breathe
+    h=30+round(sin(f.t-.5)) if sleeping else 27+f.nod
+    f.oval(28,35 if sleeping else y,19,8,b)
     f.oval(25,y-2,16,7,c)
     f.line(d,2,(11,y-5),(17,y-8),(26,y-9))
     f.line(b,1,(15,y-3),(13,y))
@@ -52,7 +53,10 @@ def capybara(f):
     f.oval(47,h-8,3,4,b)
     f.oval(39,h,13,11,c)
     # The near ear flicks back without carrying the whole head with it.
-    ear=round(2*max(0,cos(f.t-1.4))**6)
+    if sleeping:
+        ear=0 if f.i==6 else 2
+    else:
+        ear=round(2*max(0,cos(f.t-1.4))**6)
     f.oval(30-ear,h-8+ear,4,4,b)
     f.oval(30-ear,h-8+ear,2,2,a)
     f.line('f49563',1,(29-ear,h-9+ear),(31-ear,h-9+ear),(32-ear,h-8+ear))
@@ -60,7 +64,7 @@ def capybara(f):
     f.oval(40,h+6,10,5,d)
     f.oval(48,h+5,10,7,a)
     f.oval(47,h+3,10,6,'994638')
-    sniff=round(max(0,sin(f.t*2)))
+    sniff=max(0,-f.breathe) if sleeping else round(max(0,sin(f.t*2)))
     f.oval(54,h-sniff,3,2,INK)
     f.box(53,h-1-sniff,2,1,'f49563')
     f.line(INK,1,(54,h+1),(54,h+5),(52,h+6),(50,h+5))
@@ -69,21 +73,25 @@ def capybara(f):
     f.dot(46,h+4,d)
     f.line('67343d',1,(45,h+4),(40,h+5))
     f.line('67343d',1,(46,h+6),(42,h+8))
-    if (f.idle and f.i not in (0,1,14,15)) or f.i in (8,9):
+    if sleeping or (f.idle and f.i not in (0,1,14,15)) or f.i in (8,9):
         f.line(INK,2,(33,h-3),(36,h-2),(39,h-3))
     else:
         f.eye(36,h-3)
     f.oval(34,h+1,3,1,'fa805d')
     f.box(32,h+1,2,1,'ffb27a')
     # Paddle in a small oval under the cheek, then tuck the paw to rest.
-    u=28 if f.idle else 28+round(4*cos(f.t))
-    v=38+f.breathe if f.idle else 38+round(2*sin(f.t))
+    if sleeping:
+        u,v=34,40
+    elif f.idle:
+        u,v=28,38+f.breathe
+    else:
+        u,v=28+round(4*cos(f.t)),38+round(2*sin(f.t))
     f.line(b,5,(29,y+1),(u,v))
     f.oval(u,v,4,2,b)
     for tip in (0,2):
         f.box(u+tip,v-1,1,2,d)
     # A loose leaf trails the rolling tangerine by a fraction of a beat.
-    x=40+round(2*sin(f.t-.7))
+    x=40+round((1 if sleeping else 2)*sin(f.t-.7))
     f.oval(x,h-15,5,5,'ec5218')
     f.oval(x-1,h-16,4,4,'ff9c23')
     f.box(x-3,h-18,3,1,'fff192')

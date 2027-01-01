@@ -20,7 +20,7 @@
     s.nextMeet=s.time+4.5;
   }
   function meet(s) {
-    const group=s.fish.filter(f=>!f.hidden && f!==s.held && !f.visit && !f.interest &&
+    const group=s.fish.filter(f=>!f.hidden && f.nap==null && f!==s.held && !f.visit && !f.interest &&
       !f.person.star && !(s.time-f.ateAt<2));
     let best=1.92;
     for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++) {

@@ -23,7 +23,17 @@ test('standalone page bundles all assets with no external scripts', t=>{
   const scripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
   assert.equal(scripts.length,2);
   for (const [,js] of scripts) new vm.Script(js);
-  assert.equal((html.match(/data:image\/png;base64/g)||[]).length,THEMES.length*2*4+Object.values(LAND).flat().length);
+  const naps=['capybara','fennec','redpanda'];
+  assert.equal((html.match(/data:image\/png;base64/g)||[]).length,THEMES.length*2*4+Object.values(LAND).flat().length+naps.length);
+  const context={window:{}};
+  vm.runInNewContext(scripts[0][1],context);
+  const images=context.window.ReefAssets.naps;
+  assert.deepEqual(Object.keys(images),naps);
+  for(const url of Object.values(images)){
+    const png=Buffer.from(url.split(',')[1],'base64');
+    assert.equal(png.readUInt32BE(16),64*8);
+    assert.equal(png.readUInt32BE(20),56);
+  }
   const ids=[...html.matchAll(/ id="([a-zA-Z0-9-]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
 });

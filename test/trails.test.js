@@ -6,6 +6,35 @@ const hab=require('../src/habitats.js');
 const core=require('../src/core.js');
 const demo=core.school(require('../examples/tidepool.json'));
 
+test('a sleeper keeps its exact waypoint for two breaths and wakes for a visitor',()=>{
+  for(const [theme,id] of [['desert','fennec'],['rainforest','redpanda'],['wetland','capybara']]){
+    const item=hab.LAND[theme].find(i=>i.id===id);
+    const fish=trails.layout(demo.slice(0,1),[item],'a/b',{theme},960,408);
+    const f=fish[0], scene={fish,width:960,height:408,time:0};
+    f.napAt=3;
+    for(let i=0;i<1200 && f.nap==null;i++)trails.tick(scene,.05);
+    assert.equal(f.nap,0);
+    assert.ok(f.idle && f.turn===1);
+    const start=[f.x,f.base,f.localTime,f.flip];
+    for(let i=0;i<16;i++){
+      trails.tick(scene,.35);
+      assert.deepEqual([f.x,f.base,f.localTime,f.flip],start);
+    }
+    trails.tick(scene,.17);
+    assert.equal(f.nap,null);
+    assert.ok(f.localTime>start[2]);
+    f.nap=1;
+    scene.held=f;
+    trails.tick(scene,.01);
+    assert.equal(f.nap,null);
+    scene.held=null;
+    f.nap=0;
+    trails.drop(scene,280,90);
+    trails.tick(scene,.02);
+    assert.ok(f.visit && f.nap==null);
+  }
+});
+
 test('walkers stay grounded, paddlers stay in water and fliers clear the canopy edges',()=>{
   for (const [theme,items] of Object.entries(hab.LAND)) {
     for (const [w,h] of [[960,408],[320,304]]) {

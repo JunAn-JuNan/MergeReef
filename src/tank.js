@@ -8,13 +8,14 @@
   const sprites = new Map();
   const sheets = new Map();
 
-  function atlas(item,ready) {
-    if (!sheets.has(item.id)) {
+  function atlas(item,ready,nap=false) {
+    const key=nap?'nap/'+item.id:item.id;
+    if (!sheets.has(key)) {
       const img=new Image();
-      img.src=root.ReefAssets.atlases[item.id];
-      sheets.set(item.id,img);
+      img.src=(nap?root.ReefAssets.naps:root.ReefAssets.atlases)[item.id];
+      sheets.set(key,img);
     }
-    const img=sheets.get(item.id);
+    const img=sheets.get(key);
     if (!img.naturalWidth && ready) img.addEventListener('load',ready,{once:true});
     return img;
   }
@@ -327,6 +328,11 @@
             ReefTrails.position(f);
           }
           atlas(f.item,()=>this.draw());
+          if(root.ReefAssets.naps[f.item.id]){
+            atlas(f.item,()=>this.draw(),true);
+            f.napAt=old?.napAt??s.time+3+f.person.seed%5;
+            f.nap=old?.nap;
+          }
           continue;
         }
         f.item = ReefHabitats.pick(this.items,f.person,this.repo,this);
@@ -506,7 +512,13 @@
         ctx.ellipse(0,0,water?28:21-lift*10,water?2:3-lift,0,0,Math.PI*2);
         ctx.fill();
       }
-      wildBody(ctx,f.item,frame,held||f.idle);
+      const resting=f.meeting && this.scene.pair?.kind==='rest';
+      const age=resting?this.scene.pair.age:f.nap;
+      const sleeping=!held && age!=null && f.napAt!=null && atlas(f.item,null,true);
+      if(sleeping?.naturalWidth){
+        const index=Math.floor(age/.36)%8;
+        ctx.drawImage(sleeping,index*64,0,64,56,-32,-f.item.anchor,64,56);
+      } else wildBody(ctx,f.item,frame,held||f.idle);
       ctx.restore();
     }
   }

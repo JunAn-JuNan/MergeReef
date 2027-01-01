@@ -130,12 +130,24 @@
     if (scene.call && scene.time-scene.call.start>1.6)scene.call=null;
     if(scene.tracks)scene.tracks=scene.tracks.filter(mark=>scene.time-mark.at<1.45);
     for (const f of scene.fish) {
+      // Freeze this patrol clock, including the turn and waterline. The
+      // eight hand-drawn poses take two slow breaths before walking on.
+      if(f.nap!=null){
+        f.nap+=dt;
+        if(scene.held!==f && !f.visit && f.nap<2*8*.36)continue;
+        f.nap=null;
+      }
       if (scene.held===f || f.meeting) continue;
       if (f.visit) {
         approach(f,dt);
       } else {
         f.localTime+=dt;
         position(f);
+        if(f.idle && f.turn===1 && !f.hidden && scene.time>=f.napAt &&
+            !scene.fish.some(other=>other.nap!=null)){
+          f.nap=0;
+          f.napAt=scene.time+24+f.person.seed%13;
+        }
       }
       if(f.air || f.idle || f.hidden)continue;
       if (!f.print || Math.abs(f.x-f.print.x)>=f.size*f.item.stride*.48) {
