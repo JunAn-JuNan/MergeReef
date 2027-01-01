@@ -43,68 +43,101 @@ def mallard(f):
 def capybara(f):
     a,b,c,d='753c3b','a95432','db8546','ffbf6c'
     y=34+f.breathe
-    h=y-7+f.nod
+    h=27+f.nod
     f.oval(28,y,19,8,b)
     f.oval(25,y-2,16,7,c)
     f.line(d,2,(11,y-5),(17,y-8),(26,y-9))
     f.line(b,1,(15,y-3),(13,y))
     f.line(b,1,(19,y-4),(17,y-1))
-    f.oval(39,h,13,11,c)
-    f.oval(31,h-8,4,4,b)
-    f.oval(31,h-8,2,2,a)
     f.oval(47,h-8,3,4,b)
-    f.line(d,2,(35,h-10),(42,h-11),(47,h-9))
+    f.oval(39,h,13,11,c)
+    # The near ear flicks back without carrying the whole head with it.
+    ear=round(2*max(0,cos(f.t-1.4))**6)
+    f.oval(30-ear,h-8+ear,4,4,b)
+    f.oval(30-ear,h-8+ear,2,2,a)
+    f.line('f49563',1,(29-ear,h-9+ear),(31-ear,h-9+ear),(32-ear,h-8+ear))
+    f.line(d,2,(34,h-10),(41,h-11),(47,h-9))
+    f.oval(40,h+6,10,5,d)
     f.oval(48,h+5,10,7,a)
     f.oval(47,h+3,10,6,'994638')
-    f.box(52,h-1,5,3,'4e2533')
-    f.line(INK,1,(54,h+2),(54,h+5),(51,h+6))
-    f.line(INK,1,(54,h+5),(56,h+6))
-    f.dot(48,h+3,'f49563')
-    f.dot(46,h+5,'f49563')
-    f.line('67343d',1,(46,h+4),(40,h+6))
-    f.line('67343d',1,(46,h+6),(41,h+9))
-    if f.idle or f.i%8<3:
-        f.line(INK,2,(36,h-2),(38,h-1),(41,h-2))
+    sniff=round(max(0,sin(f.t*2)))
+    f.oval(54,h-sniff,3,2,INK)
+    f.box(53,h-1-sniff,2,1,'f49563')
+    f.line(INK,1,(54,h+1),(54,h+5),(52,h+6),(50,h+5))
+    f.line(INK,1,(54,h+5),(56,h+6),(57,h+5))
+    f.dot(48,h+3,d)
+    f.dot(46,h+4,d)
+    f.line('67343d',1,(45,h+4),(40,h+5))
+    f.line('67343d',1,(46,h+6),(42,h+8))
+    if (f.idle and f.i not in (0,1,14,15)) or f.i in (8,9):
+        f.line(INK,2,(33,h-3),(36,h-2),(39,h-3))
     else:
-        f.eye(38,h-2,True)
-    f.oval(34,h+2,3,1,'ee8561')
-    # A tangerine bobs on its head.
-    x=40+f.breathe
+        f.eye(36,h-3)
+    f.oval(34,h+1,3,1,'fa805d')
+    f.box(32,h+1,2,1,'ffb27a')
+    # Paddle in a small oval under the cheek, then tuck the paw to rest.
+    u=28 if f.idle else 28+round(4*cos(f.t))
+    v=38+f.breathe if f.idle else 38+round(2*sin(f.t))
+    f.line(b,5,(29,y+1),(u,v))
+    f.oval(u,v,4,2,b)
+    for tip in (0,2):
+        f.box(u+tip,v-1,1,2,d)
+    # A loose leaf trails the rolling tangerine by a fraction of a beat.
+    x=40+round(2*sin(f.t-.7))
     f.oval(x,h-15,5,5,'ec5218')
     f.oval(x-1,h-16,4,4,'ff9c23')
     f.box(x-3,h-18,3,1,'fff192')
-    f.poly('6eaf40',(x,h-19),(x+2,h-22),(x+6,h-22),(x+4,h-19))
+    tip=h-21+round(sin(f.t-1.4))
+    f.poly('6eaf40',(x,h-19),(x+2,tip),(x+6,tip-1),(x+4,h-19))
+    f.line('c7ed70',1,(x+1,h-19),(x+4,tip))
     wake(f)
 
 
 def otter(f):
     a,b,c,d='643c43','8d513a','bf7144','ffb574'
     y=35+f.breathe
-    h=y-7+f.nod
-    t=round(24+7*cos(f.t))
-    f.poly(b,(24,y),(15,y+2),(9,y),(5,t),(3,t+6),(9,y+4),(18,y+7))
+    h=27+f.nod
+    # A wave runs from the hips to the narrow tip of the tail.
+    for j in range(16):
+        radius=4-j//5
+        u=20-j
+        v=37-j*j/21+sin(f.t-j*.21)*j*(.16 if f.idle else .38)
+        f.oval(u,v,radius,radius,b)
+        f.dot(u,v-radius,d)
     f.oval(28,y,13,6,b)
     f.oval(29,y-2,12,5,c)
     f.line(d,2,(20,y-5),(26,y-7),(32,y-6))
-    f.oval(44,h+2,12,10,b)
-    for dx in [-9,9]:
-        f.oval(44+dx,h-4,3,4,a)
-        f.oval(44+dx,h-4,2,2,'ee9565')
-    f.oval(44,h,11,9,c)
-    f.line(d,2,(37,h-7),(42,h-9),(47,h-9))
-    f.oval(45,h+5,10,6,'ffdda4')
-    f.oval(47,h+2,6,4,CREAM)
-    f.eye(40,h-1,True)
-    f.eye(51,h-1,True)
-    f.oval(46,h+1,2,1,INK)
-    f.line(a,1,(46,h+2),(46,h+4),(43,h+5))
-    f.line(a,1,(46,h+4),(48,h+5),(49,h+4))
+    f.oval(44,h+2,13,11,b)
+    for dx in [-10,10]:
+        f.oval(44+dx,h-7,3,3,a)
+        f.oval(44+dx,h-7,2,2,'ee9565')
+    f.oval(44,h,12,10,c)
+    f.line(d,2,(36,h-7),(41,h-10),(47,h-10))
+    f.oval(45,h+6,11,6,'ffdda4')
+    f.oval(46,h+4,8,5,CREAM)
+    rub=round(8*max(0,-cos(f.t))) if f.idle else 0
+    for x in (39,51):
+        if rub>=5 or (not f.idle and f.i==11):
+            f.line(INK,2,(x-2,h-1),(x,h-2),(x+2,h-1))
+        else:
+            f.eye(x,h-2)
+    f.oval(46,h+2,3,2,INK)
+    f.box(45,h+1,2,1,d)
+    f.line(a,1,(46,h+3),(46,h+5),(44,h+6),(43,h+5))
+    f.line(a,1,(46,h+5),(48,h+6),(49,h+5))
     for side in [-1,1]:
-        for j in [0,1]:
-            f.line('854a41',1,(46+side*5,h+4+j*2),(46+side*14,h+2+j*5))
-    f.oval(36,y+1,4,3,a)
-    f.oval(37,y,3,2,b)
-    f.box(37,y-1,2,1,d)
+        f.oval(45+side*9,h+2,2,1,'f87d61')
+        for j in (0,1):
+            f.line(a,1,(46+side*5,h+4+j*2),(46+side*14,h+2+j*5+f.breathe))
+        # Alternate swimming strokes, then bring both forepaws up to wash.
+        u=45+side*9 if f.idle else 44+side*10+side*round(3*cos(f.t))
+        v=h+11-rub if f.idle else y+1+side*round(3*sin(f.t))
+        f.line(a,5,(45+side*7,38),(u,v))
+        f.line(b,3,(45+side*7,38),(u,v))
+        f.oval(u,v,4,3,a)
+        f.oval(u,v-1,3,2,b)
+        f.box(u-1,v-2,1,2,d)
+        f.box(u+1,v-2,1,2,d)
     wake(f)
 
 
