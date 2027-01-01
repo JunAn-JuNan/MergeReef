@@ -296,6 +296,26 @@ body:has(.solo) .solo{inset:37px 0 0}
 .explore .mini{min-height:32px}
 .explore:not(:has(button:not([hidden]))){display:none}
 .explore i svg{width:16px;height:16px}
+.worldTools label{font-weight:650}
+#worldPick{margin:4px 0 10px;font:14px var(--mono);text-overflow:ellipsis}
+.worldPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px}
+.world{min-width:0;padding:12px;border-radius:14px;background:#edf4e9;border:1px solid var(--line)}
+.world:nth-child(2){background:#e1f2ef}
+.worldHeader{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:5px}
+.worldCount{color:#085f58;font-weight:700;font-size:12px}
+.worldName{display:block;font:600 14px/1.45 var(--mono)}
+.world small,.worldNote,.worldCast,.worldTools small{font-size:12px;color:#455f69}
+.worldArt{border-radius:8px;display:block;width:100%;margin:8px 0;image-rendering:pixelated}
+.worldNames>:is(a,span){display:flex;gap:8px;align-items:center;padding:4px 0;font:600 13px var(--mono);min-height:38px}
+.worldNames small{margin-left:auto;font-weight:400}
+.worldNames .pixel{width:38px;flex:none}
+@media(max-width:580px){
+  .worldPair{grid-template-columns:minmax(0,1fr)}
+  .worldNames a{min-height:44px}
+  .worldTools .field{min-height:44px}
+  .explore{font-size:12px}
+  .explore #worlds i{display:none}
+}
 .skies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:12px}
 .skies button{flex-wrap:wrap;justify-content:space-between;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13px}
 .skies canvas{width:100%;border-radius:6px;image-rendering:pixelated}

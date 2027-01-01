@@ -270,11 +270,14 @@
     $('ocean').setAttribute('aria-expanded',String(ocean));
     for(const b of $('zoneList').children)on(b,b.dataset.scene===theme);
     climate();
+    $('worlds').hidden=source==='file'||!!meta.imported;
     tank.update({people:people.slice(page*MAX,page*MAX+MAX),items:pool(),repo:data.repo,theme,
       seed:state.seed,assign:state.assign});
     if(!skipMuseum) museum?.refresh();
   }
   function setData(data,source,meta={},settings={}) {
+    // A dialog opened during a pending load still belongs to the old sample.
+    if($('dialog').open && data!==state.data)close();
     tank.focus=null;
     const changed=source!==state.source || data.repo.toLowerCase()!==state.data.repo.toLowerCase();
     if(changed||settings.theme){
@@ -1019,5 +1022,6 @@
 
   const postcard=(...args)=>ReefPostcard({tank,state,download,assets},...args);
   museum=ReefMuseum({ $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,toast,roster,postcard });
+  ReefWorlds({$,state,assets,dialog,el,button,add,link,tr,art,creature,personName,unit});
   start().then(revealAuthor);
 })();

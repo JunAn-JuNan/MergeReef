@@ -1,5 +1,6 @@
 window.ReefText = {
   collection:['PR 收藏柜','PR collection'],
+  worlds:['平行世界','Fork worlds'],
   scenes:['选择栖息地','Choose a habitat'],surprise:['随机场景','Surprise me'],
   ocean:['海底','Ocean'],shortocean:['海底','Ocean'],zones:['海底分区','Ocean zones'],
   shortlagoon:['浅湾','Lagoon'],shorttwilight:['沉船','Wreck'],shortabyss:['晶洞','Abyss'],

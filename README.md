@@ -52,6 +52,10 @@ Both exports show names directly in the picture. GitHub treats the whole scene a
 
 ## Explore the habitat
 
+**Fork worlds.** Open **Fork worlds** under a public scene to compare the default branches of a repository and its parent or a direct fork. Both sides share the merge base. Each list credits only authors of commits unique to that branch. Open an author’s latest listed commit or follow **View changes** to GitHub. The count covers all exclusive commits, but each side samples at most 250 of them. Imported files stay offline.
+
+Try the [fictional comparison](https://junan-junan.github.io/MergeWild/?demo=1&theme=desert) and choose **Fork worlds**. Switch between three forks to see divergence, identical branches and a fork with no new commits.
+
 **Weather.** Open the weather label under the scene to see which seven UTC dates are sampled. Days with a merge in PR mode or a commit in Commit mode determine the sky. Live samples end today. Saved scenes use the newest record as their reference. Try a different sky, return to **Automatic**, or choose **Original**. Photos capture the effect. README exports keep the original artwork.
 
 **Encounters.** Nearby animals sometimes greet one another, play tag or rest. Use the author count to browse contributions. In PR mode, open **PR collection** and search by number or author to find an original PR or save its illustrated postcard.
