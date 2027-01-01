@@ -13,6 +13,15 @@ try {
     foreach ($file in (Get-ChildItem -Path ..\..\art\wildlife -Filter *.png -File | Sort-Object Name)) {
         $flags += '/resource:"..\..\art\wildlife\' + $file.Name + '",animals/' + $file.Name
     }
+    # The desktop fox curls up in its own tail. Other species can use the
+    # eight-frame nap sheets when the optional art is present in a checkout.
+    if (Test-Path -LiteralPath ..\..\art\sleep) {
+        foreach ($file in (Get-ChildItem -Path ..\..\art\sleep -Filter *.png -File | Sort-Object Name)) {
+            if ($file.BaseName -ne 'fennec') {
+                $flags += '/resource:"..\..\art\sleep\' + $file.Name + '",sleep/' + $file.Name
+            }
+        }
+    }
     $habitats = Get-Content -LiteralPath assets\animals.tsv -Encoding UTF8 |
         ForEach-Object { $_.Split([char]9)[3] } | Sort-Object -Unique
     foreach ($habitat in $habitats) {

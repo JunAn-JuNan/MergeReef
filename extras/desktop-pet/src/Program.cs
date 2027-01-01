@@ -214,11 +214,20 @@ namespace MergeWildPet {
                 Require(tray.Visible && pet.IsLoaded && panel.Form.IsLoaded,"Window initialization");
             }
             Require(Library.Animals.Length==122,"Animal count");
+            int napFrames=0;
             foreach(var a in Library.Animals){
                 for(int i=0;i<32;i++){
                     var frame=a.Frame(i);Require(frame.PixelWidth==64&&frame.PixelHeight==56,"Sprite "+a.Id);
                 }
                 pet.Select(a.Id);pet.Advance(.05);
+                if(a.NapSheet!=null){
+                    pet.Nap();
+                    for(int i=0;i<8;i++){
+                        Require(a.SleepFrame(i/8.0).PixelWidth==64,"Sleep frame "+a.Id);
+                        napFrames++;
+                    }
+                    Capture(pet,"sleep-"+a.Id);
+                }
                 Require(pet.Center>=pet.Work.Left&&pet.Center<=pet.Work.Right,"Position");
             }
             panel.Select(Library.Find("fennec"));
@@ -235,7 +244,7 @@ namespace MergeWildPet {
                 Capture(pet,"demo-"+Library.Kinds[i]);
             }
             pet.Nap();Require(pet.Sleeping,"Sleep");
-            for(int i=0;i<8;i++)Require(pet.Animal.SleepFrame(i/8.0).PixelWidth==64,"Sleep frame");
+            Require(napFrames>=8 && pet.Animal.NapSheet=="nap","Desktop fox nap");
             Capture(pet,"sleeping");
             pet.Feed();Require(!pet.Sleeping,"Feed wakes");
             panel.UI<TextBox>("Query").Text="水豚";
@@ -255,7 +264,7 @@ namespace MergeWildPet {
                 DisposeTray();
             }
             panel.AllowClose=true;panel.Form.Close();pet.Release();
-            File.WriteAllText(Path.Combine(output,"check.txt"),"OK: 122 animals, 3904 frames + 8 sleep frames, 6 notices, interaction states, settings panel, offline default, window test = "+windows);
+            File.WriteAllText(Path.Combine(output,"check.txt"),"OK: 122 animals, 3904 frames + "+napFrames+" sleep frames, 6 notices, interaction states, settings panel, offline default, window test = "+windows);
         }
     }
 }

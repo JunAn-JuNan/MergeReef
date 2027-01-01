@@ -190,7 +190,7 @@ namespace MergeWildPet {
                 }
             }
             walking=walking && prefs.Roam && !InPanel && !Sleeping;
-            double period=Sleeping && Animal.Id=="fennec"?2.88:Animal.Cycle*(walking?1:Sleeping?5:1.7);
+            double period=Sleeping && Animal.NapSheet!=null?2.88:Animal.Cycle*(walking?1:Sleeping?5:1.7);
             phase=(phase+dt/period)%1;
             if(walking){
                 double stride=Animal.Stride*prefs.Size;

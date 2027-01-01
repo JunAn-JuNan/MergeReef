@@ -13,21 +13,25 @@ namespace MergeWildPet {
         internal int Anchor;
         internal double Stride, Cycle;
         internal bool Floats { get { return Anchor == 28; } }
+        internal readonly string NapSheet;
         internal Animal(string line) {
             string[] f = line.Split('\t');
             Id=f[0]; Chinese=f[1]; English=f[2]; Biome=f[3]; Gait=f[4];
             Anchor=int.Parse(f[5]);
             Stride=double.Parse(f[6], CultureInfo.InvariantCulture);
             Cycle=double.Parse(f[7], CultureInfo.InvariantCulture);
+            if(Id=="fennec")NapSheet="nap";
+            else if(Assembly.GetExecutingAssembly().GetManifestResourceInfo("sleep/"+Id+".png")!=null)
+                NapSheet="sleep/"+Id;
         }
         private readonly BitmapSource[] frames = new BitmapSource[32];
         private BitmapSource[] nap;
         internal BitmapSource SleepFrame(double phase) {
-            if(Id!="fennec")return Frame(16+(int)(phase*16)%16);
+            if(NapSheet==null)return Frame(16+(int)(phase*16)%16);
             if(nap==null)nap=new BitmapSource[8];
             int n=(int)(phase*8)%8;
             if(nap[n]==null){
-                var cut=new CroppedBitmap(Library.Pic("nap"),new Int32Rect(n*64,0,64,56));
+                var cut=new CroppedBitmap(Library.Pic(NapSheet),new Int32Rect(n*64,0,64,56));
                 cut.Freeze();
                 nap[n]=cut;
             }
