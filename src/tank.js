@@ -314,8 +314,9 @@
       s.nextMeet=undefined;
       const previous=resizing ? new Map(s.fish.map(f=>[f.person,f])) : null;
       s.fish = this.wild
-        ? ReefTrails.layout(this.people,this.items,this.repo,this,s.width,s.height)
-        : motion.layout(this.people,s.width,s.height);
+        ? ReefTrails.layout(this.people,this.items,this.repo,this,s.width,s.height,true)
+        : motion.layout(this.people,s.width,s.height,true);
+      s.stack=ReefCore.paintOrder(this.people)?.map(i=>s.fish[i]);
       if(!resizing)s.time = 0;
       s.crumbs = [];
       s.tracks=[];
@@ -384,8 +385,10 @@
       layer('water',0);
       if(!this.wild)ReefWeather.atmosphere(ctx,this.theme,this.sky,w,h,t,this.small);
       const drawDepth = n => {
-        for (const f of fish) {
-          const layer=!this.wild && (f.interest || t-f.ateAt<1.25) ? 1 : f.layer;
+        // A PR cast shares one plane between the scenery and the edge.
+        // Selection stays visible temporarily, without reordering the cast.
+        for (const f of this.scene.stack??fish) {
+          const layer=this.scene.stack || (!this.wild && (f.interest || t-f.ateAt<1.25)) ? 1 : f.layer;
           if (f.hidden || f === current || f === this.hovered || f.person === this.focus || layer!==n) continue;
           this.actor(f,false);
         }

@@ -27,6 +27,8 @@
       let a=group[i],b=group[j];
       if(a.x>b.x)[a,b]=[b,a];
       const r=radius(a)+radius(b);
+      // Do not turn every oncoming pass into a forced stop and greeting.
+      if(a.flip===1 && b.flip===-1 && !a.idle && !b.idle)continue;
       if(band(a)!==band(b) || b.x-a.x<r*.85 || Math.abs(a.y-b.y)>r*.63)continue;
       const distance=Math.hypot(b.x-a.x,b.y-a.y)/r;
       if(distance>=best)continue;

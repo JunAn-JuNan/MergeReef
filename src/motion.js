@@ -13,7 +13,7 @@
 
   // Staggered territories prevent a pile of sprites at t=0. Body size is
   // bounded so a high-volume author never obscures newer contributors.
-  function layout(people, width, height) {
+  function layout(people, width, height, roam=false) {
     const narrow = width < height * 1.55;
     const n = people.length;
     const cols = n < 2 ? 1 : Math.min(n, Math.ceil(Math.sqrt(n * (narrow ? .79 : 1.48))));
@@ -39,7 +39,8 @@
       // can safely pass behind buildings and other tall landmarks.
       const deepest = (baseY + dy + 4*size) / height;
       const layer = deepest > .54 || i%3===1 ? 1 : i%3===0 && deepest<.38 ? 0 : 2;
-      return { person, baseX, baseY, dx, dy, layer, size:size*[.92,1.04,1][i%3], phase, speed,
+      const range=roam && slots>1 ? cellW*.76 : dx;
+      return { person, baseX, baseY, dx, dy, range, layer, size:size*[.92,1.04,1][i%3], phase, speed,
         x: baseX + Math.sin(phase)*dx, y: baseY + Math.sin(phase*2)*dy,
         flip: Math.cos(phase)<0 ? -1 : 1, interest: null, clock:0, swim:phase, beat:phase };
     });
@@ -77,7 +78,10 @@
       f.beat+=dt*(f.interest?1.6:clamp(.44+.67*effort,.5,1.97));
       const a=f.swim+=dt*f.speed*effort;
       const drift=Math.sin(a*2)*.71+.32*Math.sin(a*1.3+t*.9);
-      let tx=f.baseX+Math.sin(a)*f.dx;
+      const waveX=Math.sin(a);
+      const room=(waveX<0?f.baseX:width-f.baseX)-f.size*10-width*.07;
+      const reach=Math.max(f.dx,Math.min(room,f.range));
+      let tx=f.baseX+waveX*lerp(f.dx,reach,Math.min(1,t/2));
       let ty=f.baseY+drift*f.dy;
       if(f.gait==='pulse')ty+=wave*f.size*1.8;
       if(f.gait==='glide')ty+=Math.sin(a*2-.42)*f.size*1.35;
@@ -153,11 +157,11 @@
 
   function hit(scene, x, y) {
     let best, distance = Infinity;
-    for (const f of scene.fish) {
+    for (const f of scene.stack??scene.fish) {
       if (f.hidden) continue;
       const fx = Math.max(22, 10*f.size), fy = Math.max(22, 7*f.size);
       const d = ((f.x-x)/fx)**2 + ((f.y-y)/fy)**2;
-      if (d <= 1.1 && d < distance) { best = f; distance = d; }
+      if (d <= 1.1 && (scene.stack || d < distance)) { best = f; distance = d; }
     }
     return best;
   }
