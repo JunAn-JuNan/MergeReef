@@ -15,13 +15,15 @@ test('standalone page bundles all assets with no external scripts', t=>{
   assert.ok(bytes<2_000_000);
   const html=fs.readFileSync(path.join(out,'index.html'),'utf8');
   assert.match(html,/<title>MergeWild/);
+  assert.doesNotMatch(html,/ReefWorks|id="replay"|class="timeline"/);
+  assert.match(html,/id="shelf"/);
   assert.match(html,/https:\/\/github.com\/JunAn-JuNan\/MergeWild/);
   assert.doesNotMatch(html,/__MARK__/);
   assert.doesNotMatch(html,/<script[^>]+src=|\/\*__\w+__\*\/|__ICON__/);
   const scripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
   assert.equal(scripts.length,2);
   for (const [,js] of scripts) new vm.Script(js);
-  assert.equal((html.match(/data:image\/png;base64/g)||[]).length,THEMES.length*2*4+Object.values(LAND).flat().length+1);
+  assert.equal((html.match(/data:image\/png;base64/g)||[]).length,THEMES.length*2*4+Object.values(LAND).flat().length);
   const ids=[...html.matchAll(/ id="([a-zA-Z0-9-]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);
 });

@@ -83,9 +83,6 @@
       media.addEventListener('change', e => {
         if (e.matches && !this.paused) controls.pause(true);
       });
-      this.growth=new Image();
-      this.growth.onload=()=>this.draw();
-      this.growth.src=root.ReefAssets.growth;
       this.planes = {};
       this.parallax = 0;
       this.target = 0;
@@ -324,7 +321,6 @@
       s.call=null;
       for (const f of s.fish) {
         const old=previous?.get(f.person);
-        if(old) f.hidden=old.hidden;
         if (this.wild) {
           if(old) {
             f.localTime=old.localTime/old.period*f.period;
@@ -389,16 +385,6 @@
       };
       drawDepth(0);
       layer('middle',1);
-      if(this.works && this.growth.naturalWidth) {
-        for(const plot of this.works.plots)if(plot) {
-          const {x,y,z,stage,cell,flip}=ReefWorks.place(plot,w,h);
-          ctx.save();
-          ctx.translate(x,y);
-          ctx.scale(z*flip,z);
-          ctx.drawImage(this.growth,cell*72,stage*48,72,48,-36,-40,72,48);
-          ctx.restore();
-        }
-      }
       ReefWeather.draw(ctx,this.weather,w,h,t,this.small);
       if(this.wild)this.tracks();
       ctx.fillStyle = '#c8ffff';

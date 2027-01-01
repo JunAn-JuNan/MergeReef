@@ -189,7 +189,6 @@
       const focused=state.people.indexOf(tank.navigating ? tank.selected : tank.featured || tank.focus);
       state.page=Math.floor((focused>=0 ? focused : state.page*before)/after);
       stage(true);
-      museum?.syncVisibility();
       return true;
     },
     interact:(x,y)=>museum?.click(x,y),
@@ -209,7 +208,6 @@
     return tr(habitat.wild(state.theme)?'wildHint':'hint');
   }
   function pause(value) {
-    if(value) museum?.stop();
     tank.paused=value;
     tank.refresh();
     $('pause').replaceChildren(icon(value?'play':'pause'));
@@ -504,7 +502,6 @@
   }
 
   function details(who) {
-    museum?.stop();
     dialog(personName(who));
     tank.focus=who;
     tank.draw();
@@ -544,7 +541,12 @@
         const href=record.fork?'https://github.com/'+record.fork:repoURL()+(record.number?'/pull/'+record.number:'/commit/'+record.sha);
         const row=state.source==='demo'?el('div'):link('',href);
         row.append(el('small','',when.slice(0,10)+'  ·  '+key),el('span','',record.title||record.fork||key));
-        records.append(row);
+        const gift=record.number ? null : museum?.recordGift(record);
+        if(gift){
+          const pair=el('section','recordPair');
+          pair.append(row,gift);
+          records.append(pair);
+        }else records.append(row);
       }
       if(who.merges) {
         const merged=el('div','records');
@@ -1014,7 +1016,6 @@
   });
 
   const postcard=(...args)=>ReefPostcard({tank,state,download,assets},...args);
-  museum=ReefMuseum({ $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,details,close,download,toast,
-    stage,roster,pause,postcard,limit });
+  museum=ReefMuseum({ $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,toast,roster,postcard });
   start().then(revealAuthor);
 })();

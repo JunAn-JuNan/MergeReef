@@ -1,4 +1,4 @@
-"""Local interaction and contribution timeline checks, using only demo data."""
+"""Local encounters and static contribution checks, using only demo data."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -11,20 +11,18 @@ def check(browser, width):
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.route('https://**/*',lambda route:route.abort())
     page.set_default_timeout(5000)
-    for theme,animal,work in [('wetland','beaver','筑坝'),('rainforest','leafcutter','筑巢'),
-                              ('savanna','elephant','种树'),('lotus','koi','种水草')]:
+    for theme,animal in [('wetland','beaver'),('rainforest','leafcutter'),
+                         ('savanna','elephant'),('lotus','koi')]:
         page.goto(f'{SITE}?theme={theme}&pool={animal}')
-        page.wait_for_selector('#work')
-        assert work in page.inner_text('#work')
+        page.wait_for_selector('#shelf')
+        assert not page.locator('.timeline,#replay,#work,#memento').count()
         page.evaluate("""() => {
           const draw=ReefTank.Tank.prototype.draw;
           ReefTank.Tank.prototype.draw=function(){window.tank=this;draw.call(this)};
         }""")
-        page.locator('.timeline').press('Home')
-        assert page.evaluate('tank.works.count===1 && tank.paused')
-        page.locator('.timeline').press('End')
-        page.wait_for_function("tank.growth.naturalWidth===576")
-        assert page.evaluate('tank.works.count===36 && tank.works.site.actor.id')==animal
+        page.locator('#sea').focus()
+        assert page.evaluate('tank.paused && tank.scene.fish.length>1')
+        assert page.evaluate('id=>tank.scene.fish.every(f=>!f.hidden && f.item.id===id)',animal)
         # Drive real motion steps without relying on machine frame rate.
         assert page.evaluate("""()=>{
           const s=tank.scene;
@@ -39,10 +37,11 @@ def check(browser, width):
           return false;
         }"""),theme
         page.click('[data-mode=commits]')
-        assert not page.locator('#work').count()
-        assert page.evaluate('!tank.works && !tank.scene.pair')
+        assert page.locator('#shelf').is_hidden()
+        assert not page.locator('.timeline,#replay,#work,#memento').count()
+        assert page.evaluate('tank.paused && !tank.scene.pair')
     assert not errors,errors
-    print(width,'construction and encounters OK')
+    print(width,'static records and encounters OK')
     page.close()
 
 
