@@ -70,6 +70,14 @@ def check_bundle(page,count,credit,profile):
     assert page.get_by_role('button',name='reef.svg',exact=True).is_visible()
 
 
+def check_postcard(page):
+    with page.expect_download() as download:
+        page.click('#dialog .actions .primary')
+    head=download.value.path().read_bytes()[:24]
+    assert head[:4]==b'\x89PNG' and int.from_bytes(head[16:20],'big')==1200
+    assert int.from_bytes(head[20:24],'big')==800
+
+
 def keyboard(browser, width, lang):
     page = browser.new_page(viewport={'width':width,'height':900},locale=lang,reduced_motion='reduce')
     page.set_default_timeout(5000)
@@ -110,18 +118,14 @@ def keyboard(browser, width, lang):
     assert selected.text_content() == first
     assert page.locator('#credit').is_hidden()
 
-    # Reveal just the first record, then bring everyone back.
-    page.locator('.timeline').press('Home')
-    assert options.count() == 1
-    only = selected.text_content()
-    assert only in page.text_content('#memento')
+    # All residents on the page stay selectable, including while paused.
+    assert not page.locator('.timeline,#replay,#work,#memento').count()
+    names = options.all_text_contents()
     page.set_viewport_size({'width':width-8,'height':900})
     page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+    assert options.all_text_contents() == names
     sea.press('ArrowRight')
-    assert selected.text_content() == only
-    page.locator('.timeline').press('ArrowRight')
-    assert page.locator('.timeline').input_value() == '1'
-    page.locator('.timeline').press('End')
+    assert selected.text_content() == second
     assert page.locator('#pause').get_attribute('aria-pressed')=='true'
 
     base = url.split('?')[0]
@@ -146,6 +150,8 @@ def keyboard(browser, width, lang):
     assert page.evaluate('window.profile') == 'https://github.com/'+selected.text_content()[1:]
     page.click('[data-mode="commits"]')
     page.wait_for_selector('[data-mode="commits"][aria-pressed="true"]')
+    assert page.locator('#shelf').is_hidden()
+    assert not page.locator('.timeline,#replay,#work,#memento').count()
     assert selected.text_content() == '@kelp'
     sea.focus()
     sea.press('ArrowRight')
@@ -203,21 +209,9 @@ def run(browser, folder, width, lang):
     assert page.locator('.shelfGrid .found').get_attribute('data-pr')=='99'
     page.click('.shelfGrid .found')
     assert '#99' in page.text_content('#dialogTitle')
-    with page.expect_download() as download:
-        page.click('#dialog .actions .primary')
-    dest=folder/'postcard.png'
-    download.value.save_as(dest)
-    head=dest.read_bytes()[:24]
-    assert head[:4]==b'\x89PNG' and int.from_bytes(head[16:20],'big')==1200
-    assert int.from_bytes(head[20:24],'big')==800
+    check_postcard(page)
     page.click('#close')
-    page.locator('.timeline').press('Home')
-    assert '#93' in page.text_content('#memento')
-    page.click('#replay')
-    page.wait_for_function("!document.getElementById('memento').textContent.includes('#93')")
-    page.click('#replay')
-    page.locator('.timeline').press('End')
-    assert '#128' in page.text_content('#memento')
+    assert not page.locator('.timeline,#replay,#work,#memento').count()
     page.click('#pause')
     page.click('#expand')
     assert 'solo' in page.locator('#tankBox').get_attribute('class')
@@ -303,6 +297,15 @@ def run(browser, folder, width, lang):
         page.click(f'[data-mode="{mode}"]')
         page.wait_for_selector(f'[data-mode="{mode}"][aria-pressed="true"]')
         assert str(count) in page.text_content('#stats')
+    page.click('#people')
+    page.locator('.list button').first.click()
+    commit_url='https://github.com/example/clams/commit/'+'a'*40
+    assert page.locator('.records a').first.get_attribute('href')==commit_url
+    page.click('.recordGift')
+    assert 'aaaaaaa' in page.text_content('#dialogTitle')
+    assert page.locator('#dialog .actions a').get_attribute('href')==commit_url
+    check_postcard(page)
+    page.click('#close')
     page.click('#export')
     check_bundle(page,1,'@kelp · Commit aaaaaaa','https://github.com/kelp')
     snippet=page.input_value('textarea.code')
@@ -347,17 +350,12 @@ def run(browser, folder, width, lang):
     page.wait_for_function("document.getElementById('repoLabel').textContent==='example/clams'")
     assert int(page.text_content('#animalCount'))>=8
     assert ('1 / 9' if width>670 else '1 / 11') in page.text_content('#pageNumber')
-    page.evaluate('''()=>{const draw=ReefTank.Tank.prototype.draw;
-      ReefTank.Tank.prototype.draw=function(){window.visibleCast=this.scene.fish.filter(f=>!f.hidden).length;draw.call(this)}}''')
-    page.locator('.timeline').press('Home')
-    assert page.evaluate('window.visibleCast')==1
-    page.set_viewport_size({'width':390 if width>670 else 1366,'height':900})
-    page.wait_for_function("n=>document.getElementById('pageNumber').textContent===n",
-                           arg='11 / 11' if width>670 else '9 / 9')
-    assert page.evaluate('window.visibleCast')==1
-    page.set_viewport_size({'width':width,'height':900})
-    page.locator('.timeline').press('End')
-    page.wait_for_function("n=>window.visibleCast===n",arg=6 if width>670 else 5)
+    for size in [390 if width>670 else 1366, width]:
+        page.set_viewport_size({'width':size,'height':900})
+        page.wait_for_function("n=>document.getElementById('pageNumber').textContent===n",
+                               arg='1 / 9' if size>670 else '1 / 11')
+        assert page.locator('#sea [role=option]').count()==(6 if size>670 else 5)
+        assert page.locator('#sea [aria-selected=true]').text_content()=='@fin51'
     page.click('#export')
     assert 'seed=0' in page.input_value('textarea.code')
     page.click('#close')

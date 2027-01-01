@@ -1,6 +1,6 @@
 # MergeWild
 
-**Who lives in your repo?** Each author becomes a pixel animal. Choose a habitat, follow their footsteps and replay the commits that brought them here.
+**Who lives in your repo?** Each author becomes a pixel animal. Choose a habitat, meet the contributors and explore their work.
 
 **[Make your own · 制作我的栖息地](https://junan-junan.github.io/MergeWild/)**　·　[Visit this repo · 看真实作者](https://junan-junan.github.io/MergeWild/?home=1)　·　[中文指南](docs/zh.md)
 
@@ -50,11 +50,19 @@ The ZIP includes a copy of the Markdown in `mergewild-snippet.md`. It never cont
 
 Both exports show names directly in the picture. GitHub treats the whole scene as a single image, so the individual links work in the portrait row, the interactive viewer and compatible standalone SVG viewers. The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. Names stay visible in the still frame, including reduced-motion mode.
 
-## CLI and local use
+## Explore the habitat
 
-**Encounters and construction.** On the live page, nearby animals sometimes greet one another, play tag or rest. In PR mode, drag the replay slider to grow the habitat one merge at a time. A beaver adds branches to a dam, a leafcutter ant builds a nest and an elephant plants an acacia. The scene follows the current sample and animal choices. A photo captures the visible growth.
+**Fork worlds.** Open **Fork worlds** under a public scene to compare the default branches of a repository and its parent or a direct fork. Both sides share the merge base. Each list credits only authors of commits unique to that branch. Open an author’s latest listed commit or follow **View changes** to GitHub. The count covers all exclusive commits, but each side samples at most 250 of them. Imported files stay offline.
+
+Try the [fictional comparison](https://junan-junan.github.io/MergeWild/?demo=1&theme=desert) and choose **Fork worlds**. Switch between three forks to see divergence, identical branches and a fork with no new commits.
+
+**Weather.** Open the weather label under the scene to see which seven UTC dates are sampled. Days with a merge in PR mode or a commit in Commit mode determine the sky. Live samples end today. Saved scenes use the newest record as their reference. Try a different sky, return to **Automatic**, or choose **Original**. Photos capture the effect. README exports keep the original artwork.
+
+**Encounters.** Nearby animals sometimes greet one another, play tag or rest. Use the author count to browse contributions. In PR mode, open **PR collection** and search by number or author to find an original PR or save its illustrated postcard.
 
 **Release photos.** With Python and Pillow 10.1+ installed, run `node scripts/release-photo.js --demo` for a fictional group portrait in `out/release-demo/`. The release job produces a PNG for every 12 linked contributors and a Markdown snippet. See [release credits and limits](docs/releases.md).
+
+## CLI and local use
 
 Use Node.js 20+ with no package installation. Run these commands from this checkout.
 
@@ -79,15 +87,13 @@ Save the [owner config](reef.config.json) to reproduce a draw. An entry such as 
 
 Run `npm run build` and open `out/site/index.html`. Tab past the enlarge button into the reef. Look for the inset outline and the selected animal's name. Press Right and Left to cycle through the visible animals on this page. Enter works like a click. In the demo it opens the author's records. Press Escape to return to the same animal. Linked authors open their GitHub profile.
 
-Try moving the replay slider to the start and tabbing back to the reef. Only animals already present can be selected. The roster remains available from the author count.
-
-用 Tab 键从放大按钮移到栖息地，用左右方向键选择当前页可见的动物。按回车键打开示例记录或作者主页，按 Esc 键关闭记录并返回原来的动物。拖动回放进度条后，只能选中已经出现的动物。点击作者人数仍可打开名册。
+用 Tab 键从放大按钮移到栖息地，用左右方向键选择当前页可见的动物。按回车键打开示例记录或作者主页，按 Esc 键关闭记录并返回原来的动物。点击作者人数可打开名册。
 
 ## Where the animals come from
 
 - **Auto** requests recently updated closed PRs, keeps only merges with an author, and falls back to commit authors if that sample is empty. Use `--mode pulls` or `--mode commits` to force one source.
 - **One animal per author** per mode. The default sample is one page of up to 100 records. Use `--pages 1` through `--pages 10`. Bots are excluded by default. An unlinked Git author stays separate from a GitHub login.
-- **The roster** lists the sampled authors. With a published merge archive, choose **All PR authors** to find earlier contributors. Use `@login` or `#123` for an exact match and open a portrait to replay that person's merges. The viewer paginates crowded scenes. The SVG shows up to 6 authors on land or in wetlands and 15 underwater. A PR’s number fixes its keepsake slot in the collection, even when later merges arrive.
+- **The roster** lists the sampled authors. With a published merge archive, choose **All PR authors** to find earlier contributors. Use `@login` or `#123` for an exact match and open a portrait to see that person's merges. The viewer paginates crowded scenes. The SVG shows up to 6 authors on land or in wetlands and 15 underwater. A PR’s number fixes its keepsake slot in the collection, even when later merges arrive.
 - **Privacy**. The public loader contacts GitHub directly, without a token. Imported files remain in the browser. Review exports before publishing. Keep private data and personal tokens out of shared links.
 - **Hosting**. A shared public view can load a newer sample than the SVG. To publish an offline snapshot and a complete merged-PR archive for your project, see [Pages instructions](docs/PUBLISH.md).
 

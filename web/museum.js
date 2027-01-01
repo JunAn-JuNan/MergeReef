@@ -2,7 +2,7 @@
  * build-time index and is never mixed into the competition counters. */
 window.ReefMuseum = function createMuseum(ui) {
   'use strict';
-  const { $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,details,close,download,toast }=ui;
+  const { $,state,assets,tank,el,button,icon,link,add,p,dialog,tr,toast }=ui;
   const core=ReefCore, history=ReefHistory, gifts=ReefGifts;
   const archive=assets.archive?history.open(assets.archive):null;
   const WHOLE=archive?.repo.toLowerCase();
@@ -12,10 +12,9 @@ window.ReefMuseum = function createMuseum(ui) {
     shell:['晚霞贝','Sunset shell'],pearl:['潮汐珍珠','Tide pearl'],coral:['鹿角珊瑚','Antler coral'],
     starfish:['金砂海星','Gold starfish'],crystal:['深海水晶','Sea crystal'],chest:['沉船宝箱','Lost treasure']
   };
-  let sample=null, items=[], selected=0, playing=false, timer=0, pins=[], buttons={}, startTime=-1;
-  let lastData=null, lastBots=false, mode='pulls', firstSeen=new Map();
+  let sample, lastData, lastBots;
   const sprites={};
-  let currentTheme,highlight=false;
+  let currentTheme;
 
   function paints() {
     if(currentTheme===state.theme)return;
@@ -46,231 +45,27 @@ window.ReefMuseum = function createMuseum(ui) {
   function showName(row){
     return row.author?(row.local?'':'@')+row.author:t('已注销用户','Deleted user');
   }
-  function stop() {
-    playing=false;
-    clearTimeout(timer);
-    if(buttons.play) {
-      buttons.play.replaceChildren(icon('play'),t('回放','Replay'));
-      buttons.play.setAttribute('aria-pressed','false');
+  function refresh() {
+    if(lastData!==state.data || lastBots!==state.bots) {
+      lastData=state.data;
+      lastBots=state.bots;
+      const pulls=state.data.pulls?.filter(row=>state.bots||!row.bot);
+      sample=pulls?.length?history.open(history.fromSample({repo:state.data.repo,pulls})):null;
     }
-  }
-  function play() {
-    if(playing){stop();return;}
-    if(tank.paused)ui.pause(false);
-    playing=true;
-    if(selected>=items.length-1)seek(0);
-    buttons.play.replaceChildren(icon('pause'),t('暂停','Pause'));
-    buttons.play.setAttribute('aria-pressed','true');
-    const advance=()=>{
-      if(!playing)return;
-      if(selected>=items.length-1){stop();return;}
-      seek(selected+1);
-      timer=setTimeout(advance,Math.max(320,Math.min(1450,20000/items.length)));
-    };
-    timer=setTimeout(advance,720);
-  }
-  function spotlight(row) {
-    const who=state.people.find(person=>person.author.toLowerCase()===row.author?.toLowerCase()&&!!person.local===!!row.local);
-    if(!who)return;
-    const i=state.people.indexOf(who);
-    const page=Math.floor(i/ui.limit());
-    if(state.page!==page) {
-      state.page=page;
-      ui.stage(true);
-    }
-    tank.focus=who;
-  }
-
-  function seek(i,fromInput=false) {
-    if(!items.length)return;
-    if(fromInput)stop();
-    selected=Math.max(0,Math.min(items.length-1,i));
-    const row=items[selected];
-    buttons.slider.value=String(selected);
-    buttons.slider.setAttribute('aria-valuetext',ref(row)+' · '+showName(row));
-    buttons.count.textContent=(selected+1)+' / '+items.length;
-    buttons.chip.replaceChildren(glyph(row.gift));
-    buttons.who.textContent=ref(row)+' · '+showName(row);
-    buttons.when.textContent=date(row)+'  /  '+label(row.gift);
-    buttons.record.title=buttons.who.textContent;
-    buttons.record.setAttribute('aria-label',buttons.who.textContent);
-    buttons.record.onclick=()=>{stop();show(row);};
-    highlight=fromInput||playing;
-    if(fromInput || playing)spotlight(row);
-    // Page changes reset the scene clock. Start the delivery on the new page.
-    startTime=tank.scene.time;
-    if(mode==='pulls') {
-      tank.works=ReefWorks.plan(items,selected,state,tank.items,state.data.repo);
-      const {site,job,count}=tank.works;
-      const animal=site.actor.name[state.lang];
-      buttons.work.textContent=t('共建 '+count+' 次 · ','Build '+count+' · ')+
-        showName(row)+t(' 的'+animal+job[0],' · '+animal+' '+job[1]);
-    }
-    if (selected===items.length-1 && !playing && !fromInput) tank.focus=null;
-    syncVisibility();
-  }
-
-  function syncVisibility() {
-    for(const f of tank.scene.fish){
-      const first=firstSeen.get((f.person.local?'git:':'')+f.person.author.toLowerCase());
-      f.hidden=first!==undefined && first>selected;
-    }
-    tank.syncChoices();
+    $('shelf').hidden=!sample;
+    $('shelf').onclick=open;
+    extra.replaceChildren();
+    groupPins=[];
+    if(state.data.stars>0)starsPanel();
     tank.draw();
   }
 
-  function refresh() {
-    paints();
-    if(lastData!==state.data || state.bots!==lastBots) {
-      stop();
-      lastData=state.data;
-      lastBots=state.bots;
-      mode=core.kind(state.data);
-      const rows=core.records(state.data).filter(r=>state.bots||!r.bot);
-      sample=mode==='pulls'?history.fromSample({...state.data,pulls:rows}):null;
-      items=sample ? history.open(sample).rows : rows.map((row,i)=>({...row,
-        at:Date.parse(row.committedAt||row.createdAt),gift:history.GIFTS[
-          core.seed(row.sha||row.fork)%history.GIFTS.length], order:rows.length-i})).sort((a,b)=>a.at-b.at);
-      selected=Math.max(0,items.length-1);
-      firstSeen=new Map();
-      for(const [idx,row] of items.entries()) {
-        const key=(row.local?'git:':'')+row.author.toLowerCase();
-        if(!firstSeen.has(key))firstSeen.set(key,idx);
-      }
-    }
-    stop();
-    extra.replaceChildren();
-    tank.works=null;
-    pins=[];
-    buttons={};
-    if(!items.length){
-      if(mode==='stars' && state.data.stars>0) starsPanel();
-      tank.draw();
-      return;
-    }
-    const panel=el('section','museum');
-    const head=el('div','museumHead');
-    const headings={
-      pulls:t('合并收藏馆','Merge collection'),commits:t('提交时间线','Commit timeline'),
-      forks:t('分叉航线','Fork routes')
-    };
-    const heading=el('h2','',headings[mode]);
-    const view=button(mode==='pulls'?t('打开收藏柜','Browse keepsakes'):tr('profiles'),open,'mini','right');
-    view.id='shelf';
-    head.append(heading,view);
-    const band=el('div','band');
-    const record=button('',()=>{},'keepsake');
-    record.id='memento';
-    const chip=el('span','medal');
-    const who=el('strong'),when=el('small');
-    const desc=el('span');
-    desc.append(who,when);
-    record.append(chip,desc);
-    const range=el('input','timeline');
-    range.type='range';
-    range.min='0';
-    range.max=String(items.length-1);
-    range.step='1';
-    range.disabled=items.length<2;
-    range.setAttribute('aria-label',heading.textContent);
-    range.oninput=()=>seek(Number(range.value),true);
-    const count=el('span','serial');
-    const start=button('',play,'pale','play');
-    start.id='replay';
-    start.disabled=items.length<2;
-    buttons={chip,record,who,when,count,slider:range,play:start};
-    band.append(record,range,count,start);
-    panel.append(head,band);
-    if(mode==='pulls'){
-      buttons.work=el('strong');
-      buttons.work.id='work';
-      const line=el('p','caption');
-      line.append(buttons.work,el('br'),t('拖动回放条，看动物如何一起建设栖息地。点击纪念物查看 PR。','Scrub to see the animals build together. Open a keepsake for its PR.'));
-      panel.append(line);
-    }
-    extra.append(panel);
-    stop();
-    seek(selected);
-  }
-
   function paint(ctx,w,h,time) {
-    pins=[];
-    if(mode==='stars'){paintStars(ctx,w,h,time);return;}
-    if(!items.length)return;
-    if(tank.works && highlight && !tank.paused) {
-      const u=(time-startTime)/.92;
-      if(u>=0 && u<1) {
-        const {x,y,z}=ReefWorks.place(tank.works.site,w,h);
-        ctx.save();
-        ctx.globalAlpha=Math.sin(Math.PI*u);
-        ctx.fillStyle='#fff5b2';
-        for(let i=0;i<7;i++){
-          const a=x+z*(i-3)*4,b=y-z*(2+u*16+6*Math.cos(i*5));
-          ctx.fillRect(a-z,b,3*z,z);
-          ctx.fillRect(a,b-z,z,3*z);
-        }
-        ctx.restore();
-      }
-    }
-    if(tank.wild) {
-      const age=time-startTime;
-      if(!highlight || age>=2.2)return;
-      const row=items[selected];
-      const f=tank.scene.fish.find(a=>a.person===tank.focus);
-      if(!f)return;
-      const z=Math.max(2,Math.min(w/250,4));
-      const x=Math.round(f.x),y=Math.round(Math.max(26,f.base-f.item.height*f.size*(f.air?.5:1)-age*18-23));
-      ctx.save();
-      ctx.globalAlpha=Math.min(1,(2.2-age)*2);
-      ctx.shadowColor='#fff598';ctx.shadowBlur=14;
-      ctx.drawImage(sprites[row.gift],x-6*z,y-6*z,12*z,12*z);
-      ctx.restore();
-      pins.push({x,y,rad:Math.max(17,z*7),row});
-      return;
-    }
-    const small=w<1.55*h;
-    const max=small?4:6;
-    const list=items.slice(Math.max(0,selected-max+1),selected+1);
-    const scale=small?Math.min(2,w/162):Math.min(3,w/342);
-    const gap=scale*17;
-    list.forEach((row,i)=>{
-      const current=i===list.length-1;
-      const x=Math.round(w*.485+(i-(list.length-1)/2)*gap);
-      const floor=h*(small ? .803 : .858)+Math.sin(i*1.78)*4;
-      const age=Math.max(0,time-startTime);
-      const lift=current && !tank.paused ? Math.max(0,1-age/.93)**2*h*.55 : 0;
-      const y=Math.round(floor+Math.sin(2*time+row.order)*3-lift);
-      const z=scale*(current?1.13:.9);
-      ctx.save();
-      ctx.fillStyle='#07183490';
-      ctx.beginPath();
-      ctx.ellipse(x,floor+z*7,z*7,z*1.7,0,0,Math.PI*2);
-      ctx.fill();
-      if(current) {
-        ctx.shadowColor='#fff6ae';ctx.shadowBlur=12;
-        ctx.fillStyle='#fff39a';
-        ctx.fillRect(x+z*4,y-z*10,2,8);
-        ctx.fillRect(x+z*4-3,y-z*10+3,8,2);
-      }
-      ctx.drawImage(sprites[row.gift],x-z*6,y-z*6,z*12,z*12);
-      ctx.restore();
-      pins.push({x,y,rad:Math.max(16,z*7),row});
-    });
+    if(state.data.stars>0)paintStars(ctx,w,h,time);
   }
-  function click(x,y) {
-    if(mode==='stars')return collect(x,y);
-    const item=pins.find(pin=>Math.hypot(x-pin.x,y-pin.y)<pin.rad);
-    if(!item)return false;
-    stop();
-    show(item.row);
-    return true;
-  }
-
-  function open(){
-    stop();
-    if(!sample||!items.length){ui.roster();return;}
-    const map=history.open(sample);
-    shelf(map,items[selected]?.shelf,false);
+  function open() {
+    if(!sample)return ui.roster();
+    shelf(sample,sample.rows.at(-1).shelf,false);
   }
 
   function shelf(map,at,full) {
@@ -359,6 +154,7 @@ window.ReefMuseum = function createMuseum(ui) {
   }
 
   function show(row,map,full=false) {
+    paints();
     const repo=map?.repo||state.data.repo;
     const fromDemo=!full&&state.source==='demo';
     dialog(label(row.gift)+' · '+ref(row));
@@ -375,15 +171,23 @@ window.ReefMuseum = function createMuseum(ui) {
     const actions=el('div','actions');
     if(!fromDemo)actions.append(link(tr('sourceCode'),url(row,repo),'outline'));
     if(row.number)actions.append(button(t('返回收藏柜','Collection'),()=>{
-      shelf(map||history.open(sample),row.shelf,full);
+      shelf(map||sample,row.shelf,full);
     },'pale','left'));
     if(ui.postcard)actions.append(button(t('保存纪念卡','Save postcard'),()=>ui.postcard(row,repo,fromDemo,
       label(row.gift),sprites[row.gift]),'primary','download'));
     add(actions);
   }
+  function recordGift(row){
+    const gift=history.GIFTS[core.seed(row.sha||row.fork)%history.GIFTS.length];
+    const openCard=()=>show({...row,gift,at:Date.parse(row.committedAt||row.createdAt)});
+    const b=button('',openCard,'recordGift');
+    b.append(glyph(gift));
+    b.title=t('纪念卡','Postcard')+' · '+ref(row);
+    b.setAttribute('aria-label',b.title);
+    return b;
+  }
   function personActions(actions,who){
-    if(mode!=='pulls')return;
-    const row=items.findLast(r=>r.author.toLowerCase()===who.author.toLowerCase());
+    const row=sample?.rows.findLast(r=>r.author.toLowerCase()===who.author.toLowerCase());
     if(row)actions.append(button(t('我的纪念物','My keepsake'),()=>show(row),'primary'));
   }
 
@@ -449,5 +253,5 @@ window.ReefMuseum = function createMuseum(ui) {
     return true;
   }
 
-  return {refresh,paint,click,open,personActions,stop,syncVisibility};
+  return {refresh,paint,click:collect,open,personActions,recordGift};
 };
