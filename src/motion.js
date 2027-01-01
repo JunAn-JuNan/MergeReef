@@ -57,6 +57,17 @@
     }
     for (const f of fish) {
       if (f.meeting) continue;
+      if(f.nap!=null){
+        if(scene.held===f || f.interest){
+          f.nap=null;
+          f.napAt=scene.time+18+f.person.seed%13;
+        } else {
+          f.nap+=dt;
+          if(f.nap<2*8*.36)continue;
+          f.nap=null;
+          f.napAt=scene.time+24+f.person.seed%13;
+        }
+      }
       // Pause the patrol clock on hover, so resuming cannot sling an animal
       // across the screen to catch up with elapsed wall time.
       if (scene.held===f) {
@@ -114,6 +125,12 @@
       const ratio = Math.min(1-Math.exp(-k*dt),maxSpeed*dt/Math.max(1,Math.hypot(tx-f.x,ty-f.y)));
       f.x = lerp(f.x, tx, ratio);
       f.y = lerp(f.y, ty, ratio);
+      if(f.napAt!=null && scene.time>=f.napAt && !f.interest &&
+          !scene.fish.some(other=>other!==f && other.nap!=null)){
+        f.nap=0;
+        f.napAt=scene.time+24+f.person.seed%13;
+        f.pitch=0;
+      }
     }
     scene.crumbs = scene.crumbs.filter(c=>available(c,height));
   }

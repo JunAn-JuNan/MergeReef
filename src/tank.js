@@ -59,6 +59,18 @@
     ctx.fillRect(x+4,y+3,3,3);
   }
 
+  function sleepMark(ctx,x,y,z) {
+    ctx.save();
+    ctx.fillStyle='#d7faff';
+    for(const [ox,oy,s] of [[0,0,3],[5,-7,4],[12,-16,5]]){
+      const k=Math.max(1,Math.round(z*s/3));
+      ctx.fillRect(x+ox*z,y+oy*z,k,Math.max(1,Math.round(z/2)));
+      ctx.fillRect(x+(ox+s)*z,y+(oy-3)*z,Math.max(1,Math.round(z/2)),Math.max(1,Math.round(z*2)));
+      ctx.fillRect(x+ox*z,y+(oy-6)*z,k,Math.max(1,Math.round(z/2)));
+    }
+    ctx.restore();
+  }
+
   function name(person) { return (person.local || person.star ? '' : '@') + person.author; }
 
   class Tank {
@@ -323,6 +335,8 @@
       s.call=null;
       for (const f of s.fish) {
         const old=previous?.get(f.person);
+        f.napAt=old?.napAt??s.time+3+f.person.seed%5;
+        f.nap=old?.nap;
         if (this.wild) {
           if(old) {
             f.localTime=old.localTime/old.period*f.period;
@@ -331,8 +345,6 @@
           atlas(f.item,()=>this.draw());
           if(root.ReefAssets.naps[f.item.id]){
             atlas(f.item,()=>this.draw(),true);
-            f.napAt=old?.napAt??s.time+3+f.person.seed%5;
-            f.nap=old?.nap;
           }
           continue;
         }
@@ -449,14 +461,17 @@
       const z = f.size * depth;
       const kick = Math.sin(f.beat*3.36);
       const x = Math.round(f.x), y = Math.round(f.y);
+      const nap=f.nap!=null;
       ctx.save();
       ctx.translate(x,y);
       ctx.scale(f.flip * (f.turn ?? 1),1);
       ctx.rotate((f.pitch ?? 0) + kick * (f.gait==='glide' ? .05 : .09));
-      ctx.scale(z,z);
+      const breathe=nap?.025*Math.sin((f.nap??0)*2.2):0;
+      ctx.scale(z,z*(nap?.88+breathe:1));
       if (!active && f.layer===0 && this.scene.fish.length>2) ctx.globalAlpha=.9;
-      body(ctx,f.item,f.beat);
+      body(ctx,f.item,nap?f.beat*.2:f.beat);
       ctx.restore();
+      if(nap && !active)sleepMark(ctx,x-4*z,y-10*z,z);
       if (!active && t-f.ateAt < .98) {
         heart(ctx,x-10,y-7*z-Math.floor((t-f.ateAt)*22));
       }
@@ -502,7 +517,9 @@
       const ctx=this.ctx, held=f===this.hovered;
       const x=Math.round(f.x), y=Math.round(f.base);
       const z=f.size*(active?1.06:1);
-      const frame=held ? Math.floor(this.scene.time*8)%16 : f.frame;
+      const nap=f.nap!=null;
+      const frame=held ? Math.floor(this.scene.time*8)%16 :
+        nap ? 16+Math.floor((f.nap??0)/.36*2)%16 : f.frame;
       ctx.save();
       ctx.translate(x,y);
       ctx.rotate(f.pitch*Math.PI/180);
@@ -517,12 +534,22 @@
       }
       const resting=f.meeting && this.scene.pair?.kind==='rest';
       const age=resting?this.scene.pair.age:f.nap;
-      const sleeping=!held && age!=null && f.napAt!=null && atlas(f.item,null,true);
-      if(sleeping?.naturalWidth){
-        const index=Math.floor(age/.36)%8;
-        ctx.drawImage(sleeping,index*64,0,64,56,-32,-f.item.anchor,64,56);
+      const napSheet=root.ReefAssets.naps?.[f.item.id] ? atlas(f.item,null,true) : null;
+      if(!held && age!=null){
+        if(napSheet?.naturalWidth){
+          const index=Math.floor(age/.36)%8;
+          ctx.drawImage(napSheet,index*64,0,64,56,-32,-f.item.anchor,64,56);
+        } else {
+          const squish=.84+.025*Math.sin(age*2.2);
+          ctx.save();
+          ctx.translate(0,2+2*Math.sin(age*2.2));
+          ctx.scale(1,squish);
+          wildBody(ctx,f.item,frame,true);
+          ctx.restore();
+        }
       } else wildBody(ctx,f.item,frame,held||f.idle);
       ctx.restore();
+      if(!held && age!=null)sleepMark(ctx,x-4*z,y-f.item.anchor*z-11*z,z);
     }
   }
 

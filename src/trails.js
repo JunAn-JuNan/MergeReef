@@ -166,11 +166,13 @@
         f.localTime+=dt;
         position(f);
         // Pick a clear resting spot. Passing by a sleeper remains possible.
-        if(f.idle && f.turn===1 && !f.hidden && scene.time>=f.napAt &&
+        if(!f.hidden && scene.time>=f.napAt && !f.visit && !f.interest &&
             !scene.fish.some(g=>g!==f && !g.hidden && (g.nap!=null ||
               Math.hypot(g.x-f.x,g.y-f.y)<(g.size+f.size)*23))){
           f.nap=0;
           f.napAt=scene.time+24+f.person.seed%13;
+          f.idle=true;
+          f.turn=1;
         }
       }
       if(f.air || f.idle || f.hidden)continue;

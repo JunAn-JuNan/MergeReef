@@ -58,7 +58,7 @@ Try the [fictional comparison](https://junan-junan.github.io/MergeWild/?demo=1&t
 
 **Weather.** Open the weather label under the scene to see which seven UTC dates are sampled. Days with a merge in PR mode or a commit in Commit mode determine the sky. Live samples end today. Saved scenes use the newest record as their reference. Try a different sky, return to **Automatic**, or choose **Original**. Photos capture the effect. README exports keep the original artwork.
 
-**Encounters.** Nearby animals sometimes greet one another, play tag or rest. Use the author count to browse contributions. In PR mode, open **PR collection** and search by number or author to find an original PR or save its illustrated postcard.
+**Encounters.** Nearby animals sometimes greet one another, play tag or rest. Use the author count to browse contributions. In PR mode, open **PR collection** and search by number or author to find an original PR or save its illustrated postcard. All 122 animals now have a breathing sleep interval. Land, flying and aquatic species use a slowed, settled version of their rest frame, with species-specific sleeping sheets for the fennec, red panda and capybara. Hovering or calling an animal wakes it.
 
 On the interactive page, animals can pass each other. A fennec, red panda or capybara may [stop for a nap](docs/gallery/sleep.gif). Hover or call it over to wake it. Where PR records are available, the highest PR number for each author sets the drawing order. Later submissions appear in front and take priority on click. Arrow keys still reach every animal. README exports keep the same PR order with shorter paths to keep names readable.
 
