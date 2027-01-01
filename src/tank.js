@@ -376,6 +376,7 @@
         ctx.drawImage(this.planes[key],offset-pad,0,w+2*pad,h);
       };
       layer('water',0);
+      if(!this.wild)ReefWeather.atmosphere(ctx,this.theme,this.sky,w,h,t,this.small);
       const drawDepth = n => {
         for (const f of fish) {
           const layer=!this.wild && (f.interest || t-f.ateAt<1.25) ? 1 : f.layer;
@@ -385,6 +386,7 @@
       };
       drawDepth(0);
       layer('middle',1);
+      if(this.wild)ReefWeather.atmosphere(ctx,this.theme,this.sky,w,h,t,this.small);
       ReefWeather.draw(ctx,this.weather,w,h,t,this.small);
       if(this.wild)this.tracks();
       ctx.fillStyle = '#c8ffff';

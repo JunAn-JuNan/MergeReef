@@ -50,11 +50,15 @@ The ZIP includes a copy of the Markdown in `mergewild-snippet.md`. It never cont
 
 Both exports show names directly in the picture. GitHub treats the whole scene as a single image, so the individual links work in the portrait row, the interactive viewer and compatible standalone SVG viewers. The picture is a **snapshot** with embedded CSS and pixel art. It works without a third-party image service. Refresh it by exporting again. Names stay visible in the still frame, including reduced-motion mode.
 
-## CLI and local use
+## Explore the habitat
+
+**Weather.** Open the weather label under the scene to see which seven UTC dates are sampled. Days with a merge in PR mode or a commit in Commit mode determine the sky. Live samples end today. Saved scenes use the newest record as their reference. Try a different sky, return to **Automatic**, or choose **Original**. Photos capture the effect. README exports keep the original artwork.
 
 **Encounters.** Nearby animals sometimes greet one another, play tag or rest. Use the author count to browse contributions. In PR mode, open **PR collection** and search by number or author to find an original PR or save its illustrated postcard.
 
 **Release photos.** With Python and Pillow 10.1+ installed, run `node scripts/release-photo.js --demo` for a fictional group portrait in `out/release-demo/`. The release job produces a PNG for every 12 linked contributors and a Markdown snippet. See [release credits and limits](docs/releases.md).
+
+## CLI and local use
 
 Use Node.js 20+ with no package installation. Run these commands from this checkout.
 

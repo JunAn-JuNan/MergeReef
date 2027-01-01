@@ -195,6 +195,7 @@
     overlay:(ctx,w,h,t)=>museum?.paint(ctx,w,h,t)
   });
   let museum=null;
+  const climate=ReefClimate({$,state,tank,el,button,icon,dialog,add,close,unit,p});
   function visit(who) {
     const profile=core.profile(who,state.source==='demo');
     if(profile)window.open(profile,'_blank','noopener,noreferrer');
@@ -268,6 +269,7 @@
     $('zones').hidden=!ocean;
     $('ocean').setAttribute('aria-expanded',String(ocean));
     for(const b of $('zoneList').children)on(b,b.dataset.scene===theme);
+    climate();
     tank.update({people:people.slice(page*MAX,page*MAX+MAX),items:pool(),repo:data.repo,theme,
       seed:state.seed,assign:state.assign});
     if(!skipMuseum) museum?.refresh();

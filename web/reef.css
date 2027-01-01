@@ -294,12 +294,20 @@ body:has(.solo) .solo{inset:37px 0 0}
 .museumHead h2{font-size:18px}
 .explore{display:flex;gap:16px;margin-left:auto;color:var(--sea);flex-shrink:0}
 .explore .mini{min-height:32px}
-.explore:has(>button:only-child[hidden]){display:none}
+.explore:not(:has(button:not([hidden]))){display:none}
+.explore i svg{width:16px;height:16px}
+.skies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:12px}
+.skies button{flex-wrap:wrap;justify-content:space-between;padding:8px;border:1px solid var(--line);border-radius:10px;font-size:13px}
+.skies canvas{width:100%;border-radius:6px;image-rendering:pixelated}
+.skies small{font-size:12px;color:var(--soft)}
+.skies [aria-pressed=true],.skies button:hover{background:var(--mint);border-color:var(--sea)}
+.skies [aria-pressed=true]{box-shadow:0 0 0 1px var(--sea)}
+.skies button:not(:has(canvas)){justify-content:center;min-height:44px}
 @media(max-width:760px){
   .hints{flex-wrap:wrap;gap:2px 8px}
-  .hints .hint{flex:1 1 55%;min-width:0}
-  .explore{order:1;width:100%;margin:0}
-  .explore .mini{min-height:42px}
+  .hints .hint{flex:1 1 0;min-width:0}
+  .explore{order:1;width:100%;margin:0;flex-wrap:wrap;gap:0 12px;justify-content:space-between}
+  .explore .mini{min-height:44px}
 }
 .serial,.shelfNav{font:600 13px var(--mono);white-space:nowrap;color:var(--soft)}
 .caption,.museum p{color:var(--soft);font-size:13px;margin-top:12px}
