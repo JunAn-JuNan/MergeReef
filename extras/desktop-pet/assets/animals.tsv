@@ -1,0 +1,122 @@
+roadrunner	走鹃	Roadrunner	desert	walk	52	26	0.66
+bighorn	大角羊	Desert bighorn	desert	walk	52	20	1.05
+armadillo	九带犰狳	Nine-banded armadillo	desert	walk	52	12	0.82
+tarantula	沙漠捕鸟蛛	Desert tarantula	desert	walk	52	14	1.06
+coyote	郊狼	Coyote	desert	walk	52	20	0.85
+sandcat	沙猫	Sand cat	desert	walk	52	16	0.86
+thornydevil	棘蜥	Thorny devil	desert	walk	52	12	1.15
+sidewinder	角响尾蛇	Sidewinder	desert	walk	52	17	1.13
+jackrabbit	黑尾长耳兔	Black-tailed jackrabbit	desert	hop	52	38	1.08
+hoopoe	戴胜	Hoopoe	desert	fly	28	23	0.79
+hedgehog	沙漠刺猬	Desert hedgehog	desert	walk	52	12	0.85
+scarab	圣甲虫	Scarab beetle	desert	walk	52	22	1.14
+fennec	耳廓狐	Fennec fox	desert	walk	52	20	0.79
+camel	单峰驼	Dromedary	desert	walk	52	24	1.23
+jerboa	跳鼠	Jerboa	desert	hop	52	32	1.13
+falcon	猎隼	Falcon	desert	fly	28	30	0.76
+tortoise	沙漠陆龟	Desert tortoise	desert	walk	52	16	1.65
+oryx	阿拉伯剑羚	Arabian oryx	desert	walk	52	24	0.96
+scorpion	红岩蝎	Red rock scorpion	desert	walk	52	12	0.76
+owl	穴鸮	Burrowing owl	desert	fly	28	18	0.88
+okapi	霍加狓	Okapi	rainforest	walk	52	20	1.03
+tiger	孟加拉虎	Bengal tiger	rainforest	walk	52	20	0.91
+atlasmoth	皇蛾	Atlas moth	rainforest	flutter	28	13	0.85
+lemur	环尾狐猴	Ring-tailed lemur	rainforest	hop	52	31	1.29
+cassowary	鹤鸵	Southern cassowary	rainforest	walk	52	24	0.98
+redpanda	小熊猫	Red panda	rainforest	walk	52	16	0.88
+hornbill	犀鸟	Rhinoceros hornbill	rainforest	fly	28	30	0.93
+leafcutter	切叶蚁	Leafcutter ant	rainforest	walk	52	12	0.78
+anteater	大食蚁兽	Giant anteater	rainforest	walk	52	16	1.32
+orangutan	红毛猩猩	Orangutan	rainforest	walk	52	20	1.2
+squirrelmonkey	松鼠猴	Squirrel monkey	rainforest	walk	52	20	0.76
+flyingfox	大狐蝠	Large flying fox	rainforest	fly	28	25	0.74
+jaguar	美洲豹	Jaguar	rainforest	walk	52	20	0.88
+treefrog	红眼树蛙	Red-eyed tree frog	rainforest	hop	52	34	1.32
+toucan	巨嘴鸟	Toucan	rainforest	fly	28	26	0.79
+macaw	绯红金刚鹦鹉	Scarlet macaw	rainforest	fly	28	29	0.66
+morpho	蓝闪蝶	Blue morpho	rainforest	flutter	28	14	0.59
+tapir	马来貘	Malayan tapir	rainforest	walk	52	20	1.13
+chameleon	豹纹变色龙	Panther chameleon	rainforest	walk	52	12	1.5
+hummingbird	红喉蜂鸟	Ruby-throated hummingbird	rainforest	flutter	28	10	0.36
+hyena	斑鬣狗	Spotted hyena	savanna	walk	52	20	0.93
+wildebeest	角马	Blue wildebeest	savanna	walk	52	20	1.11
+porcupine	冠豪猪	Crested porcupine	savanna	walk	52	12	1.13
+guineafowl	珍珠鸡	Helmeted guineafowl	savanna	walk	52	16	0.74
+wilddog	非洲野犬	African wild dog	savanna	walk	52	20	0.8
+cheetah	猎豹	Cheetah	savanna	walk	52	24	0.66
+warthog	疣猪	Warthog	savanna	walk	52	16	0.94
+vulture	白背兀鹫	White-backed vulture	savanna	fly	28	30	1.26
+aardvark	土豚	Aardvark	savanna	walk	52	16	1.04
+kudu	大捻角羚	Greater kudu	savanna	walk	52	20	0.95
+secretarybird	蛇鹫	Secretarybird	savanna	walk	52	24	1.04
+pangolin	南非穿山甲	Ground pangolin	savanna	walk	52	16	1.13
+giraffe	长颈鹿	Giraffe	savanna	walk	52	20	1.03
+elephant	非洲象	African elephant	savanna	walk	52	16	1.14
+lion	狮子	Lion	savanna	walk	52	20	0.86
+zebra	斑马	Zebra	savanna	walk	52	24	0.9
+roller	紫胸佛法僧	Lilac-breasted roller	savanna	fly	28	25	0.62
+rhino	白犀牛	White rhinoceros	savanna	walk	52	16	1.08
+ostrich	鸵鸟	Ostrich	savanna	walk	52	28	0.76
+meerkat	狐獴	Meerkat	savanna	walk	52	16	0.73
+grebe	凤头䴙䴘	Great crested grebe	wetland	paddle	43	23	1.35
+ibis	美洲红鹮	Scarlet ibis	wetland	fly	28	30	0.92
+coot	白骨顶	Eurasian coot	wetland	paddle	43	22	0.88
+softshell	中华鳖	Chinese softshell turtle	wetland	paddle	43	18	1.29
+watersnake	水蛇	Water snake	wetland	paddle	43	24	1.15
+hippo	河马	Hippopotamus	wetland	paddle	43	19	1.69
+flamingo	大红鹳	Greater flamingo	wetland	fly	28	31	0.94
+platypus	鸭嘴兽	Platypus	wetland	paddle	43	24	0.92
+bullfrog	牛蛙	Bullfrog	wetland	paddle	43	18	1.22
+firefly	萤火虫	Firefly	wetland	flutter	28	12	0.63
+alligator	短吻鳄	Alligator	wetland	paddle	43	22	1.22
+pelican	白鹈鹕	Great white pelican	wetland	paddle	43	23	1.52
+capybara	水豚	Capybara	wetland	paddle	43	22	1.43
+otter	水獭	Otter	wetland	paddle	43	27	0.93
+mallard	绿头鸭	Mallard	wetland	paddle	43	22	1.12
+egret	白鹭	Egret	wetland	fly	28	36	1.17
+dragonfly	红蜻蜓	Red dragonfly	wetland	flutter	28	11	0.38
+swan	疣鼻天鹅	Mute swan	wetland	paddle	43	24	1.64
+beaver	河狸	Beaver	wetland	paddle	43	21	1.15
+kingfisher	翠鸟	Common kingfisher	wetland	fly	28	24	0.56
+mandarin	五彩麒麟鱼	Mandarinfish	lagoon	dart	28	18	0.95
+idol	角镰鱼	Moorish idol	lagoon	glide	28	24	1.36
+dolphin	宽吻海豚	Bottlenose dolphin	lagoon	glide	28	24	1.36
+blueberry	蓝莓倒吊	Blueberry tang	lagoon	dart	28	18	0.95
+tangerine	蜜橘小丑鱼	Citrus clownfish	lagoon	dart	28	18	0.95
+sunbeam	日光蝶鱼	Sunbeam butterfly	lagoon	dart	28	18	0.95
+bubble	泡泡河豚	Bubble puffer	lagoon	scuttle	28	13	1.25
+parrotfish	青绿鹦嘴鱼	Turquoise parrotfish	twilight	dart	28	18	0.95
+lobster	赤焰龙虾	Scarlet lobster	twilight	scuttle	28	13	1.25
+sailfish	蓝旗鱼	Indo-Pacific sailfish	twilight	dart	28	18	0.95
+poppy	罂粟狮子鱼	Poppy lionfish	twilight	dart	28	18	0.95
+saw	锯齿小鲨	Zigzag shark	twilight	glide	28	24	1.36
+luna	月牙翻车鱼	Moon sunfish	twilight	dart	28	18	0.95
+pearl	珍珠鳐	Pearl ray	twilight	glide	28	24	1.36
+nautilus	鹦鹉螺	Chambered nautilus	abyss	pulse	28	16	1.76
+vampire	吸血乌贼	Vampire squid	abyss	pulse	28	16	1.76
+barreleye	透明头鱼	Barreleye fish	abyss	glide	28	24	1.36
+dumbo	小飞象章鱼	Dumbo octopus	abyss	pulse	28	16	1.76
+midnight	星灯鱼	Star lanternfish	abyss	dart	28	18	0.95
+orchid	兰花水母	Orchid jelly	abyss	pulse	28	16	1.76
+ribbon	丝带鳗	Ribbon eel	abyss	dart	28	18	0.95
+goldfish	琉金金鱼	Fantail goldfish	lotus	glide	28	24	1.36
+tadpole	小蝌蚪	Tadpole	lotus	dart	28	18	0.95
+medaka	金色青鳉	Golden ricefish	lotus	dart	28	18	0.95
+koi	丹顶锦鲤	Crown koi	lotus	dart	28	18	0.95
+mochi	糯米六角龙	Mochi axolotl	lotus	dart	28	18	0.95
+silk	绫罗斗鱼	Silk betta	lotus	dart	28	18	0.95
+prawn	樱花虾	Sakura shrimp	lotus	scuttle	28	13	1.25
+narwhal	独角鲸	Narwhal	arctic	glide	28	24	1.36
+beluga	白鲸	Beluga	arctic	glide	28	24	1.36
+seaangel	海天使	Sea angel	arctic	pulse	28	16	1.76
+ice	冰川海豹	Glacier seal	arctic	glide	28	24	1.36
+tux	绅士企鹅	Tuxedo penguin	arctic	pulse	28	16	1.76
+orion	虎鲸	Orion orca	arctic	glide	28	24	1.36
+mint	薄荷小鲸	Mint whale	arctic	glide	28	24	1.36
+oarfish	皇带鱼	Crested oarfish	ruins	glide	28	24	1.36
+cuttlefish	法老乌贼	Pharaoh cuttlefish	ruins	pulse	28	16	1.76
+seadragon	叶海龙	Leafy seadragon	ruins	pulse	28	16	1.76
+pistachio	开心果海龟	Pistachio turtle	ruins	glide	28	24	1.36
+pumpkin	南瓜寄居蟹	Pumpkin hermit	ruins	scuttle	28	13	1.25
+ember	余烬章鱼	Ember octopus	ruins	pulse	28	16	1.76
+bamboo	竹节海马	Bamboo seahorse	ruins	pulse	28	16	1.76

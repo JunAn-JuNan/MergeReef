@@ -1,0 +1,140 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MergeWild 桌面伙伴" WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent" ShowInTaskbar="False"
+        Topmost="True" Width="448" Height="625" FontSize="13" FontFamily="Microsoft YaHei UI, Segoe UI"
+        Foreground="#143347" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#ECF2EA"/>
+      <Setter Property="BorderBrush" Value="#D6E0D7"/>
+      <Setter Property="Foreground" Value="#123246"/>
+      <Setter Property="FontWeight" Value="DemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Padding" Value="9,5"/>
+      <Setter Property="MinHeight" Value="31"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Base" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Base" Property="BorderBrush" Value="#159C8C"/><Setter TargetName="Base" Property="Opacity" Value=".8"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Base" Property="Opacity" Value=".62"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Base" Property="Opacity" Value=".5"/></Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Base" Property="BorderBrush" Value="#EE7341"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Height" Value="32"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="7,2"/><Setter Property="BorderBrush" Value="#BECEC9"/>
+      <Setter Property="Foreground" Value="#133048"/><Setter Property="FontFamily" Value="Consolas, Microsoft YaHei UI"/>
+    </Style>
+    <Style TargetType="CheckBox"><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Cursor" Value="Hand"/></Style>
+  </Window.Resources>
+  <Border CornerRadius="17" Background="#FFFEF6" BorderBrush="#133347" BorderThickness="2,2,2,4" Margin="5">
+    <Grid Margin="17,8,17,10">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="42"/><RowDefinition Height="110"/><RowDefinition Height="51"/>
+        <RowDefinition Height="*"/><RowDefinition Height="43"/>
+      </Grid.RowDefinitions>
+      <Grid Name="TitleArea" Background="Transparent">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Image Name="Logo" Width="30" Height="30" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+          <TextBlock Margin="7,0,12,0" FontFamily="Segoe UI" FontSize="21" FontWeight="Bold" VerticalAlignment="Center">Merge<Run Foreground="#08786F">Wild</Run></TextBlock>
+          <TextBlock Text="桌面伙伴" Foreground="#56717C" VerticalAlignment="Center"/>
+        </StackPanel>
+        <Button Name="Dismiss" HorizontalAlignment="Right" Width="31" Content="×" FontSize="20" Padding="0" ToolTip="关闭面板，保留桌宠"/>
+      </Grid>
+      <Border Grid.Row="1" Name="Hero" CornerRadius="11" RenderOptions.BitmapScalingMode="NearestNeighbor" Margin="0,4,0,0">
+        <Border CornerRadius="11">
+          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F20B2136" Offset="0"/><GradientStop Color="#A60B2136" Offset="0.37"/><GradientStop Color="#000B2136" Offset="0.75"/></LinearGradientBrush></Border.Background>
+          <Grid>
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="17,0,0,0">
+              <TextBlock Name="Biome" FontSize="12" FontWeight="Bold" Foreground="#A2F0D3"/>
+              <TextBlock Name="PetName" FontSize="24" Foreground="White" FontWeight="Bold" Margin="0,2"/>
+              <TextBlock Name="English" FontSize="13" FontFamily="Segoe UI" Foreground="#FFF3C9"/>
+            </StackPanel>
+            <Image Name="Portrait" Width="106" Height="93" Margin="0,4,35,0" HorizontalAlignment="Right" VerticalAlignment="Bottom" RenderOptions.BitmapScalingMode="NearestNeighbor" RenderTransformOrigin="0.5,0.5"><Image.RenderTransform><ScaleTransform ScaleX="-1"/></Image.RenderTransform></Image>
+          </Grid>
+        </Border>
+      </Border>
+      <Grid Grid.Row="2" Margin="0,10,0,8">
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Button Name="PetsTab" Content="我的伙伴" Margin="0,0,3,0"/>
+        <Button Name="GitTab" Grid.Column="1" Content="GitHub 提醒" Margin="3,0,0,0"/>
+      </Grid>
+      <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" CanContentScroll="False">
+        <Grid>
+          <StackPanel Name="PetsView">
+            <Grid Margin="0,2,0,8">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <ComboBox Name="Themes" Height="32" VerticalContentAlignment="Center" Padding="7,2"/>
+              <TextBox Name="Query" Grid.Column="1" Margin="8,0,0,0" MaxLength="60"/>
+              <TextBlock Grid.Column="1" Name="SearchHint" Margin="18,0,0,0" VerticalAlignment="Center" Foreground="#728588" IsHitTestVisible="False" Text="搜索名字或编号"/>
+            </Grid>
+            <Grid Height="162">
+              <ScrollViewer Name="RosterScroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <UniformGrid Name="Roster" Columns="5" VerticalAlignment="Top"/>
+              </ScrollViewer>
+              <TextBlock Name="NoMatch" Visibility="Collapsed" Text="这里还没有这只动物" Foreground="#567480" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+            </Grid>
+            <Grid Margin="0,10,0,0">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="70"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <TextBlock Text="桌宠大小" VerticalAlignment="Center"/>
+              <UniformGrid Grid.Column="1" Columns="4" Name="Sizes"/>
+            </Grid>
+            <Grid Margin="1,9,1,10">
+              <StackPanel Orientation="Horizontal">
+                <CheckBox Name="Walk" Content="自由散步" Margin="0,0,18,0"/>
+                <CheckBox Name="Pin" Content="保持置顶"/>
+              </StackPanel>
+              <Button Name="Reset" HorizontalAlignment="Right" Content="回到右下角" Background="Transparent" Foreground="#08776D" BorderBrush="Transparent" Padding="4,2"/>
+            </Grid>
+            <UniformGrid Columns="3" Height="36">
+              <Button Name="Feed" Background="#FFCD68" BorderBrush="#E6AE3D" Margin="0,0,4,0"/>
+              <Button Name="Nap" Margin="3,0,3,0"/>
+              <Button Name="Random" Margin="4,0,0,0"/>
+            </UniformGrid>
+          </StackPanel>
+          <StackPanel Name="GitView" Visibility="Collapsed">
+            <TextBlock Text="试试提醒动作" FontWeight="Bold" Margin="0,1,0,6"/>
+            <UniformGrid Columns="3" Name="Samples" Rows="2" Height="86"/>
+            <Border BorderBrush="#D7E2D7" BorderThickness="0,1,0,0" Margin="0,10,0,8"/>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <StackPanel>
+                <TextBlock Text="公开仓库 · owner/repo" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox Name="Repo" MaxLength="140"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Margin="9,0,0,0">
+                <TextBlock Text="CI 分支（可选）" Margin="0,0,0,5"/>
+                <TextBox Name="Branch" MaxLength="160"/>
+              </StackPanel>
+            </Grid>
+            <TextBlock Margin="0,8,0,6" TextWrapping="Wrap" FontSize="12" LineHeight="18" Foreground="#506973"
+              Text="只在本次运行中每 6 分钟匿名检查一次。关注最新 CI、新 Issue、近期合并和最近一个活跃 PR 的批准。"/>
+            <Grid Height="35">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Button Name="Watch" Content="开始关注" Background="#123247" Foreground="White" Padding="16,5"/>
+              <TextBlock Grid.Column="1" Name="Status" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" Foreground="#087466" TextWrapping="Wrap"/>
+            </Grid>
+            <ComboBox Name="History" Visibility="Collapsed" VerticalContentAlignment="Center" Height="30" Margin="0,9,91,0"/>
+            <Button Name="OpenNotice" Visibility="Collapsed" Content="打开 ↗" Width="83" HorizontalAlignment="Right" Margin="0,-31,0,0"/>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+      <Grid Grid.Row="4" Margin="0,5,0,0">
+        <TextBlock VerticalAlignment="Center" Text="单击摸摸 · 双击喂食 · 拖动移位" Foreground="#506B74" FontSize="12"/>
+        <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button Name="HidePet" Content="收进托盘" Background="Transparent" BorderBrush="Transparent" Foreground="#08776D"/>
+          <Button Name="ExitPet" Content="退出" Background="Transparent" BorderBrush="Transparent" Foreground="#9A403B"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Border>
+</Window>
