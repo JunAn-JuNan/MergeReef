@@ -26,7 +26,9 @@ window.ReefClimate = function(ui){
       mode='auto';
       const last=Date.parse(sample.commits?.[0]?.committedAt||sample.pulls?.[0]?.mergedAt);
       const live=state.source==='public' && !state.meta.published;
-      now=live?Date.now():Math.min(Date.now(),last);
+      // The fictional demo has its own calendar, even on older devices.
+      const demo=state.source==='demo' && !state.meta.imported;
+      now=demo?last:live?Date.now():Math.min(Date.now(),last);
       report=ReefWeather.climate(sample,{bots,now});
     }
     control.hidden=!report;

@@ -13,6 +13,8 @@ def check(browser, width):
     errors=[]
     page.on('pageerror',lambda err:errors.append(str(err)))
     page.route('https://**/*',lambda route:route.abort())
+    # A clock before the demo's fictional activity still shows all its skies.
+    page.add_init_script('Date.now=()=>Date.UTC(2026,7,1)')
     page.goto(SITE+'?theme=desert')
     weather=page.locator('#weather')
     page.wait_for_selector('#weather[data-kind=rain][data-days="7"]')
