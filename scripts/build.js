@@ -12,6 +12,14 @@ const catalog = require('./catalog.js');
 const { background, atlases } = require('./export.js');
 const { samples } = require('./public-samples.js');
 
+// Keep the offline page within its size budget without changing multiline
+// strings (including exported SVG). Keep newlines for stack traces and ASI.
+function inlineScript(file) {
+  const js=read(file+'.js');
+  if (/`|\\\r?\n/.test(js)) return js;
+  return js.replace(/^[ \t]+/gm,'');
+}
+
 function build(options = {}) {
   const animals = catalog();
   const owner = config.parse(JSON.parse(read('reef.config.json')),animals);
@@ -28,7 +36,7 @@ function build(options = {}) {
   const favicon = 'data:image/svg+xml;base64,'+Buffer.from(mark).toString('base64');
   const js = ['src/core','src/species','src/github','src/poses','src/history','src/gifts',
     'src/habitats','src/trails','src/atlas','src/weather','src/card','src/embeds','src/readme-zip','src/config',
-    'src/motion','src/encounters','src/tank','web/icons','web/text','web/postcard','web/museum','web/climate','web/worlds','web/app'].map(f=>read(f+'.js')).join('\n;\n');
+    'src/motion','src/encounters','src/tank','web/icons','web/text','web/postcard','web/museum','web/climate','web/worlds','web/app'].map(inlineScript).join('\n;\n');
   const serialized = JSON.stringify(assets).replaceAll('<','\\u003c');
   const html = read('web/template.html')
     .replace('__ICON__',()=>favicon)
