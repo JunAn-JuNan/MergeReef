@@ -130,7 +130,7 @@
     if (scene.call && scene.time-scene.call.start>1.6)scene.call=null;
     if(scene.tracks)scene.tracks=scene.tracks.filter(mark=>scene.time-mark.at<1.45);
     for (const f of scene.fish) {
-      if (scene.held===f) continue;
+      if (scene.held===f || f.meeting) continue;
       if (f.visit) {
         approach(f,dt);
       } else {

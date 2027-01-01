@@ -95,9 +95,17 @@ window.ReefMuseum = function createMuseum(ui) {
     buttons.record.title=buttons.who.textContent;
     buttons.record.setAttribute('aria-label',buttons.who.textContent);
     buttons.record.onclick=()=>{stop();show(row);};
-    startTime=tank.scene.time;
     highlight=fromInput||playing;
     if(fromInput || playing)spotlight(row);
+    // Page changes reset the scene clock. Start the delivery on the new page.
+    startTime=tank.scene.time;
+    if(mode==='pulls') {
+      tank.works=ReefWorks.plan(items,selected,state,tank.items,state.data.repo);
+      const {site,job,count}=tank.works;
+      const animal=site.actor.name[state.lang];
+      buttons.work.textContent=t('共建 '+count+' 次 · ','Build '+count+' · ')+
+        showName(row)+t(' 的'+animal+job[0],' · '+animal+' '+job[1]);
+    }
     if (selected===items.length-1 && !playing && !fromInput) tank.focus=null;
     syncVisibility();
   }
@@ -132,6 +140,7 @@ window.ReefMuseum = function createMuseum(ui) {
     }
     stop();
     extra.replaceChildren();
+    tank.works=null;
     pins=[];
     buttons={};
     if(!items.length){
@@ -172,8 +181,13 @@ window.ReefMuseum = function createMuseum(ui) {
     buttons={chip,record,who,when,count,slider:range,play:start};
     band.append(record,range,count,start);
     panel.append(head,band);
-    if(mode==='pulls')panel.append(el('p','caption',
-      t('拖动时间线，看看每只动物在什么时候加入。点击纪念物查看对应的 PR。','Scrub through merges to see when each animal arrived. Open a keepsake for the original PR.')));
+    if(mode==='pulls'){
+      buttons.work=el('strong');
+      buttons.work.id='work';
+      const line=el('p','caption');
+      line.append(buttons.work,el('br'),t('拖动回放条，看动物如何一起建设栖息地。点击纪念物查看 PR。','Scrub to see the animals build together. Open a keepsake for its PR.'));
+      panel.append(line);
+    }
     extra.append(panel);
     stop();
     seek(selected);
@@ -183,6 +197,21 @@ window.ReefMuseum = function createMuseum(ui) {
     pins=[];
     if(mode==='stars'){paintStars(ctx,w,h,time);return;}
     if(!items.length)return;
+    if(tank.works && highlight && !tank.paused) {
+      const u=(time-startTime)/.92;
+      if(u>=0 && u<1) {
+        const {x,y,z}=ReefWorks.place(tank.works.site,w,h);
+        ctx.save();
+        ctx.globalAlpha=Math.sin(Math.PI*u);
+        ctx.fillStyle='#fff5b2';
+        for(let i=0;i<7;i++){
+          const a=x+z*(i-3)*4,b=y-z*(2+u*16+6*Math.cos(i*5));
+          ctx.fillRect(a-z,b,3*z,z);
+          ctx.fillRect(a,b-z,z,3*z);
+        }
+        ctx.restore();
+      }
+    }
     if(tank.wild) {
       const age=time-startTime;
       if(!highlight || age>=2.2)return;

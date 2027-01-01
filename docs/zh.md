@@ -5,8 +5,8 @@
 ## 三分钟把动物放进仓库
 
 1. 打开[制作页](https://junan-junan.github.io/MergeWild/)，输入公开仓库的 GitHub 地址。已发布的首页展示项目自己的作者，点「体验示例」会切换到标明虚构的多人示例。加载后留意数据来源。
-2. 点带名字的缩略图即可切换场景，也可以点「随机场景」。在同一仓库的本次编辑中，切回之前的场景会恢复当时的动物搭配、随机编号和固定分配。刷新页面前请导出配置。
-3. 点 **动物**，用中文、英文或编号搜索，悬停预览动作。选 **只用一种** 再点一只就能统一形象。水下场景可点 **✦ 本场专属** 一次选中当地特有的三种动物。多选后点 **重新随机** 可获得新的搭配。想固定某个人，点作者人数打开 **居民名册**，再点姓名、**指定动物**。固定分配在该物种离开候选范围后解除。
+2. 点缩略图选择沙漠、雨林、草原、湿地或海底。「随机场景」会从其余四类中选一类。海底下可以切换浅湾、冰海、沉船、荷塘、晶洞和遗迹，离开再回来会记住上次选择。切回之前的场景会恢复本次编辑中的动物搭配、随机编号和固定分配。刷新页面前请导出配置。
+3. 点 **动物**，用中文、英文或编号搜索，悬停预览动作。选 **只用一种** 再点一只就能统一形象。陆地和湿地可点 **✦ 新朋友** 选中新居民，水下点 **✦ 本场专属** 可选中三种代表动物。多选后点 **重新随机** 可获得新的搭配。想固定某个人，点作者人数打开 **居民名册**，再点姓名、**指定动物**。固定分配在该物种离开候选范围后解除。
 4. 点 **导出 README**。有可关联的作者时，选 **场景和作者**，先在预览里悬停小动物核对姓名。下载并解压 ZIP，把 `mergewild/` 文件夹放在 README 旁边，粘贴生成的 Markdown，一起提交。压缩包里的 `mergewild-snippet.md` 也有这段文字，不会覆盖已有 README。
 
 **场景和作者** 在大图下列出最多 12 位已关联账号的作者，悬停看编号，点击进入作者主页。读者可以在公开观赏页的名册中查阅当前样本里的所有作者。只需要一张图时选 **只要场景**，将 `reef.svg` 与对应的简短 Markdown 一起提交。两种导出都是当时的快照。仓库主人可以另外保存 `reef.config.json`，下次生成时复用。
@@ -22,9 +22,21 @@
 - [本仓 PR 作者](https://junan-junan.github.io/MergeWild/?home=1&mode=pulls)和提交作者来自各自的发布快照。提交视图会从本仓已发布的合并档案中补充同一账号的相关 PR。常规 PR 视图从最近更新的已关闭 PR 中取样。
 - 点一下沙地或草地，附近动物会走过来，再回到原来的路线。湿地会有涟漪，水下可以投喂。拍照保存当前帧，放大后按 Esc 返回。系统启用减少动态效果时默认暂停。
 - 拖动回放条，动物按首次出现的时点加入。PR 收藏柜支持按编号或作者查找。输入 `#5` 或 `5` 可以定位 PR，输入 `Enrilefty` 或 `@Enrilefty` 会按合并时间列出这位作者的记录，忽略大小写。纯数字账号需要加 `@`。默认只搜当前样本，点 **查看发布存档** 可搜索已发布的全部合并记录。点击纪念物能查原始记录并保存纪念卡。PR 和 Issue 共用编号，柜中留空的位置不代表数据丢失。
-- 观赏页和制作页都能翻页查看。陆地与湿地宽屏每页 6 人，窄屏或示例每页 5 人。水下宽屏每页 24 人，窄屏每页 12 人。SVG 按最近记录展示陆地或湿地最多 6 人、水下最多 15 人。名册仍列出当前样本中所有符合条件的作者。完整合并档案需要在发布时单独生成。
+- 观赏页和制作页都能翻页查看。陆地与湿地宽屏每页 6 人，窄屏或示例每页 5 人。水下宽屏每页 24 人，窄屏每页 12 人，默认水下示例每页 7 人。SVG 按最近记录展示陆地或湿地最多 6 人、水下最多 15 人。名册仍列出当前样本中所有符合条件的作者。完整合并档案需要在发布时单独生成。
 
 ## 本地命令
+
+### 动物互动与共建
+
+在观赏页和制作页中，相邻动物偶尔会互相点头、追逐或一起休息。悬停、长按、投喂和召唤动物会优先响应。暂停时可以查看静止画面。
+
+切换到 **PR**，点 **回放** 或拖动时间线，每次合并都会让当前作者的动物参与共建。试试在湿地只选河狸，观察岸边的木坝。在雨林选切叶蚁看它搬叶筑巢，在草原选大象种树。拍照可以保存当时的景色。回放只根据当前样本和物种搭配计算，后退或重复播放不会多算。README 动画仍使用原有路线和背景。
+
+### 版本合照
+
+在安装 Python 和 Pillow 10.1 以上版本后，运行 `node scripts/release-photo.js --demo` 即可用虚构作者预览合照。发布时按版本范围统计可关联的提交作者。详见[合照的统计范围和输出文件](releases.md)。
+
+### 运行和导出
 
 安装 Node.js 20 或更高版本，在源码目录运行 `npm run build`，双击 `out/site/index.html`。构建、运行、导出都不需要安装 npm 包。将下方的 `owner/repo` 换成公开仓库名。
 
@@ -52,6 +64,19 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 
 ## 物种编号
 
+制作页和命令行默认使用「本地物种」`regional`。122 种动物各有一个默认栖息地。沙漠、雨林、草原和湿地各有 20 种，海底六个分区合计 42 种。搜索时可以输入中文名、英文名或物种编号。
+
+点 **动物 → ✦ 新朋友** 可以选中下表中当前场景的 12 种动物。悬停在头像上可预览动作。
+
+| 场景 | 新朋友 | 观察提示 |
+| --- | --- | --- |
+| 沙漠 | `roadrunner` 走鹃、`bighorn` 大角羊、`armadillo` 九带犰狳、`tarantula` 沙漠捕鸟蛛、`coyote` 郊狼、`sandcat` 沙猫、`thornydevil` 棘蜥、`sidewinder` 角响尾蛇、`jackrabbit` 黑尾长耳兔、`hoopoe` 戴胜、`hedgehog` 沙漠刺猬、`scarab` 圣甲虫 | 沙漠刺猬背着花，圣甲虫推着沙球走。 |
+| 雨林 | `okapi` 霍加狓、`tiger` 孟加拉虎、`atlasmoth` 皇蛾、`lemur` 环尾狐猴、`cassowary` 鹤鸵、`redpanda` 小熊猫、`hornbill` 犀鸟、`leafcutter` 切叶蚁、`anteater` 大食蚁兽、`orangutan` 红毛猩猩、`squirrelmonkey` 松鼠猴、`flyingfox` 大狐蝠 | 松鼠猴停下会吃香蕉，切叶蚁扛着一整片叶子走。 |
+| 草原 | `hyena` 斑鬣狗、`wildebeest` 角马、`porcupine` 冠豪猪、`guineafowl` 珍珠鸡、`wilddog` 非洲野犬、`cheetah` 猎豹、`warthog` 疣猪、`vulture` 白背兀鹫、`aardvark` 土豚、`kudu` 大捻角羚、`secretarybird` 蛇鹫、`pangolin` 南非穿山甲 | 冠豪猪竖起背刺，非洲野犬停下会吐舌头。 |
+| 湿地 | `grebe` 凤头䴙䴘、`ibis` 美洲红鹮、`coot` 白骨顶、`softshell` 中华鳖、`watersnake` 水蛇、`hippo` 河马、`flamingo` 大红鹳、`platypus` 鸭嘴兽、`bullfrog` 牛蛙、`firefly` 萤火虫、`alligator` 短吻鳄、`pelican` 白鹈鹕 | 凤头䴙䴘背着幼鸟游，牛蛙会鼓起鸣囊。 |
+
+以下是各场景原有的 8 种动物。选「原版组合」`native` 可单独使用它们。
+
 | 场景参数 | 可选物种 |
 | --- | --- |
 | `desert` 落日沙漠 | `fennec` 耳廓狐、`camel` 单峰驼、`jerboa` 跳鼠、`falcon` 猎隼、`tortoise` 沙漠陆龟、`oryx` 阿拉伯剑羚、`scorpion` 红岩蝎、`owl` 穴鸮 |
@@ -59,16 +84,18 @@ node scripts/export.js --config reef.config.json --out out/owner.svg
 | `savanna` 金色草原 | `giraffe` 长颈鹿、`elephant` 非洲象、`lion` 狮子、`zebra` 斑马、`roller` 紫胸佛法僧、`rhino` 白犀牛、`ostrich` 鸵鸟、`meerkat` 狐獴 |
 | `wetland` 霞光湿地 | `capybara` 水豚、`otter` 水獭、`mallard` 绿头鸭、`egret` 白鹭、`dragonfly` 红蜻蜓、`swan` 疣鼻天鹅、`beaver` 河狸、`kingfisher` 翠鸟 |
 
-| 水下场景 | 基础组合 | 本地物种额外包含 |
-| --- | --- | --- |
-| `lagoon` 珊瑚浅湾 | `classic` | `mandarin` 五彩麒麟鱼、`idol` 角镰鱼、`dolphin` 宽吻海豚 |
-| `twilight` 落日沉船 | `festival` | `parrotfish` 青绿鹦嘴鱼、`lobster` 赤焰龙虾、`sailfish` 蓝旗鱼 |
-| `abyss` 深海晶洞 | `deep` | `nautilus` 鹦鹉螺、`vampire` 吸血乌贼、`barreleye` 透明头鱼 |
-| `lotus` 夏日荷塘 | `garden` | `goldfish` 琉金金鱼、`tadpole` 小蝌蚪、`medaka` 金色青鳉 |
-| `ruins` 水下遗迹 | `garden` | `oarfish` 皇带鱼、`cuttlefish` 法老乌贼、`seadragon` 叶海龙 |
-| `arctic` 极光冰海 | `polar` | `narwhal` 独角鲸、`beluga` 白鲸、`seaangel` 海天使 |
+水下每个场景的 7 种本地动物由下面两列组成。点「✦ 本场专属」可以只选最后一列。
 
-选择「本地物种」会把基础组合与该场景的专属动物放在一起。选经典等具名组合可以保留原搭配。「全部」可跨水下场景选用。以下是基础组合里的 24 种动物，对应的像素图和中英文名称都在 [species](../species/) 目录。
+| 水下场景 | 本地动物 | 本场专属 |
+| --- | --- | --- |
+| `lagoon` 珊瑚浅湾 | `blueberry`、`tangerine`、`sunbeam`、`bubble` | `mandarin` 五彩麒麟鱼、`idol` 角镰鱼、`dolphin` 宽吻海豚 |
+| `arctic` 极光冰海 | `ice`、`tux`、`orion`、`mint` | `narwhal` 独角鲸、`beluga` 白鲸、`seaangel` 海天使 |
+| `abyss` 深海晶洞 | `dumbo`、`midnight`、`orchid`、`ribbon` | `nautilus` 鹦鹉螺、`vampire` 吸血乌贼、`barreleye` 透明头鱼 |
+| `twilight` 落日沉船 | `poppy`、`saw`、`luna`、`pearl` | `parrotfish` 青绿鹦嘴鱼、`lobster` 赤焰龙虾、`sailfish` 蓝旗鱼 |
+| `lotus` 夏日荷塘 | `koi`、`mochi`、`silk`、`prawn` | `goldfish` 琉金金鱼、`tadpole` 小蝌蚪、`medaka` 金色青鳉 |
+| `ruins` 水下遗迹 | `pistachio`、`pumpkin`、`ember`、`bamboo` | `oarfish` 皇带鱼、`cuttlefish` 法老乌贼、`seadragon` 叶海龙 |
+
+旧链接中的 `pool=native` 和写有 `"pool": "native"` 或省略 `pool` 的配置文件仍沿用原版组合。水下的原版组合包含该场景原有的基础组合和 3 种专属动物。「全部」可跨水下场景选用。以下是基础组合里的 24 种动物，对应的像素图和中英文名称都在 [species](../species/) 目录。
 
 | 类别 | 物种编号 |
 | --- | --- |
