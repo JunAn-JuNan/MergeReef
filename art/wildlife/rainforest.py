@@ -498,28 +498,49 @@ def anteater(f):
 
 
 def orangutan(f):
-    a,b,c='7c2c29','cb4825','fd882c'
+    a,b,c='883031','cf4927','ff8b38'
     y=31+f.bob
-    f.legs(True,(20,37),y+4,5,6,(a,b,c),a)
-    f.oval(28,y,14,13,a)
-    f.oval(26,y-5,12,10,b)
-    f.legs(False,(21,),y+4,5,6,(a,b,c),a)
-    for s in (1,-1):
-        u=38+11*s+round(6*cos(f.t)*s)
-        v=49-round(max(0,s*sin(f.t))*5)
-        if f.idle:u,v=36+12*s,49
-        x=34+17*s
-        f.line(b,9,(34,y-6),(x,y+5),(u,v-3))
-        f.line(c,3,(34,y-8),(x,y+4),(u,v-4))
-        f.oval(u,v-1,5,3,'663543')
+    # Alternate the load on the two long arms. Only the returning wrist lifts.
+    def arm(near):
+        phase=(f.i/16+(.5 if near else 0))%1
+        lift=0 if f.idle else max(0,-sin(tau*phase))
+        reach=0 if f.idle else (1-4*phase if phase<.5 else -cos(tau*(phase-.5)))
+        x=(30 if near else 51)+round(5*reach)
+        h=48-round(6*lift)
+        elbow=(x-8 if near else x-2,y+5-round(3*lift))
+        shoulder=(27 if near else 37,y-6)
+        coat,lit=(b,c) if near else (a,b)
+        f.line(coat,10,shoulder,elbow,(x,h-2))
+        f.oval(*elbow,5,5,coat)
+        f.line(lit,3,(shoulder[0]-2,y-6),(elbow[0]-3,elbow[1]),(x-2,h-3))
+        f.oval(x,h,5,3,'603040')
+        f.oval(x+1,h-1,4,2,'aa5650' if near else '884044')
+        for u in (x,x+3):f.box(u,h,1,2,'603040')
+
+    arm(False)
+    f.legs(True,(21,),y+4,4,4,(a,b,c),a)
+    f.oval(26,y,14,13,a)
+    f.oval(26,y-4,13,11,b)
+    f.line(c,2,(15,y-9),(20,y-13),(26,y-14))
+    f.legs(False,(17,),y+4,4,4,(a,b,c),'663543')
+    arm(True)
     h=y-10+f.nod
-    f.oval(38,h,14,13,b)
-    f.oval(38,h-3,12,10,c)
-    f.oval(39,h,10,9,'713442')
-    f.oval(40,h+6,9,6,'dc895d')
-    f.oval(40,h+2,3,2,INK)
-    for x in (34,44):f.eye(x,h-3,True,CREAM)
-    f.line(a,1,(34,h+7),(39,h+9),(45,h+7))
+    x=38+(f.breathe if f.idle else 0)
+    f.oval(x,h,14,13,b)
+    f.oval(x,h-3,12,10,c)
+    f.poly(c,(x-6,h-11),(x-3,h-15),(x+1,h-12),(x+3,h-14),(x+5,h-10))
+    f.oval(x+1,h,11,9,'943d38')
+    for s in (-1,1):
+        u=x+1+s*5
+        f.oval(u,h-2,5,5,'d9795a')
+        f.oval(u,h-3,4,4,'ed996b')
+        f.eye(u,h-2)
+        f.box(u+s*2-1,h+1,3,2,'ff9a77')
+    f.oval(x+2,h+6,9,6,'a94b44')
+    f.oval(x+2,h+5,9,6,'f3a974')
+    f.oval(x+2,h+1,4,2,'da805b')
+    for u in (x,x+3):f.box(u,h+1,2,2,'602c38')
+    f.line('82343c',1,(x-3,h+6),(x-1,h+7),(x+5,h+7),(x+7,h+6))
 
 
 def okapi(f):
@@ -551,23 +572,36 @@ def tiger(f):
         x=24-j
         v=y+3-20*(j/20)**2+4*cos(f.t-j*.2)
         f.oval(x,v,2,2,INK if j%6<3 else c)
-    f.walk((22,41),y,9,5,5,(a,b,c),CREAM)
-    for j in range(5):
+    f.walk((22,41),y,9,5,4,(a,b,c),CREAM)
+    for j in range(4):
         x=18+j*5
-        f.poly(INK,(x,y-7),(x+3,y-8),(x+2,y+2+j%2*4))
+        f.poly('492638',(x,y-7),(x+3,y-8),(x+2,y+1+j%2*3))
+    # The muzzle turns towards the viewer as the cub comes to a stop.
+    turn=round(1+cos(f.t)) if f.idle else 2
+    m=46+turn
     h=y-9+f.nod
-    for x in (39,55):
-        f.oval(x,h-8,4,4,INK)
-        f.oval(x,h-8,2,2,'f9a384')
-    f.oval(47,h,12,11,b)
-    for x in (41,47,53):f.poly(INK,(x-2,h-9),(x+2,h-9),(x,h-4))
     for s in (-1,1):
-        x=47+s*5
-        f.eye(x,h-1,False,'ffe860')
-        f.oval(x-s*2,h+5,6,4,CREAM)
-        f.line(INK,2,(47+11*s,h+1),(47+8*s,h+2))
-    f.oval(47,h+3,3,2,INK)
-    f.line(a,1,(44,h+7),(47,h+6),(50,h+7))
+        x=46+9*s
+        v=h-9+(round(f.ear*.5) if s<0 else 0)
+        f.oval(x,v,5,5,'452438')
+        f.oval(x,v,3,3,'ffad89')
+    f.oval(46,h,13,12,b)
+    f.oval(46,h-1,13,10,c)
+    f.oval(m,h+5,10,6,CREAM)
+    for j in (-1,0,1):
+        x=m+4*j
+        f.poly('4f2a35',(x-1,h-10),(x+1,h-10),(x,h-6-abs(j)))
+    for s in (-1,1):
+        x=m+5*s
+        f.oval(x,h+3,6,5,CREAM)
+        f.oval(x,h-1,4,4,'ffdd85')
+        f.eye(x,h)
+        f.box(x+s*2-1,h+3,3,2,'ff9972')
+        for j in (0,4):
+            f.line('502537',2,(46+s*13,h-2+j),(46+s*10,h-1+j))
+    f.box(m-1,h+3,3,2,'873a40')
+    f.dot(m,h+5,'873a40')
+    f.line('873a40',1,(m-3,h+6),(m-2,h+7),(m,h+6),(m+2,h+7),(m+3,h+6))
 
 
 def atlasmoth(f):

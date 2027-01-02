@@ -234,44 +234,59 @@ def ostrich(f):
 
 def meerkat(f):
     a,b,c,d='7f393b','b95c32','dd9139','ffce75'
-    # The watchful stance extends the back and tucks both front paws in.
+    # Start and finish low. Gather the hind feet before raising the shoulders.
+    rise=(0,.06,.22,.46,.72,.92,1,1,1,1,1,.94,.75,.49,.23,.06)[f.i] if f.idle else 0
+    gather=min(1,rise*1.7)
     y=38+f.bob
-    t=12+round(6*sin(f.t))
-    f.line(b,4,(26,y+1),(19,y+5),(13,y+4),(6,t+20))
-    f.line(d,2,(21,y+2),(15,y+2),(6,t+18))
-    f.oval(6,t+18,2,3,'523246')
-    if f.idle:
-        x=32+f.breathe
-        h=16+f.nod
-        for dx in [-4,4]:
-            f.line(b,4,(31+dx,y),(29+dx,y+7),(31+dx,50))
-            f.box(29+dx,50,7,2,a)
-        f.oval(31,y-5,8,13,b)
-        f.oval(33,y-7,7,13,c)
-        f.oval(36,y-6,4,11,CREAM)
-        f.line(b,3,(30,y-12),(30,y-7),(36,y-4+f.nod))
-        f.oval(37,y-4+f.nod,2,2,a)
-    else:
-        x=43
-        h=30+f.nod+f.bob
-        f.legs(True,(24,39),y+1,4,3,(a,b,d))
-        f.oval(31,y,13,7,b)
-        f.oval(32,y-1,12,6,c)
-        f.line(d,2,(23,y-4),(29,y-7),(38,y-6))
-        for u in [24,28,32]:
-            f.line(b,1,(u,y-5),(u+2,y-2))
-        f.legs(False,(24,39),y+2,4,3,(a,c,d),a)
+    hip=24+round(6*gather)
+    chest=38-round(6*rise)
+    v=y-round(13*rise)
+    x=43-round(11*rise)
+    h=y-8-round(14*rise)+(f.nod if not f.idle else 0)
+    t=30+round(6*sin(f.t)+7*rise)
+    f.line(b,4,(hip,y+1),(19,y+5),(13,y+4),(6,t))
+    f.line(d,2,(hip,y),(19,y+3),(14,y+2),(6,t-2))
+    f.oval(6,t-2,2,3,'523246')
+    for back in (True,False):
+        if not back:
+            # The belly follows the spine as it pivots over the haunches.
+            for dx,dy,r,tone in ((0,0,7,b),(1,-1,6,c),(2+rise*2,4-rise*3,3,CREAM)):
+                for j in range(9):
+                    u=hip+(chest-hip)*j/8
+                    w=y+(v-y)*j/8
+                    f.oval(u+dx,w+dy,r,r,tone)
+            f.line(d,2,(hip-2,y-4),(hip+2,(v+y)/2-6),(chest+1,v-5))
+            for j in (0,1,2):
+                u=hip+j*4*(1-rise)-4*rise
+                w=y-5+(3-j*4)*rise
+                f.line(b,1,(u,w),(u+2+rise,w+3-2*rise))
+        if not f.idle:
+            f.legs(back,(hip,chest),y+2,4,3,(a,c,d),a)
+            continue
+        s=1 if back else -1
+        color=b if back else c
+        foot=hip-s*4
+        f.line(color,4,(hip+s*2,y),(foot-1,y+6),(foot,50))
+        f.box(foot-2,50,6,2,a)
+        paw=chest+s*3+round(6*rise)
+        floor=49-round((16+s)*rise)
+        f.line(a if back else b,3,(chest+s*3,v+1),(chest+s*3,v+6),(paw,floor))
+        if not back:
+            f.line(c,1,(chest-3,v+2),(chest-3,v+5),(paw,floor))
+        f.oval(paw,floor,2,2,'653041')
     f.oval(x,h,10,9,c)
     for u in [-9,8]:
         f.oval(x+u,h-4,3,4,b)
         f.oval(x+u,h-4,2,3,a)
     f.oval(x+1,h-1,10,8,d)
-    f.oval(x+2,h+4,8,5,CREAM)
-    for dx in [-3,6]:
-        f.oval(x+dx,h-1,4,4,'683342')
-        f.eye(x+dx+1,h-1,True)
-    f.box(x,h+2,5,2,INK)
-    f.line(b,1,(x+2,h+4),(x+2,h+5),(x,h+6))
+    m=x+2-round(rise)
+    f.oval(m,h+4,8,5,CREAM)
+    for s in (-1,1):
+        u=m+s*5
+        f.oval(u,h-1,4,4,'874340')
+        f.eye(u,h)
+    f.box(m-1,h+2,3,2,INK)
+    f.line(a,1,(m-2,h+5),(m,h+6),(m+2,h+5))
 
 
 def pangolin(f):
@@ -639,21 +654,32 @@ def wilddog(f):
     f.poly(a,(28,y-5),(34,y-9),(42,y-7),(39,y+6),(35,y+2),(30,y+1))
     f.oval(38,y-3,4,5,d)
     f.line(a,4,(17,y+7),(17,y+10))
-    f.oval(45,h,10,9,c)
-    for j in (1,0):
-        u=38+12*j-f.ear*(1-j)
-        f.oval(u,h-8,6,7,a)
-        f.oval(u,h-9,4,5,'ad5553')
-        f.oval(u,h-10,3,3,'fb9381')
-    f.poly(a,(38,h-6),(42,h-7),(50,h-2),(56,h+1),(52,h+8),(40,h+6))
-    f.line(d,2,(42,h-6),(47,h-4),(49,h-6))
-    f.oval(53,h+4,7,5,a)
-    f.oval(56,h+2,4,3,INK)
-    f.dot(57,h+1,'ab8794')
-    f.eye(46,h-1,True,'f8bd64')
-    f.line(CREAM,1,(50,h+5),(53,h+6),(58,h+5))
+    # The near ear swivels independently above the two-tone mask.
+    for s in (-1,1):
+        swivel=f.ear if s<0 else 0
+        u=45+s*9-swivel
+        w=h-10+round(swivel*.5)
+        f.oval(u,w,6,7,a)
+        f.oval(u,w,4,5,'a8544e')
+        f.oval(u,w-1,3,3,'ffa583')
+    f.oval(45,h,11,10,c)
+    f.oval(46,h-1,10,9,d)
+    f.oval(47,h+2,11,8,a)
+    f.poly(a,(38,h-6),(45,h-8),(49,h-4),(43,h+2))
+    f.poly('ffda7c',(46,h-9),(49,h-9),(48,h-5),(50,h+1),(47,h+2))
+    for x in (42,53):
+        f.oval(x,h-2,4,4,'925044')
+        f.box(x-1,h-6,4,2,'ffcd81')
+        f.eye(x,h-1)
+    f.oval(50,h+6,8,5,'70403f')
+    f.oval(51,h+6,7,5,CREAM)
     if f.idle:
-        f.oval(55,h+8+f.breathe,2,3,'ff8386')
+        f.oval(51,h+9+f.breathe,3,4,'a23a51')
+        f.oval(51,h+10+f.breathe,2,3,'ff858c')
+        f.box(51,h+8+f.breathe,1,3,'ce465a')
+    f.oval(51,h+4,3,2,INK)
+    f.box(50,h+3,3,1,'ae7882')
+    f.line(a,1,(45,h+6),(47,h+8),(51,h+7),(54,h+8),(57,h+6))
 
 
 if __name__ == '__main__':
