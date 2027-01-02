@@ -57,7 +57,7 @@ namespace MergeWildPet {
             for(int i=0;i<4;i++){
                 int n=i+1;
                 var b=new Button{Content=labels[i],Margin=new Thickness(2,0,0,0)};
-                b.Click+=(s,e)=>{prefs.Size=n;pet.Select(prefs.Pet);Save();Sync();};
+                b.Click+=(s,e)=>{prefs.Size=n;pet.ResizePet();Save();Sync();};
                 sizes.Children.Add(b);
             }
             var walk=UI<CheckBox>("Walk");var pin=UI<CheckBox>("Pin");
@@ -65,7 +65,7 @@ namespace MergeWildPet {
             walk.Click+=(s,e)=>{prefs.Roam=walk.IsChecked==true;pet.Wake();Save();Sync();};
             pin.Click+=(s,e)=>{pet.Topmost=prefs.Top=pin.IsChecked==true;Save();};
             Btn("Reset").Click+=(s,e)=>{pet.Recenter();Place();Sync();};
-            Btn("Nap").Click+=(s,e)=>{if(pet.Sleeping)pet.Wake();else pet.Nap();Sync();};
+            Btn("Nap").Click+=(s,e)=>{if(pet.Sleeping){pet.Wake();Sync();}else pet.Nap();};
             Btn("Feed").Content=Caption("snack","喂一口");
             Btn("Feed").Click+=(s,e)=>pet.Feed();
             Btn("Random").Content=Caption("star","换一只");
@@ -151,7 +151,7 @@ namespace MergeWildPet {
             Save();Sync();
         }
         void UpdatePortrait(){
-            UI<Image>("Portrait").Source=pet.Sleeping?pet.Animal.SleepFrame(tick/28.8%1):pet.Animal.Frame(tick%16);
+            UI<Image>("Portrait").Source=pet.Sleeping?pet.CurrentFrame:pet.Animal.Frame(tick%16);
         }
         static ImageBrush Scene(string biome){
             var group=new DrawingGroup();

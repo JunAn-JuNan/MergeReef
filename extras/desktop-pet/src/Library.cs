@@ -5,6 +5,7 @@ using System.Reflection;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
 namespace MergeWildPet {
@@ -13,6 +14,9 @@ namespace MergeWildPet {
         internal int Anchor;
         internal double Stride, Cycle;
         internal bool Floats { get { return Anchor == 28; } }
+        internal bool NapDrift { get { return Id=="dolphin" || Id=="sailfish" || Id=="orion" ||
+            Id=="narwhal" || Id=="beluga" || Id=="mint"; } }
+        internal int NapAnchor { get { return Id=="egret" || Id=="flamingo" ? 43 : Anchor; } }
         internal readonly string NapSheet;
         internal Animal(string line) {
             string[] f = line.Split('\t');
@@ -20,16 +24,24 @@ namespace MergeWildPet {
             Anchor=int.Parse(f[5]);
             Stride=double.Parse(f[6], CultureInfo.InvariantCulture);
             Cycle=double.Parse(f[7], CultureInfo.InvariantCulture);
-            if(Id=="fennec")NapSheet="nap";
-            else if(Assembly.GetExecutingAssembly().GetManifestResourceInfo("sleep/"+Id+".png")!=null)
-                NapSheet="sleep/"+Id;
+            NapSheet=Id=="fennec"?"nap":"sleep/"+Id;
         }
         private readonly BitmapSource[] frames = new BitmapSource[32];
-        private BitmapSource[] nap;
-        internal BitmapSource SleepFrame(double phase) {
-            if(NapSheet==null)return Frame(16+(int)(phase*16)%16);
-            if(nap==null)nap=new BitmapSource[8];
-            int n=(int)(phase*8)%8;
+        private readonly BitmapSource[] nap = new BitmapSource[8];
+        // Use the whole loop so a breathing back doesn't make the badge jump.
+        private int napTop=-1;
+        internal int NapTop {
+            get {
+                if(napTop<0){
+                    var image=new FormatConvertedBitmap(Library.Pic(NapSheet),PixelFormats.Pbgra32,null,0);
+                    var pixels=new int[image.PixelWidth*image.PixelHeight];
+                    image.CopyPixels(pixels,image.PixelWidth*4,0);
+                    napTop=Array.FindIndex(pixels,p=>p!=0)/image.PixelWidth;
+                }
+                return napTop;
+            }
+        }
+        internal BitmapSource SleepFrame(int n) {
             if(nap[n]==null){
                 var cut=new CroppedBitmap(Library.Pic(NapSheet),new Int32Rect(n*64,0,64,56));
                 cut.Freeze();
