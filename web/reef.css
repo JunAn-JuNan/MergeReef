@@ -144,10 +144,20 @@ html:lang(en) .gallery{grid-template-columns:repeat(auto-fill,minmax(min(100%,10
 .gallery .tile:has(img) .pixel{visibility:hidden}
 .gallery button{scroll-margin-block:80px}
 .gallery button.special:before{content:"";position:absolute;left:4px;top:4px;width:9px;height:9px;background:#e9862f;clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%)}
-.animalFilter{display:flex;align-items:center;gap:8px;margin:12px 0}
+.gallery.sleeping .tile{background-size:800% 100%;image-rendering:pixelated}
+.gallery.sleeping .tile>*{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .gallery.sleeping .tile{animation:napFrames 2.88s steps(8,jump-none) infinite}
+}
+@keyframes napFrames{to{background-position:100% 0}}
+.animalFilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
 .animalFilter .field{flex:1;min-width:0}
-#oneAnimal{min-height:40px;padding-inline:11px}
-#oneAnimal[aria-pressed=true]{border-color:var(--sea);background:var(--mint);color:#08534a}
+.animalFilter button{min-height:40px;padding-inline:11px}
+.animalFilter button[aria-pressed=true]{border-color:var(--sea);background:var(--mint);color:#08534a}
+@media(max-width:500px){
+ .animalFilter .field{flex-basis:100%}
+ .animalFilter button{flex:1}
+}
 .animalActions{position:sticky;bottom:0;z-index:1;background:var(--panel);padding:12px 0 14px;border-top:1px solid #ceddd4}
 @media(max-width:380px){
  .animalActions{gap:5px}

@@ -5,6 +5,88 @@ from playwright.sync_api import sync_playwright
 SITE = Path('out/site/index.html').resolve().as_uri()
 
 
+def check_sleep(page):
+    page.click('#animals')
+    chosen = page.locator('.gallery [aria-pressed=true]')
+    before = chosen.count()
+    page.click('#sleepPoses')
+    tile = page.locator('.gallery .tile').first
+    assert tile.evaluate("t=>getComputedStyle(t).backgroundImage.includes('data:image/png')")
+    assert tile.evaluate('t=>t.getAnimations().length') == 0
+    page.emulate_media(reduced_motion='no-preference')
+    assert tile.evaluate('t=>t.getAnimations()[0].effect.getTiming().duration') == 2880
+    page.emulate_media(reduced_motion='reduce')
+    page.click('#sleepPoses')
+    assert tile.evaluate("t=>getComputedStyle(t).backgroundImage==='none'")
+    assert chosen.count() == before
+    assert page.evaluate('dialogBody.scrollWidth<=dialogBody.clientWidth')
+    page.click('#close')
+
+    # Use real scene updates, the actual PNGs and the Canvas painter. A clock
+    # alone would still pass if a sprite read outside its sheet or disappeared.
+    results = page.evaluate("""async () => {
+      const people=tank.people.slice(0,1), s=tank.scene, pen=tank.ctx;
+      const {width:w,height:h}=s;
+      tank.navigating=false;
+      const draw=pen.drawImage.bind(pen);
+      const tiles=document.createElement('canvas');
+      tiles.width=64;tiles.height=56;
+      const tile=tiles.getContext('2d',{willReadFrequently:true});
+      let count=0;
+      for(const theme of ReefHabitats.THEMES){
+        for(const item of ReefHabitats.pool(ReefAssets.animals,theme)){
+          const {id}=item;
+          tank.update({theme,people,items:[item],repo:tank.repo,seed:0,assign:{}});
+          const sheet=ReefTank.atlas(item,null,true);
+          await sheet.decode();
+          if(item.gait)await ReefTank.atlas(item).decode();
+          const f=s.fish[0];
+          f.napAt=.35;
+          const frames=new Set(), distinct=new Set();
+          for(let i=0;i<220 && frames.size<8;i++){
+            tank.engine.tick(s,.04);
+            if(f.nap==null)continue;
+            const source=Math.floor(f.nap/.36)%8*64;
+            if(frames.has(source))continue;
+            pen.clearRect(0,0,w,h);
+            pen.drawImage=(img,...args)=>{
+              if(img===sheet && args[0]===source){
+                frames.add(source);
+                tile.clearRect(0,0,64,56);
+                tile.drawImage(img,source,0,64,56,0,0,64,56);
+                if(!tile.getImageData(0,0,64,56).data.some((v,j)=>j%4===3 && v))
+                  throw Error(id+' empty sleep frame '+source);
+                distinct.add(tiles.toDataURL());
+              }
+              draw(img,...args);
+            };
+            tank.actor(f,false);
+            pen.drawImage=draw;
+            if(!frames.has(source))throw Error(id+' missed sleep frame '+source);
+            const pixels=pen.getImageData(f.x-20,f.y-20,40,40).data;
+            if(!pixels.some((v,j)=>j%4===3 && v))throw Error(id+' invisible at hit target');
+          }
+          if(frames.size!==8 || distinct.size<4)throw Error(id+' incomplete sleep cycle');
+          if(item.gait){
+            const url=ReefAssets.naps[id];
+            delete ReefAssets.naps[id];
+            pen.clearRect(0,0,w,h);
+            tank.actor(f,false);
+            ReefAssets.naps[id]=url;
+            if(!pen.getImageData(f.x-18,f.y-18,36,30).data.some((v,j)=>j%4===3 && v))
+              throw Error(id+' invisible idle fallback');
+          }
+          tank.pointAt(f);
+          tank.engine.tick(s,.04);
+          if(f.nap!=null)throw Error(id+' did not wake');
+          count++;
+        }
+      }
+      return count;
+    }""")
+    assert results == 122, results
+
+
 def check(browser, width):
     page = browser.new_page(viewport=dict(width=width,height=900),locale='zh-CN',reduced_motion='reduce')
     errors = []
@@ -80,8 +162,9 @@ def check(browser, width):
           }
           return false;
         }"""),animal
+    check_sleep(page)
     assert not errors,errors
-    print(width,'static records, encounters, PR stacking and sleeping poses OK')
+    print(width,'static records, encounters, PR stacking, sleep preview and 122 sleeping poses OK')
     page.close()
 
 
