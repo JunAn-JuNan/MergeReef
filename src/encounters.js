@@ -20,13 +20,15 @@
     s.nextMeet=s.time+4.5;
   }
   function meet(s) {
-    const group=s.fish.filter(f=>!f.hidden && f!==s.held && !f.visit && !f.interest &&
+    const group=s.fish.filter(f=>!f.hidden && f.nap==null && f!==s.held && !f.visit && !f.interest &&
       !f.person.star && !(s.time-f.ateAt<2));
     let best=1.92;
     for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++) {
       let a=group[i],b=group[j];
       if(a.x>b.x)[a,b]=[b,a];
       const r=radius(a)+radius(b);
+      // Do not turn every oncoming pass into a forced stop and greeting.
+      if(a.flip===1 && b.flip===-1 && !a.idle && !b.idle)continue;
       if(band(a)!==band(b) || b.x-a.x<r*.85 || Math.abs(a.y-b.y)>r*.63)continue;
       const distance=Math.hypot(b.x-a.x,b.y-a.y)/r;
       if(distance>=best)continue;

@@ -76,33 +76,7 @@
 <g transform="translate(885 315)"><circle class="bubble" style="animation-delay:-3.14s;animation-duration:10s" r="4" fill="none" opacity=".45" stroke="#b1ffff" stroke-width="1.5"/></g>
 <g transform="translate(259 227)"><circle class="bubble" style="animation-delay:-6.87s;animation-duration:11s" r="5" fill="none" opacity=".45" stroke="#b1ffff" stroke-width="1.5"/></g>
 <g transform="translate(498 280)"><circle class="bubble" style="animation-delay:-2.60s;animation-duration:7s" r="2" fill="none" opacity=".45" stroke="#b1ffff" stroke-width="1.5"/></g>
-<g id="r0" class="resident" aria-label="@soda · PR #128 #106"><title>@soda · PR #128 #106</title><g transform="translate(173 125)">
-        <g class="track" style="animation:swim0 10s linear -4.6s infinite">
-          <g class="bob track" style="animation-delay:-0s"><g class="track" style="animation:depth 10s linear -4.6s infinite">
-            <g class="flip" style="animation-duration:10s;animation-delay:-4.6s"><g style="animation:scuttle 2.4s ease-in-out 0s infinite">
-              <use xlink:href="#s-bubble" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
-            </g></g>
-          </g></g>
-        </g>
-      </g></g>
-<g id="r2" class="resident" aria-label="@finn · PR #126 #116 #114 +2"><title>@finn · PR #126 #116 #114 +2</title><g transform="translate(583 125)">
-        <g class="track" style="animation:swim2 11s linear -0.22s infinite">
-          <g class="bob track" style="animation-delay:-2s"><g class="track" style="animation:depth 11s linear -0.22s infinite">
-            <g class="flip" style="animation-duration:11s;animation-delay:-0.22s"><g style="animation:dart 1.8s ease-in-out -0.66s infinite">
-              <use xlink:href="#s-mandarin" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
-            </g></g>
-          </g></g>
-        </g>
-      </g></g>
-<g id="r3" class="resident" aria-label="@yuki · PR #125 #95"><title>@yuki · PR #125 #95</title><g transform="translate(788 125)">
-        <g class="track" style="animation:swim3 10s linear -8.4s infinite">
-          <g class="bob track" style="animation-delay:-3s"><g class="track" style="animation:depth 10s linear -8.4s infinite">
-            <g class="flip" style="animation-duration:10s;animation-delay:-8.4s"><g style="animation:dart 1.8s ease-in-out -0.99s infinite">
-              <use xlink:href="#s-blueberry" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
-            </g></g>
-          </g></g>
-        </g>
-      </g></g>
+
 <image class="near" width="970" x="-5" height="408" preserveAspectRatio="none" style="image-rendering:pixelated" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAADMCAMAAACcE4BeAAAAvVBMVEUAAAAmWJQcPHQVMW4SWIYHh5IHU20xiqzGM1V4JFAGK1ANGUkRI1jZPGXCUaFRxL8Zj68IEzVzHFtrPq4b07X/blCnNoeqa/o0FVFXFl//eV943+J6LGsVlHX/j8D/Z6Xztv//z5Ge8b8UWW3/2nURES7/yJr/4rcIKUp4J3qCOkBSyGb3i7PpkDyzOVT/wEr/5fP/nrqvVpXM9HdXJGPDhePSeEz/eWH/////5r//+63/1Fz/96D/45r/tVKIvgF4AAAAP3RSTlMA//////////////////////////////////////////////////////////////////////////////////9IbBfBAAAbQ0lEQVR42u2dDWPaxrKGBZKQQeBIGDt8GGIDCeTYTVo7aZukt///Z915Z3ZXqy/snKY34DvTWEgghKRH7+zs7EgNAjU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NTU1NbWXbms9BS/aJgr4RVu8jvUkvGS+EwX8svnGyveF81XAL5ivAv5/wFcBK1+102x/1T8HLysT5a046Kl8Twdw3PveFQeDifJ9mYRlzcFkMNDzdjqAexbcM1ccDHrK94Ss12smvG5Yk8VOfBXwyREOnjNMxCuqgE+U8KDCN25ZUQV8ooR9bNQLWrevqEPAJ0q4nKUKWhJYsY7xn6QNYifhA6MIgzZtqx09YNe2Hsoy4yMFfLqEn+I70BH+4HRz0kbCVf+8jlLfQSvg081YMuHaKFEpB618T51wg3tGDppVrDno089JTwYtH6Sag34ZOekGjUb4IPXCbLWXRTiKJJUpH2kn6eQJ83wWIqB2gCUHzZXuep5eRE4agOMJ802j1H6gfF9OTjoLqdNLr4Q3CtECx4NY85Qnb1lmc9JZzIBBlwH3Blro/iIIlzKWDjDeVb4voX42CyVaNnIFXAZc4/uoZ+x4bdEIeOFJ2Na1p2tpg00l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"/>
 <g transform="translate(367.5 350)"><title>PR #122</title>
         <ellipse cx="0" cy="17" rx="18" ry="4" fill="#091739" opacity=".74"/>
@@ -135,24 +109,6 @@
           <g transform="scale(2.5) translate(-6 -6)" shape-rendering="crispEdges"><path fill="#191846" d="M4 0h1v1h-1ZM5 0h1v1h-1ZM6 0h1v1h-1ZM7 0h1v1h-1ZM2 1h1v1h-1ZM3 1h1v1h-1ZM8 1h1v1h-1ZM9 1h1v1h-1ZM1 2h1v1h-1ZM10 2h1v1h-1ZM0 3h1v1h-1ZM11 3h1v1h-1ZM0 4h1v1h-1ZM11 4h1v1h-1ZM0 5h1v1h-1ZM11 5h1v1h-1ZM0 6h1v1h-1ZM11 6h1v1h-1ZM1 7h1v1h-1ZM10 7h1v1h-1ZM2 8h1v1h-1ZM9 8h1v1h-1ZM1 9h1v1h-1ZM4 9h1v1h-1ZM5 9h1v1h-1ZM6 9h1v1h-1ZM7 9h1v1h-1ZM10 9h1v1h-1ZM2 10h1v1h-1ZM9 10h1v1h-1ZM3 11h1v1h-1ZM4 11h1v1h-1ZM5 11h1v1h-1ZM6 11h1v1h-1ZM7 11h1v1h-1ZM8 11h1v1h-1Z"/><path fill="#68d5ff" d="M4 1h1v1h-1ZM5 1h1v1h-1ZM6 1h1v1h-1ZM2 2h1v1h-1ZM9 2h1v1h-1ZM1 3h1v1h-1ZM10 3h1v1h-1ZM1 4h1v1h-1ZM9 4h1v1h-1ZM1 5h1v1h-1ZM7 5h1v1h-1ZM8 5h1v1h-1ZM9 5h1v1h-1ZM1 6h1v1h-1ZM5 6h1v1h-1ZM6 6h1v1h-1ZM7 6h1v1h-1ZM8 6h1v1h-1ZM2 7h1v1h-1ZM4 7h1v1h-1ZM5 7h1v1h-1ZM6 7h1v1h-1ZM3 9h1v1h-1ZM8 9h1v1h-1Z"/><path fill="#fefefa" d="M7 1h1v1h-1ZM3 2h1v1h-1ZM4 2h1v1h-1ZM5 2h1v1h-1ZM6 2h1v1h-1ZM7 2h1v1h-1ZM8 2h1v1h-1ZM2 3h1v1h-1ZM3 3h1v1h-1ZM4 3h1v1h-1ZM5 3h1v1h-1ZM6 3h1v1h-1ZM7 3h1v1h-1ZM8 3h1v1h-1ZM2 4h1v1h-1ZM3 4h1v1h-1ZM4 4h1v1h-1ZM5 4h1v1h-1ZM6 4h1v1h-1ZM7 4h1v1h-1ZM8 4h1v1h-1ZM2 5h1v1h-1ZM3 5h1v1h-1ZM4 5h1v1h-1ZM5 5h1v1h-1ZM6 5h1v1h-1ZM3 6h1v1h-1ZM4 6h1v1h-1Z"/><path fill="#a98dfb" d="M9 3h1v1h-1ZM10 4h1v1h-1ZM10 5h1v1h-1ZM2 6h1v1h-1ZM10 6h1v1h-1ZM3 7h1v1h-1ZM7 7h1v1h-1ZM8 7h1v1h-1ZM3 8h1v1h-1ZM4 8h1v1h-1ZM5 8h1v1h-1ZM6 8h1v1h-1ZM5 10h1v1h-1ZM6 10h1v1h-1Z"/><path fill="#674db3" d="M9 6h1v1h-1ZM9 7h1v1h-1ZM7 8h1v1h-1ZM8 8h1v1h-1ZM2 9h1v1h-1ZM9 9h1v1h-1ZM3 10h1v1h-1ZM4 10h1v1h-1ZM7 10h1v1h-1ZM8 10h1v1h-1Z"/></g>
           <path class="glint" fill="#feffcd" d="M12 -23h2v4h3v2h-3v4h-2v-4h-3v-2h3Z"/>
         </g></g>
-<g id="r1" class="resident" aria-label="@kiwi · PR #127 #107 #105"><title>@kiwi · PR #127 #107 #105</title><g transform="translate(378 125)">
-        <g class="track" style="animation:swim1 10s linear -6.2s infinite">
-          <g class="bob track" style="animation-delay:-1s"><g class="track" style="animation:depth 10s linear -6.2s infinite">
-            <g class="flip" style="animation-duration:10s;animation-delay:-6.2s"><g style="animation:glide 3.5s ease-in-out -0.33s infinite">
-              <use xlink:href="#s-idol" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
-            </g></g>
-          </g></g>
-        </g>
-      </g></g>
-<g id="r4" class="resident" aria-label="@cosmo · PR #124 #108 #104 +1"><title>@cosmo · PR #124 #108 #104 +1</title><g transform="translate(207 267)">
-        <g class="track" style="animation:swim4 12s linear -9.12s infinite">
-          <g class="bob track" style="animation-delay:-0s"><g class="track" style="animation:depth 12s linear -9.12s infinite">
-            <g class="flip" style="animation-duration:12s;animation-delay:-9.12s"><g style="animation:glide 3.5s ease-in-out -1.32s infinite">
-              <use xlink:href="#s-dolphin" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
-            </g></g>
-          </g></g>
-        </g>
-      </g></g>
 <g id="r5" class="resident" aria-label="@nami · PR #122 #113 #111 +2"><title>@nami · PR #122 #113 #111 +2</title><g transform="translate(480 267)">
         <g class="track" style="animation:swim5 10s linear -0.6s infinite">
           <g class="bob track" style="animation-delay:-1s"><g class="track" style="animation:depth 10s linear -0.6s infinite">
@@ -167,6 +123,51 @@
           <g class="bob track" style="animation-delay:-2s"><g class="track" style="animation:depth 12s linear -5.88s infinite">
             <g class="flip" style="animation-duration:12s;animation-delay:-5.88s"><g style="animation:dart 1.8s ease-in-out -1.98s infinite">
               <use xlink:href="#s-tangerine" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
+            </g></g>
+          </g></g>
+        </g>
+      </g></g>
+<g id="r4" class="resident" aria-label="@cosmo · PR #124 #108 #104 +1"><title>@cosmo · PR #124 #108 #104 +1</title><g transform="translate(207 267)">
+        <g class="track" style="animation:swim4 12s linear -9.12s infinite">
+          <g class="bob track" style="animation-delay:-0s"><g class="track" style="animation:depth 12s linear -9.12s infinite">
+            <g class="flip" style="animation-duration:12s;animation-delay:-9.12s"><g style="animation:glide 3.5s ease-in-out -1.32s infinite">
+              <use xlink:href="#s-dolphin" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
+            </g></g>
+          </g></g>
+        </g>
+      </g></g>
+<g id="r3" class="resident" aria-label="@yuki · PR #125 #95"><title>@yuki · PR #125 #95</title><g transform="translate(788 125)">
+        <g class="track" style="animation:swim3 10s linear -8.4s infinite">
+          <g class="bob track" style="animation-delay:-3s"><g class="track" style="animation:depth 10s linear -8.4s infinite">
+            <g class="flip" style="animation-duration:10s;animation-delay:-8.4s"><g style="animation:dart 1.8s ease-in-out -0.99s infinite">
+              <use xlink:href="#s-blueberry" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
+            </g></g>
+          </g></g>
+        </g>
+      </g></g>
+<g id="r2" class="resident" aria-label="@finn · PR #126 #116 #114 +2"><title>@finn · PR #126 #116 #114 +2</title><g transform="translate(583 125)">
+        <g class="track" style="animation:swim2 11s linear -0.22s infinite">
+          <g class="bob track" style="animation-delay:-2s"><g class="track" style="animation:depth 11s linear -0.22s infinite">
+            <g class="flip" style="animation-duration:11s;animation-delay:-0.22s"><g style="animation:dart 1.8s ease-in-out -0.66s infinite">
+              <use xlink:href="#s-mandarin" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
+            </g></g>
+          </g></g>
+        </g>
+      </g></g>
+<g id="r1" class="resident" aria-label="@kiwi · PR #127 #107 #105"><title>@kiwi · PR #127 #107 #105</title><g transform="translate(378 125)">
+        <g class="track" style="animation:swim1 10s linear -6.2s infinite">
+          <g class="bob track" style="animation-delay:-1s"><g class="track" style="animation:depth 10s linear -6.2s infinite">
+            <g class="flip" style="animation-duration:10s;animation-delay:-6.2s"><g style="animation:glide 3.5s ease-in-out -0.33s infinite">
+              <use xlink:href="#s-idol" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
+            </g></g>
+          </g></g>
+        </g>
+      </g></g>
+<g id="r0" class="resident" aria-label="@soda · PR #128 #106"><title>@soda · PR #128 #106</title><g transform="translate(173 125)">
+        <g class="track" style="animation:swim0 10s linear -4.6s infinite">
+          <g class="bob track" style="animation-delay:-0s"><g class="track" style="animation:depth 10s linear -4.6s infinite">
+            <g class="flip" style="animation-duration:10s;animation-delay:-4.6s"><g style="animation:scuttle 2.4s ease-in-out 0s infinite">
+              <use xlink:href="#s-bubble" transform="scale(3.8) translate(-10 -7)" shape-rendering="crispEdges"/>
             </g></g>
           </g></g>
         </g>

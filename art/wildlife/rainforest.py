@@ -1,5 +1,5 @@
 """A canopy of wings, a red-eyed tree frog and a spotted jaguar."""
-from math import sin, cos
+from math import sin, cos, tau
 from studio import INK, CREAM, render
 
 
@@ -351,29 +351,91 @@ def flyingfox(f):
 
 
 def redpanda(f):
-    a,b,c='52273c','c63823','fc732a'
-    y=34+f.bob
-    # The fluffy ringed brush swings separately from the short stride.
-    for i in range(17):
-        x=24-i
-        v=y+4-18*(i/16)**2+5*sin(f.t-i*.15)
-        f.oval(x,v,5,5,'ffd274' if i//3%2 else b)
-    f.walk((24,39),y,9,4,5,(a,a,b))
-    f.oval(31,y-3,12,6,c)
-    h=y-10+f.nod
-    for x in (35,53):
-        f.oval(x,h-8+f.ear,5,6,CREAM)
-        f.oval(x,h-7+f.ear,3,4,a)
-    f.oval(44,h,13,11,b)
-    f.oval(44,h-2,12,9,c)
+    dark,coat,rust,ginger,gold='382239','623044','bd3c24','f6702d','ffad53'
+    y=35+f.bob
+    nibble=max(0,-cos(f.t)) if f.idle else 0
+    # A flexible brush. The sway reaches the last ring after the hips turn.
+    brush=[]
+    for i in range(28):
+        t=i/27
+        x=24-15*sin(t*1.65)+1.6*t*sin(f.t-2*t)
+        v=y+2+4*sin(t*3.7)-13*t*t+4*t*sin(f.t-2.3*t)
+        r=4+round(2*sin(t*3))
+        brush.append((x,v,r,i//5%2))
+    for x,v,r,light in brush:
+        f.oval(x,v,r,r,rust)
+    for x,v,r,light in brush:
+        f.oval(x,v-1,r-1,r-1,'ffcc72' if light else 'df5428')
+    for x,v,r,light in brush[-4:]:
+        f.oval(x-1,v-1,r-2,r-2,'ffdf8d')
+
+    # The dark socks plant for half a cycle, travelling exactly eight pixels.
+    def leg(x,phase,far):
+        phase=(f.i/16+phase)%1
+        lift=max(0,-sin(phase*tau))
+        swing=1-4*phase if phase<.5 else cos(phase*tau)
+        dx,up=((-3 if far else 2),0) if f.idle else (round(4*swing),round(4*lift))
+        foot=x+dx
+        knee=(x+foot)/2+(1 if x>30 else -1)*(1+up*.6)
+        fur=dark if far else coat
+        f.line(fur,6,(x,y+4),(knee,44-up*.5),(foot,49-up))
+        f.oval(x,y+5,4,5,fur)
+        f.oval(foot+1,49-up,3,2,INK)
+        if not far:
+            f.line(dark,2,(knee-1,44-up*.5),(foot-1,49-up))
+            f.box(foot+1,49-up,2,1,'92505a')
+
+    leg(24,.5,True)
+    leg(40,.8,True)
+    f.oval(31,y,15,9,dark)
+    f.oval(29,y-2,13,9,rust)
+    f.oval(29,y-4,12,7,ginger)
+    f.line(gold,2,(19,y-8),(24,y-10),(31,y-10))
+    leg(24,0,False)
+    if not f.idle:
+        leg(40,.3,False)
+
+    # The far ear follows the head. Only the near ear flicks outwards.
+    x=44+round(nibble)
+    h=y-9+round(nibble if f.idle else sin(f.t-.45))
     for s in (-1,1):
-        x=44+s*6
-        f.poly(CREAM,(x,h-3),(x+6*s,h-6),(x+5*s,h+5),(x+1*s,h+8))
-        f.oval(x,h-5,3,2,CREAM)
-        f.eye(x,h)
-    f.oval(44,h+5,6,4,CREAM)
-    f.oval(44,h+3,2,1,INK)
-    f.line(a,1,(41,h+6),(44,h+7),(47,h+6))
+        u=x+10*s
+        flick=2 if s<0 and f.idle and f.i in (3,4) else 0
+        tip=u+3*s-flick
+        v=h-14+flick
+        f.poly(CREAM,(u-5*s,h-9),(tip-3*s,v),(tip,v),(u+5*s,h-10),
+               (u+4*s,h-3),(u,h))
+        f.poly(coat,(u-2*s,h-8),(tip-s,v+3),(u+3*s,h-6),(u,h-4))
+        f.line('ed8370',2,(u,h-8),(u+s,h-6))
+    f.oval(x,h,14,12,rust)
+    f.oval(x,h-2,13,10,ginger)
+    f.line(gold,1,(x-6,h-10),(x-3,h-11),(x+3,h-11))
+    for s in (-1,1):
+        u=x+1+6*s
+        f.poly(CREAM,(u,h-1),(x+12*s,h-5),(x+15*s,h+2),(x+13*s,h+2),
+               (x+14*s,h+5),(x+8*s,h+9),(x+4*s,h+9))
+        f.line(rust,2,(u,h-1),(u+s,h+3),(u+3*s,h+6))
+        f.oval(u-s,h-6,2,1,CREAM)
+        f.box(u+4*s-1,h+3,3,2,'ff947a')
+        if nibble>.8:
+            f.line(INK,2,(u-2,h+1),(u,h-1),(u+2,h+1))
+        else:
+            f.eye(u,h)
+    u=x+2
+    f.oval(u,h+6,7,5,CREAM)
+    f.oval(u,h+3,2,1,INK)
+    f.dot(u-1,h+2,'9f6d65')
+    f.line(coat,1,(u-3,h+6),(u-2,h+7),(u,h+6),(u+2,h+7),(u+3,h+6))
+    if f.idle:
+        # Bend the wrist and bring a bamboo sprig up to the muzzle.
+        px,py=44+round(3*nibble),46-round(6*nibble)
+        f.line(coat,6,(35,y+3),(36,44),(px-2,py))
+        f.line('458344',2,(px-2,py+2),(px+6,py-6))
+        f.poly('3f9942',(px+2,py-2),(px+5,py-7),(px+13,py-9),(px+9,py-3))
+        f.line('caf25d',2,(px+3,py-3),(px+10,py-7))
+        f.poly('99d544',(px+1,py-2),(px,py-7),(px+3,py-9),(px+4,py-4))
+        f.oval(px,py,4,3,dark)
+        f.line('ac6165',1,(px-2,py-2),(px,py-2))
 
 
 def hornbill(f):
@@ -530,27 +592,82 @@ def atlasmoth(f):
 
 
 def lemur(f):
-    lift=round(8*f.hop)
-    y=36-lift
-    for i in range(28):
-        t=i/27
-        x=27-17*sin(t*2.7)+round(3*t*sin(f.t-2*t))
-        v=y+6-(34-lift*.6)*t
+    dark,shade,fur,silver='40314d','695b77','93849b','c9b7bb'
+    # Anticipate the hop and absorb the landing while the trail is stationary.
+    q=f.hop
+    crouch=0 if f.idle else (1,3,1,0,0,0,0,0,0,0,2,3,2,1,0,0)[f.i]
+    lean=round(2*sin(f.t)) if f.idle else round(2*q)
+    lift=round(10*q)
+    y=34-lift+crouch+(f.breathe if f.idle else 0)
+    # The striped tail unfurls behind the hips in flight, then curls back up.
+    curl=2.12 if f.idle else 2.45-.85*q
+    for i in range(36):
+        t=i/35
+        x=28-17*sin(t*curl)-3*q*t+round(3*t*sin(f.t-2*t))
+        v=y+5-(31-12*q)*t+3*t*sin(f.t-2*t)
         f.oval(x,v,3,3,INK if i//4%2==0 else CREAM)
-    f.oval(32,y,10,11,'817287')
-    f.oval(36,y,7,11,CREAM)
-    for j in range(2):
-        x=25+6*j-7*f.hop
-        f.line('575068',5,(31,y),(x,y+8),(x+4,49-lift))
-        f.box(x+3,49-lift,7,3,INK)
-    f.line('817287',4,(35,y-3),(41,y+3),(46,y-2+f.breathe))
-    h=y-13+f.nod
-    for x in (31,49):f.oval(x,h-5,4,6,'a18e92')
-    f.oval(40,h,11,10,CREAM)
-    for x in (35,45):
-        f.oval(x,h,5,5,INK)
-        f.eye(x,h,True,'ffad22')
-    f.oval(40,h+5,3,2,INK)
+
+    # Push off with the hind feet, then swing both feet under for landing.
+    reach=0 if f.idle else (0,0,-3,-8,-9,-8,-4,1,5,4,1,0,0,0,0,0)[f.i]
+    def hind(x,near):
+        foot=x+4+reach+round((-4 if near else 2)*q)
+        floor=51-lift-(0 if near else round(3*q))
+        knee=x+6+round(reach*.55)
+        color=shade if near else dark
+        f.line(color,5,(x-1,y+4),(knee,y+8),(foot-3,floor-3))
+        f.oval(knee,y+8,3,3,color)
+        f.oval(foot,floor-2,5,2,INK)
+        if near:
+            f.line(fur,2,(x,y+3),(knee,y+7))
+            f.box(foot+1,floor-3,3,1,shade)
+
+    hind(35,False)
+    f.oval(31,y,10,11,shade)
+    f.oval(32,y-2,10,10,fur)
+    f.oval(36,y+1,7,10,CREAM)
+    hind(25,True)
+    # Reach forward with the far hand and use the near arm for balance.
+    def arm(x,u,v,color):
+        f.line(color,4,(x,y-3),((x+u)/2,y+5-round(q*4)),(u,v))
+        f.oval(u,v,3,2,dark)
+        f.box(u+1,v-1,2,1,silver)
+    arm(40,46+round(11*q),y+4-round(7*q),shade)
+    h=y-10
+    x=40+lean
+    for s in (-1,1):
+        u=x+11*s
+        f.oval(u,h-5,5,6,silver)
+        f.oval(u,h-5,4,5,CREAM)
+        f.oval(u,h-5,3,3,'dd8c86')
+    f.oval(x,h,13,11,silver)
+    f.oval(x+1,h+1,13,10,CREAM)
+    f.poly(fur,(x-5,h-9),(x-2,h-12),(x,h-10),(x+4,h-11),(x+6,h-9),(x+1,h-4))
+    for s in (-1,1):
+        u=x+1+6*s
+        f.oval(u,h-1,6,5,dark)
+        f.box(u+2*s-1,h+5,3,1,'fb957f')
+        if f.blink:
+            f.line(CREAM,1,(u-2,h),(u-1,h-1),(u+1,h-1),(u+2,h))
+        else:
+            f.oval(u,h-1,3,4,'ec9035')
+            f.oval(u,h,3,3,'ffcf60')
+            f.oval(u,h-1,2,3,INK)
+            f.box(u-1,h-3,2,2,'ffffff')
+            f.dot(u+1,h,'ffd575')
+    f.oval(x+2,h+4,2,1,INK)
+    f.line(dark,1,(x,h+7),(x+2,h+8),(x+5,h+6))
+    if f.idle:
+        # A quick scratch just behind the near ear.
+        scratch=(0,0,0,.10,.33,.59,.86,1,1,1,.9,.74,.45,.19,0,0)[f.i]
+        u=40-round(15*scratch)
+        v=y+8-round(19*scratch)
+        if f.i in (7,9):
+            v-=4
+        f.line(fur,5,(31,y-1),(31-round(6*scratch),y+5-round(7*scratch)),(u,v))
+        f.oval(u,v,3,3,dark)
+        f.line(silver,1,(u-1,v-2),(u+1,v-2))
+    else:
+        arm(32,40+round(8*q),y+8-round(1.5*q),fur)
 
 
 def cassowary(f):

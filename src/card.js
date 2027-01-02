@@ -275,6 +275,7 @@
     });
     // Lower or solo swimmers can cross the dense coral at the sides.
     const near=i=>wild?slots[i].layer===1:shown.length===1 || slots[i].y>=220 || i%3===1;
+    const order=core.paintOrder(shown);
     const weatherLayer=weather.svg(options.theme || 'lagoon',style);
     return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 408" width="960" height="408" role="img" aria-labelledby="title desc">
 <title id="title">${esc(title)}</title>
@@ -286,10 +287,10 @@ ${plane('water')}
 ${plane('middle', 4)}
 ${weatherLayer}
 ${bubbles.join('\n')}
-${fish.filter((_,i)=>!near(i)).join('\n')}
+${order?'':fish.filter((_,i)=>!near(i)).join('\n')}
 ${plane('near', 5)}
 ${wild?'':keepsakes(data,options.bots)}
-${fish.filter((_,i)=>near(i)).join('\n')}
+${(order?order.map(i=>fish[i]):fish.filter((_,i)=>near(i))).join('\n')}
 ${plane('edge', 8)}
 ${wild?'':'<path class="glint" fill="#fffcb3" d="M736 304h3v6h5v3h-5v6h-3v-6h-5v-3h5z"/>'}
 ${labels.join('\n')}

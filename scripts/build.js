@@ -12,6 +12,14 @@ const catalog = require('./catalog.js');
 const { background, atlases } = require('./export.js');
 const { samples } = require('./public-samples.js');
 
+// Keep the offline page within its size budget without changing multiline
+// strings (including exported SVG). Keep newlines for stack traces and ASI.
+function inlineScript(file) {
+  const js=read(file+'.js');
+  if (/`|\\\r?\n/.test(js)) return js;
+  return js.replace(/^[ \t]+/gm,'');
+}
+
 function build(options = {}) {
   const animals = catalog();
   const owner = config.parse(JSON.parse(read('reef.config.json')),animals);
@@ -23,12 +31,18 @@ function build(options = {}) {
   const archive = options.archive ? JSON.parse(fs.readFileSync(options.archive,'utf8')) : null;
   if (archive && history.open(archive).repo !== owner.repo) throw new Error('Wrong repository archive.');
   const published=options.samples ? samples(JSON.parse(fs.readFileSync(options.samples,'utf8'))) : [];
-  const assets = { animals,owner,scenes,demo,archive,published,atlases:atlases(),license:read('LICENSE') };
+  const naps = {};
+  const sleep = path.join(base,'art/sleep');
+  for (const file of fs.readdirSync(sleep).sort()) {
+    if (/^[a-z]+\.png$/.test(file))
+      naps[file.slice(0,-4)]='data:image/png;base64,'+fs.readFileSync(path.join(sleep,file)).toString('base64');
+  }
+  const assets = { animals,owner,scenes,demo,archive,published,atlases:atlases(),naps,license:read('LICENSE') };
   const mark = read('art/mark.svg').trim();
   const favicon = 'data:image/svg+xml;base64,'+Buffer.from(mark).toString('base64');
   const js = ['src/core','src/species','src/github','src/poses','src/history','src/gifts',
     'src/habitats','src/trails','src/atlas','src/weather','src/card','src/embeds','src/readme-zip','src/config',
-    'src/motion','src/encounters','src/tank','web/icons','web/text','web/postcard','web/museum','web/climate','web/worlds','web/app'].map(f=>read(f+'.js')).join('\n;\n');
+    'src/motion','src/encounters','src/tank','web/icons','web/text','web/postcard','web/museum','web/climate','web/worlds','web/app'].map(inlineScript).join('\n;\n');
   const serialized = JSON.stringify(assets).replaceAll('<','\\u003c');
   const html = read('web/template.html')
     .replace('__ICON__',()=>favicon)

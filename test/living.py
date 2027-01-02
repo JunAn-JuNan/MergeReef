@@ -40,8 +40,48 @@ def check(browser, width):
         assert page.locator('#shelf').is_hidden()
         assert not page.locator('.timeline,#replay,#work,#memento').count()
         assert page.evaluate('tank.paused && !tank.scene.pair')
+    for theme,animal in [('desert','fennec'),('rainforest','redpanda'),('wetland','capybara')]:
+        page.goto(f'{SITE}?demo=1&theme={theme}&pool={animal}')
+        page.wait_for_selector('#shelf')
+        page.evaluate("""() => {
+          const draw=ReefTank.Tank.prototype.draw;
+          ReefTank.Tank.prototype.draw=function(){window.tank=this;draw.call(this)};
+        }""")
+        page.locator('#sea').focus()
+        page.wait_for_function("""() => window.tank && tank.scene.fish.length &&
+          Object.values(tank.planes).every(img=>img.naturalWidth) &&
+          ReefTank.atlas(tank.scene.fish[0].item,null,true).naturalWidth""")
+        assert page.evaluate("""() => {
+          const s=tank.scene;
+          if(!tank.paused || !s.stack || s.time!==0)return false;
+          tank.navigating=false;
+          const painted=[], draw=tank.actor.bind(tank);
+          tank.actor=(f,active)=>{painted.push(f);draw(f,active)};
+          tank.draw();
+          if(painted.length!==s.fish.length || painted.some((f,i)=>s.stack[i]!==f))return false;
+          const front=s.stack.at(-1), back=s.stack[0];
+          const old=[back.x,back.y];
+          back.x=front.x; back.y=front.y;
+          const hit=tank.engine.hit(s,front.x,front.y);
+          [back.x,back.y]=old;
+          if(hit!==front)return false;
+          const napFrames=new Set(), pen=tank.ctx, image=pen.drawImage.bind(pen);
+          pen.drawImage=(img,...args)=>{
+            if(img.naturalWidth===512 && img.naturalHeight===56)napFrames.add(args[0]);
+            image(img,...args);
+          };
+          for(let i=0;i<800;i++){
+            ReefEncounters.tick(s,.05);
+            tank.engine.tick(s,.05);
+            if(s.fish.some(f=>f.nap!=null)){
+              tank.draw();
+              if(napFrames.size===8)return true;
+            }
+          }
+          return false;
+        }"""),animal
     assert not errors,errors
-    print(width,'static records and encounters OK')
+    print(width,'static records, encounters, PR stacking and sleeping poses OK')
     page.close()
 
 

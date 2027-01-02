@@ -201,6 +201,16 @@
     return 'https://github.com/' + person.author;
   }
 
+  // PR numbers are allocated on submission within a repository. Merging
+  // an older PR later must not bring it in front of a newer submission.
+  // Return indices only: paging, credits and keyboard order stay unchanged.
+  function paintOrder(people) {
+    const ranks=people.map(p=>(p.merges??p.entries??[]).reduce(
+      (max,row)=>Math.max(max,row.number??0),0));
+    if(!ranks.some(Boolean))return null;
+    return people.map((_,i)=>i).sort((a,b)=>ranks[a]-ranks[b]);
+  }
+
   // The same short credit fits a hover card, SVG and GitHub's native image title.
   function credit(person) {
     const name=(person.local||person.star?'':'@')+person.author;
@@ -215,5 +225,5 @@
 
   return { FILE_VERSION, COMMIT_VERSION, FORK_VERSION, STAR_VERSION, MAX_PULLS, ReefError, slug, profile,
     snapshot, parseFile, fromGitHub, commitSnapshot, fromCommits, records, school, seed, credit,
-    kind, forkSnapshot, fromForks, starSnapshot };
+    kind, forkSnapshot, fromForks, starSnapshot, paintOrder };
 });

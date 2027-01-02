@@ -12,7 +12,7 @@
   const clamp = (x,a,b)=>Math.min(b,Math.max(a,x));
   const airborne = item=>item.gait==='fly' || item.gait==='flutter';
 
-  function layout(people, items, repo, options, width, height) {
+  function layout(people, items, repo, options, width, height, roam=false) {
     const {theme}=options;
     const narrow=width<height*1.55;
     const actors=people.map(person=>({person,item:habitats.pick(items,person,repo,options)}));
@@ -32,7 +32,7 @@
         const span=water ? (narrow?.69:.73) : theme==='rainforest' ? (narrow?.73:.80) : narrow?.81:.87;
         const space=width*span/n;
         const stagger=rows===2 && n===2 && group.length===4 && !isAir;
-        const cx=width*.5+(col-(n-1)/2+(stagger?(row===0?-.095:.095):0))*space;
+        let cx=width*.5+(col-(n-1)/2+(stagger?(row===0?-.095:.095):0))*space;
         const bottom=water?.86:.916;
         const top=water?.68:theme==='rainforest'?.83:.78;
         const ground=rows===1 ? (water?.78:.87)+.021*Math.sin(i*4.4) :
@@ -47,20 +47,38 @@
         const size=Math.min(height/(solo?139:193)*item.scale*k,
           space/(n===1?139:n===2?101:92),width/(narrow?224:304),rowSize);
         const maxRadius=space*.5-size*29;
-        const reach=Math.min(maxRadius,space*(n===1?.39:.32));
+        let reach=Math.min(maxRadius,space*(n===1?.39:.32));
+        // Let neighbours pass each other in the interactive habitat. Clip
+        // the route at the scenery, not at the midpoint between authors.
+        const crossing=roam && n>1;
+        if(crossing){
+          const margin=width*(1-span)/2+size*31;
+          const left=Math.max(margin,cx-space*.84);
+          const right=Math.min(width-margin,cx+space*.84);
+          cx=(left+right)/2;
+          reach=(right-left)/2;
+        }
         const steps=Math.max(1,Math.round(reach/(size*item.stride)));
-        const dx=Math.min(reach,steps*item.stride*size);
+        const dx=crossing?reach:Math.min(reach,steps*item.stride*size);
         const cycle=item.cycle*(.95+(person.seed%13)*.009);
         const rest=isAir?0:Math.max(1,Math.round(1.55/cycle));
         const total=steps*4+rest*2;
         const period=cycle*total;
-        const phase=solo?0:(person.seed%113)/113;
+        // Start spaced apart even if the first frame is a reduced-motion still.
+        let phase=solo?0:(person.seed%113)/113;
+        if(crossing){
+          // Enter from the outer edges. Vary the inner animals' direction
+          // and departure time so a row of the same species doesn't march.
+          phase=col===0?.95:col===n-1?.45:((person.seed>>>4)%2)*.5+(person.seed%9)*.003;
+          if(!isAir)f.depart=(person.seed%9)*.29;
+        }
         // The savanna's foreground acacia covers the right end of the flight path.
         const inFront=isAir ? theme==='savanna' : ground>.87 || (narrow && (col===0 || col===n-1));
         const layer=inFront?1:2;
         Object.assign(f,{cx,cy,dx,dy,size,steps,cycle,rest,total,period,phase,
           layer,air:isAir,localTime:phase*period});
         position(f);
+        if(f.depart)f.idle=true;
       }
     }
     return actors;
@@ -130,12 +148,32 @@
     if (scene.call && scene.time-scene.call.start>1.6)scene.call=null;
     if(scene.tracks)scene.tracks=scene.tracks.filter(mark=>scene.time-mark.at<1.45);
     for (const f of scene.fish) {
+      // Freeze this patrol clock, including the turn and waterline. The
+      // eight hand-drawn poses take two slow breaths before walking on.
+      if(f.nap!=null){
+        f.nap+=dt;
+        if(scene.held!==f && !f.visit && f.nap<2*8*.36)continue;
+        f.nap=null;
+      }
       if (scene.held===f || f.meeting) continue;
+      if(scene.time<f.depart && !f.visit){
+        f.frame=Math.floor((scene.time/f.cycle)%1*16);
+        continue;
+      }
       if (f.visit) {
         approach(f,dt);
       } else {
         f.localTime+=dt;
         position(f);
+        // Pick a clear resting spot. Passing by a sleeper remains possible.
+        if(!f.hidden && scene.time>=f.napAt && !f.visit && !f.interest &&
+            !scene.fish.some(g=>g!==f && !g.hidden && (g.nap!=null ||
+              Math.hypot(g.x-f.x,g.y-f.y)<(g.size+f.size)*23))){
+          f.nap=0;
+          f.napAt=scene.time+24+f.person.seed%13;
+          f.idle=true;
+          f.turn=1;
+        }
       }
       if(f.air || f.idle || f.hidden)continue;
       if (!f.print || Math.abs(f.x-f.print.x)>=f.size*f.item.stride*.48) {
@@ -198,12 +236,12 @@
 
   function hit(scene,x,y) {
     let best, distance=Infinity;
-    for (const f of scene.fish) {
+    for (const f of scene.stack??scene.fish) {
       if (f.hidden) continue;
       const rx=Math.max(19,f.size*26);
       const ry=Math.max(17,f.size*f.item.height*.48);
       const d=((f.x-x)/rx)**2+((f.y-y)/ry)**2;
-      if(d<=1 && d<distance){best=f;distance=d;}
+      if(d<=1 && (scene.stack || d<distance)){best=f;distance=d;}
     }
     return best;
   }
