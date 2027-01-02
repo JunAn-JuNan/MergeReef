@@ -35,7 +35,7 @@ test('standalone page bundles all assets with no external scripts', t=>{
   const scripts=Array.from(html.matchAll(/<script>([\s\S]*?)<\/script>/g));
   assert.equal(scripts.length,2);
   for (const [,js] of scripts) new vm.Script(js);
-  const naps=fs.readdirSync(path.join(__dirname,'../art/sleep')).filter(n=>n.endsWith('.png')).map(n=>n.slice(0,-4)).sort();
+  const naps=[...Object.values(LAND).flat(),...require('../scripts/catalog.js')()].map(item=>item.id).sort();
   const context={window:{},btoa};
   vm.runInNewContext(scripts[0][1],context);
   const {scenes,atlases:sheets,naps:images}=context.window.ReefAssets;
