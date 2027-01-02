@@ -367,25 +367,72 @@ def sandcat(f):
             f.line(INK,1,(44+d*7,h+3+j),(44+d*16,h+1+2*j))
 
 
+def thorny_spines(f,y):
+    # Uneven pairs, each swept towards the tail.
+    for x,height in ((17,3),(21,6),(25,4),(30,8),(34,3),(38,6)):
+        tip=(x-height//2-1,y-4-height)
+        f.poly('9b4340',(x-3,y-2),tip,(x+3,y-4))
+        f.line('ffcf5c',2,tip,(x+1,y-4))
+        f.dot(*tip,CREAM)
+    for x in (20,28,36):
+        f.oval(x,y-1,2,2,'b64a34')
+        f.box(x-1,y-3,2,2,'ffca5c')
+        f.box(x+3,y-2,2,2,'ffe881')
+
+
+def thorny_head(f,h,asleep=False):
+    a,b,c='853643','d9622b','ffa736'
+    f.oval(46,h,11,9,b)
+    f.oval(47,h,10,9,c)
+    f.oval(53,h+3,7,5,c)
+    f.oval(50,h+6,9,3,'ffe896')
+    # The long horn projects backwards from the cheek, behind the brow.
+    f.poly(b,(41,h+2),(33,h-6),(40,h-4),(36,h-13),(47,h-6))
+    f.line('ffe077',2,(36,h-13),(44,h-6))
+    f.poly(c,(45,h-6),(44,h-11),(51,h-7))
+    f.line('ffea89',1,(44,h-11),(50,h-8))
+    f.oval(49,h-1,5,5,'ffe77e')
+    if asleep or f.blink:
+        f.line(INK,2,(46,h-1),(48,h),(51,h),(52,h-1))
+    else:
+        f.oval(50,h-1,3,4,INK)
+        f.box(49,h-3,2,2,'ffffff')
+        f.box(50,h+1,2,1,'ac6161')
+    f.oval(44,h+3,2,1,'f4794e')
+    f.dot(57,h+1,a)
+    f.line(a,1,(50,h+4),(52,h+5),(57,h+5),(59,h+4))
+
+
 def thornydevil(f):
-    a,b,c='702f41','db5223','ffa432'
-    y=40+f.bob
+    a,b,c='873b3e','d9622b','ffa736'
+    y=39+f.bob
     for i in range(17):
         t=i/16
-        v=y+1-14*t*t+sin(f.t-3*t)*t*5
-        f.oval(22-i,v,4-2*t,4-2*t,b if i%5<3 else c)
-    f.walk((23,39),y,6,3,3,(a,b,c))
-    for j in range(6):
-        x=17+5*j
-        k=y-9-j%3*2+f.breathe
-        f.poly(a,(x-2,y-4),(x-4,k),(x+3,y-4))
-        f.line('ffe37a',2,(x-4,k),(x,y-5))
-        f.oval(x,y+j%2,2,2,a if j%2 else 'ffc857')
-    h=y-5+f.nod
-    f.poly(c,(38,y-5),(39,h-14),(46,h-8),(54,h-12),(53,h-4),(60,h+3),(54,h+8),(40,h+6))
-    f.line(a,1,(47,h+4),(51,h+6),(59,h+3))
-    f.eye(49,h-1,False,'fff090')
-    if f.idle:f.line('ff5590',2,(56,h+5),(60,h+6+f.breathe))
+        v=y+2+4*t-9*t*t+sin(f.t-3*t)*t*2
+        f.oval(21-i,v,4-3*t,4-3*t,b if i%6<4 else c)
+    for far in (True,False):
+        if not far:
+            f.oval(29,y,15,7,a)
+            f.oval(29,y-1,15,6,b)
+            f.oval(30,y+3,12,2,'ffce71')
+            thorny_spines(f,y)
+        for x,side in ((22,-1),(38,1)):
+            step=side*(-1 if far else 1)
+            lift=0 if f.idle else round(3*max(0,step*sin(f.t)))
+            dx=0 if f.idle else round(-3*step*cos(f.t))
+            knee=(x+side*5+dx//2,y+4-lift)
+            u=x+(4 if far else -3)+dx
+            v=50-lift
+            tone=a if far else b
+            f.line(tone,4,(x,y+1),knee,(u,v-2))
+            if not far:
+                f.line(c,2,(x,y+1),knee,(u,v-2))
+            f.line(tone,1,(u-3,v+1),(u,v-1),(u+2,v+1))
+            f.line(a if far else c,1,(u,v-1),(u+5,v))
+    h=y-6+f.nod
+    thorny_head(f,h)
+    if f.idle and 3<=f.i<=5:
+        f.line('ff6590',2,(56,h+6),(59,h+7),(61,h+7+(f.i==4)))
 
 
 def sidewinder(f):
@@ -520,25 +567,48 @@ def armadillo(f):
     f.box(58,h+5,3,2,INK)
 
 
+def tarantula_face(f,h,asleep=False):
+    f.oval(34,h,12,10,'533249')
+    f.oval(34,h-1,11,9,'80454a')
+    f.line('b86246',2,(29,h-8),(32,h-10),(34,h-8),(36,h-10),(38,h-9))
+    for side in (-1,1):
+        x=34+side*5
+        f.oval(x,h-1,4,5,'ffc778')
+        if asleep or f.blink:
+            f.line(INK,2,(x-3,h-2),(x-1,h-1),(x+1,h-1),(x+3,h-2))
+        else:
+            f.oval(x,h-1,3,4,INK)
+            f.box(x-1,h-3,2,2,'ffffff')
+            f.dot(x+1,h+1,'f7b493')
+        f.box(x+side*3-1,h+3,3,1,'ff9792')
+        # The fuzzy palps move independently of the walking feet.
+        p=h+8-(f.flick//2 if asleep else round(sin(f.t+side)))
+        f.oval(x,p,3,2,'532943')
+        f.oval(x,p-1,2,2,'cf7050')
+        f.box(x-1,p-2,2,1,'ffb06d')
+    f.line(CREAM,1,(32,h+4),(33,h+5),(35,h+5),(36,h+4))
+
+
 def tarantula(f):
-    y=40+f.bob
-    for j in range(8):
-        side=1 if j%2 else -1
-        t=f.t+j*1.7
-        u=32+side*(10+(j//2)*4)
-        v=51-(0 if f.idle else round(4*max(0,sin(t))))
-        k=(u+side*3,y-10+j+2*cos(t))
-        f.line('3e2849',4,(32,y),k,(u+2*cos(t),v-1))
-        f.oval(*k,3,3,'ed6430')
-        f.box(k[0]-1,k[1]-2,3,1,'ffce68')
-    f.oval(29,y-2,13,10,'40243f')
-    f.oval(29,y-5,10,6,'bc412b')
-    f.line('ffad29',3,(21,y-8),(29,y-5),(36,y-9))
-    f.oval(38,y,10,9,'51344e')
-    for x in [33,43]:
-        f.eye(x,y-2,False,'f6be54')
-        f.oval(x,y+6+f.breathe,2,2,'dc695a')
-    f.line(CREAM,1,(37,y+3),(39,y+4),(41,y+3))
+    y=36+f.bob
+    f.oval(28,y-5,12,10,'452942')
+    f.oval(27,y-8,9,6,'a94c3b')
+    f.line('ea843f',2,(20,y-11),(25,y-9),(32,y-12))
+    # Two alternating sets of four legs. Keep daylight between the feet.
+    for side in (-1,1):
+        for j in range(4):
+            step=side*(-1 if j%2 else 1)
+            dx=0 if f.idle else step*round(1.4*sin(f.t))
+            lift=0 if f.idle else round(4*max(0,step*cos(f.t)))
+            u=32+side*(27-j*7)+dx
+            v=51-lift
+            x=32+side*(22-j*5)+dx
+            k=y+1-j*3-lift//2
+            f.line('512d45',3,(32,y+3),(x,k))
+            f.line('452942',2,(x,k),(u,v))
+            f.oval(x,k,2,2,'a74a37')
+            f.box(x-1,k-1,3,2,'e98749')
+    tarantula_face(f,y+f.nod)
 
 
 def coyote(f):

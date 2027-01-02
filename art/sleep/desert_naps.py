@@ -2,6 +2,7 @@
 from math import cos, sin
 
 from forest_helpers import CREAM, INK, render
+from desert import tarantula_face, thorny_head, thorny_spines
 
 
 def roadrunner(f):
@@ -80,26 +81,19 @@ def armadillo(f):
 
 
 def tarantula(f):
-    # Knees tucked close and feet under the body, never curled onto the back.
-    a,b,c='3e2849','ed6430','ffce68'
-    y=42-f.rise
-    f.oval(29,43,15,8,'40243f')
-    f.oval(28,y-3,13,7,'bc412b')
-    f.line('ffad29',3,(19,y-6),(27,y-3),(36,y-7))
+    # Fold the legs back under the body and rest the chin on the palps.
+    y=40-f.rise
+    f.oval(27,y,13,10,'452942')
+    f.oval(26,y-4,10,5,'a94c3b')
+    f.line('ea843f',2,(19,y-6),(24,y-4),(32,y-7))
     for side in (-1,1):
         for j in range(4):
-            x=33+side*(22-j*4)
-            v=43-j*2-f.nod
-            f.line(a,4,(31,41),(x,v),(x+side*2,50))
-            f.oval(x,v,3,3,b)
-            f.box(x-1,v-2,3,1,c)
-    h=43-f.nod
-    f.oval(36,h,11,8,'51344e')
-    for x in (31,41):
-        f.oval(x,h-2,4,3,'f6be54')
-        f.lid(x,h-2,2)
-        f.oval(x,49-f.flick*.5,2,2,'dc695a')
-    f.line(CREAM,1,(34,h+3),(36,h+4),(38,h+3))
+            x=33+side*(24-j*5)
+            v=43-j*3-f.nod
+            f.line('452942',3,(33,43),(x,v),(x+side,49),(x-side,50))
+            f.oval(x,v,2,2,'a74a37')
+            f.box(x-1,v-1,3,2,'e98749')
+    tarantula_face(f,41-f.nod,asleep=True)
 
 
 def coyote(f):
@@ -153,26 +147,17 @@ def sandcat(f):
 
 
 def thornydevil(f):
-    a,b,c='702f41','db5223','ffa432'
-    y,h=44-f.rise,43-f.nod
+    a,b,c='873b3e','d9622b','ffa736'
+    y=44-f.rise
     for i in range(17):
         f.oval(22-i,46-i*i*.015-f.flick*i/16,4-i/8,4-i/8,b if i%5<3 else c)
     f.oval(30,46,16,5,a)
     f.oval(30,y,16,5,b)
-    for j in range(6):
-        x=17+5*j
-        k=y-9-j%3*2
-        f.poly(a,(x-2,y-4),(x-4,k),(x+3,y-4))
-        f.line('ffe37a',2,(x-4,k),(x,y-5))
-        f.oval(x,y+j%2,2,2,a if j%2 else 'ffc857')
+    thorny_spines(f,y)
     for x in (20,37):
         f.line(b,3,(x,45),(x-4,49),(x+3,50))
         f.line(c,1,(x-3,49),(x+3,49))
-    f.poly(c,(38,h-2),(39,h-13),(46,h-8),(54,h-11),(53,h-4),(60,h+3),(54,h+7),(40,h+5))
-    f.line(a,1,(47,h+4),(51,h+5),(59,h+3))
-    f.oval(49,h,5,3,'ffe482')
-    f.lid(49,h)
-    f.dot(56,h+1,a)
+    thorny_head(f,42-f.nod,asleep=True)
 
 
 def sidewinder(f):
