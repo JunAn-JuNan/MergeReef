@@ -3,6 +3,7 @@ from math import cos, sin
 
 from forest_helpers import CREAM, INK, render
 from desert import tarantula_face, thorny_head, thorny_spines
+from sandcat import asleep as sandcat_asleep
 
 
 def roadrunner(f):
@@ -118,32 +119,7 @@ def coyote(f):
 
 
 def sandcat(f):
-    a,b,c='994930','e59851','ffce7a'
-    y,h=40-f.rise,38-f.nod
-    for i in range(16):
-        f.oval(23-i,46-.05*i*i-f.flick*i/15,4,4,a if i%6<3 else c)
-    f.oval(26,43,15,8,b)
-    f.oval(26,y,14,8,c)
-    for x in (18,23,28):
-        f.poly(a,(x,y-6),(x+3,y-6),(x+1,y))
-    for x in (38,50):
-        f.oval(x,49,6,2,CREAM)
-        f.line(b,1,(x+2,50),(x+2,51))
-    for s in (-1,1):
-        u=44+16*s
-        f.poly(a,(44,h),(u,h-8+f.flick),(u-s,h+1),(44+s*9,h+3))
-        f.poly('f5807d',(44+s*7,h-4),(u-s*2,h-6+f.flick),(u-s*3,h))
-    f.oval(44,h,13,10,c)
-    f.oval(44,h+5,11,5,CREAM)
-    for x in (39,49):
-        f.lid(x,h-1)
-        f.line(a,2,(x,h-8),(x,h-5))
-    f.box(43,h+3,3,2,'b14744')
-    f.line(a,1,(41,h+5),(43,h+6),(44,h+5),(46,h+6),(48,h+5))
-    for s in (-1,1):
-        f.oval(44+s*8,h+2,2,1,'fa8d69')
-        for j in (0,3):
-            f.line(INK,1,(44+s*7,h+4+j),(44+s*16,h+3+2*j))
+    sandcat_asleep(f)
 
 
 def thornydevil(f):

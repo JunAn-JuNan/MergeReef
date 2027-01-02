@@ -1,6 +1,7 @@
 """Dune dwellers. Each animal has a moving and an attentive pose cycle."""
 from math import cos, sin
 from studio import CREAM, INK, render
+from sandcat import sandcat
 
 
 def fennec(f):
@@ -338,33 +339,6 @@ def scarab(f):
         k=round(4*(1+cos(f.t)))
         f.line('fffcd2',1,(51-k,27),(51+k,27))
         f.line('fffcd2',1,(51,27-k),(51,27+k))
-
-
-def sandcat(f):
-    a,b,c='994930','e59851','ffce7a'
-    y=36+f.bob
-    h=y-9+f.nod
-    for j in range(13):
-        t=j/12
-        v=y+2-17*t*t+4*sin(f.t-3*t)*t
-        f.oval(23-17*t,v,3,3,a if j in (6,7,10,12) else c)
-    f.walk((24,38),y,8,4,4,(a,b,c),CREAM)
-    for x in (22,27,32):
-        f.poly(a,(x,y-6),(x+3,y-6),(x+1,y))
-    for d in (-1,1):
-        u=44+16*d
-        f.poly(a,(44,h),(u,h-13+f.ear),(u-d,h-3),(44+d*9,h+3))
-        f.poly('f5807d',(44+d*7,h-4),(u-d*2,h-10+f.ear),(u-d*3,h-2))
-    f.oval(44,h,13,11,c)
-    f.oval(44,h+5,11,6,CREAM)
-    for x in (39,49):
-        f.eye(x,h-1,False,'3cb4b7')
-        f.line(a,2,(x,h-9),(x,h-6))
-    f.box(43,h+3,4,2,'b14744')
-    f.line(a,1,(41,h+6),(44,h+5),(47,h+6))
-    for d in (-1,1):
-        for j in (0,3):
-            f.line(INK,1,(44+d*7,h+3+j),(44+d*16,h+1+2*j))
 
 
 def thorny_spines(f,y):
