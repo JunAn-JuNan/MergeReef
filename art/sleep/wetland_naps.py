@@ -1,5 +1,6 @@
 """Run with Pillow to rebuild wetland naps. Capybara has its own generator."""
 from marsh_helpers import CREAM, INK, sheets
+from dragonfly import abdomen, head, thorax, wing
 
 
 def grebe(f):
@@ -427,24 +428,24 @@ def firefly(f):
 
 
 def dragonfly(f):
-    reed(f)
-    y=27-f.rise
-    f.line('a72846',4,(38,26),(22,y),(6,y+f.flick))
-    f.line('ff7140',2,(38,25),(22,y-1),(6,y-1+f.flick))
-    for i in range(5):
-        f.box(8+i*4,y-1,1,3,'ffbe41')
-    f.oval(36,26,7,5,'ec3939')
-    f.oval(43,26,5,5,'ff7934')
-    f.oval(45,26,4,4,'1b5364')
-    f.lid(45,26,2,'4edede')
-    # The two pairs lie almost parallel along the abdomen.
-    for j in range(4):
-        x=9+3*j
-        v=32+3*j-f.lift
-        f.poly('5579ac',(35,28),(x,v-2),(x,v+3),(x+6,v+2),(37,30))
-        f.line('9bdcff',3,(x,v),(x+6,v-1),(35,29))
-        f.line('e8ffff',1,(x,v-1),(x+7,v-2),(34,28))
-        f.oval(x,v,2,1,'ffd45c')
+    # The feet grip the same blade as the head nods and the wings settle.
+    f.poly('27704b',(5,46),(13,41),(28,38),(46,38),(56,40),(60,43),
+           (47,42),(26,43),(14,44))
+    f.line('69b544',2,(9,44),(25,40),(47,40),(55,41))
+    f.line('d3ee82',1,(13,42),(28,39),(46,39))
+    f.oval(17,40,2,2,'54b3b2')
+    f.dot(16,39,'ffffff')
+    f.dot(17,39,'dbfffa')
+    y=30-f.rise
+    for x in (34,40,45):
+        f.line('7b3541',1,(x+1,y+2),(x+2,36),(x,39),(x-2,39))
+    wing(f,40,y-4,-18,-13-f.lift,far=True,wide=False)
+    wing(f,37,y-3,-24,-9-f.lift,far=True,wide=True)
+    abdomen(f,y,f.flick)
+    thorax(f,y)
+    wing(f,37,y-3,-26,-6-f.flick,far=False,wide=True)
+    wing(f,39,y-4,-22,-10-f.flick,far=False,wide=False)
+    head(f,30-f.lift,closed=True)
 
 
 def platypus(f):
