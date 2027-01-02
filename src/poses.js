@@ -42,7 +42,7 @@
       case 'seaangel': return x<7?'angelL':x>12?'angelR':y>9?'tendril':'body';
       case 'oarfish': return x<8?'streamer':y<4?'banner':y>8?'fins':'body';
       case 'cuttlefish': return x>=16 && y>6?'fringeR':y<=3?'wing':y>8?'lowerWing':'body';
-      case 'seadragon': return y>8?'coil':x<6?'gillL':y<3?'antenna':'body';
+      case 'seadragon': return x<6?'gillL':y>8?'coil':y<3?'antenna':'body';
       case 'goldfish': return x<7?'streamer':y<3?'dorsal':y>9?'fins':'body';
       case 'tadpole': return x<8?'streamer':'body';
       case 'medaka': return x<6?'tail':y>8?'fins':'body';
@@ -51,7 +51,7 @@
       case 'barreleye': return x<6?'tail':y>8?'flipper':'body';
       case 'parrotfish': return x<5?'tail':y<=3?'dorsal':y>9?'fins':'body';
       case 'lobster': return y<3?'antenna':x<6?'fringeL':x>=14?'fringeR':y>=10?'coil':'body';
-      case 'sailfish': return y<5?'dorsal':x<5?'tail':y>8?'fins':'body';
+      case 'sailfish': return x<5?'tail':y<5?'dorsal':y>8?'fins':'body';
       case 'mandarin': return x<5?'tail':y<=4?'dorsal':y>9?'fins':'body';
       case 'idol': return y<4?'banner':x<5?'tail':y>10?'lowerWing':'body';
       case 'dolphin': return x<5?'fluke':y>=9 && x>=8 && x<=12?'flipper':'body';
@@ -103,6 +103,27 @@
     return [...groups].sort(([a],[b])=>Number(a==='body')-Number(b==='body'));
   }
 
+  // Leave a one-pixel overlap under moving joints. Only copy pixels on
+  // shared edges so holes in the drawing and detached spray stay clear.
+  function layers(item) {
+    const groups = parts(item);
+    const grid = Array.from({length:species.HEIGHT},()=>Array(species.WIDTH));
+    for (const [part,runs] of groups) {
+      for (const [x,y,w] of runs) grid[y].fill(part,x,x+w);
+    }
+    const overlap = [];
+    for (const [part,runs] of groups) {
+      if (part==='body') continue;
+      for (const [x,y,w,ink] of runs) {
+        for (let i=x; i<x+w; i++) {
+          const near = [grid[y][i-1],grid[y][i+1],grid[y-1]?.[i],grid[y+1]?.[i]];
+          if (near.some(key=>key && key!==part)) overlap.push([i,y,1,ink]);
+        }
+      }
+    }
+    return overlap.length ? [['body',overlap],...groups] : groups;
+  }
+
   // A short power stroke and a slower recovery, sampled by both renderers.
   const stroke = {
     bell:[-1,-.86,.67,1,.62,.22,-.07,-.52],
@@ -142,5 +163,5 @@
     return 'dart';
   }
 
-  return { parts, pose, style, gait };
+  return { parts, layers, pose, style, gait };
 });

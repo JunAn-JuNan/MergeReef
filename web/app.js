@@ -74,7 +74,7 @@
     tile.append(art(item));
     b.prepend(tile);
     const preview=()=>{
-      if(tile.children.length>1 || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      if(tile.style.backgroundImage || tile.children.length>1 || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       const sprite=new Image();
       sprite.alt='';
       sprite.src='data:image/svg+xml,'+encodeURIComponent(card.portrait(item,assets.atlases));
@@ -644,7 +644,17 @@
     one.id='oneAnimal';
     let single=false;
     on(one,single);
-    filter.append(search,one);
+    const naps=button(tr('sleepPoses'),()=>{
+      const enabled=grid.classList.toggle('sleeping');
+      on(naps,enabled);
+      for(const b of grid.children){
+        const tile=b.querySelector('.tile');
+        tile.style.backgroundImage=enabled?'url('+assets.naps[b.dataset.id]+')':'';
+      }
+    },'pale');
+    naps.id='sleepPoses';
+    on(naps,false);
+    filter.append(search,one,naps);
     search.oninput=()=>{
       const q=search.value.trim().toLowerCase();
       for(const [i,item] of ordered.entries()){

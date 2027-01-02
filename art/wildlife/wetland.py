@@ -1,5 +1,5 @@
 """Paddlers leave wakes. Egrets and dragonflies follow the shoreline."""
-from math import sin, cos
+from math import sin, cos, tau
 from studio import INK, CREAM, render
 
 
@@ -180,27 +180,45 @@ def egret(f):
 
 
 def dragonfly(f):
-    y=26+f.breathe
-    q=sin(f.t)
-    wing=(.56 if f.idle else .92)*q
-    for k in [-1,1]:
-        for m in [-1,1]:
-            x=33+m*11
-            u=x+m*12
-            v=y+round(k*(12+wing*8))
-            f.poly('9bdcff',(33,y),(x,v),(u,v+k*2),(u,v-k*2),(x,v-k*5))
-            f.line('e8ffff',2,(33,y),(x,v),(u,v+k*2))
-            f.line('5579ac',1,(x,v),(x+5*m,v-k*4))
-            f.oval(u,v,2,2,'ffd45c')
+    y=27+round((2 if f.idle else 1)*sin(f.t-.5))
+    # Hold the wings open for a short glide, then catch up on the downstroke.
+    beat=(0,1,2,3,4,4,4,4,5,6,8,10,11,12,14,15) if f.idle else range(16)
+    for front in (False,True):
+        phase=beat[f.i if front else f.i-2]*tau/16
+        sweep=sin(phase)
+        direction=1 if front else -1
+        root=36 if front else 33
+        reach=round((19 if front else 21)-3*sweep)
+        height=round(15+(4 if front else 6)*sweep)
+        for side in (-1,1):
+            # A broad, rounded outer panel stays visible at the shallowest angle.
+            x=root+direction*reach
+            v=y+side*height
+            mid=root+direction*(reach//2)
+            k=y+side*round(height*.63)
+            f.poly('80ccea',(root,y),(mid,k-side),(x,v-3*side),
+                   (x+2*direction,v),(x,v+3*side),(mid,k+3*side))
+            f.line('cffaff',3,(root,y),(mid,k+side),(x,v+side))
+            f.line('f2ffff',1,(root,y),(mid,k+3*side),(x,v+3*side))
+            f.line('5397ba',1,(mid,k-side),(mid+4*direction,k+3*side))
+            f.oval(x,v,2,2,'ffbf45')
+            f.box(x-1,v-1,2,2,'ffed83')
     f.line('a72846',4,(38,y),(22,y),(6,y+f.nod))
     f.line('ff7140',2,(38,y-1),(22,y-1),(6,y-1+f.nod))
     for i in range(5):
         f.box(8+i*4,y-1+round(f.nod*(4-i)/4),1,3,'ffbe41')
-    f.oval(36,y,7,5,'ec3939')
-    f.oval(43,y,5,5,'ff7934')
-    f.oval(45,y,4,4,'1b5364')
-    f.oval(46,y-1,2,2,'4edede')
-    f.dot(46,y-2,CREAM)
+    f.oval(35,y,7,5,'b82443')
+    f.oval(35,y-1,6,4,'f44238')
+    f.box(33,y-4,4,2,'ff9652')
+    f.oval(46,y-2,4,4,'195071')
+    f.oval(47,y-3,2,2,'48ccde')
+    f.oval(44,y+1,6,5,'ff7842')
+    f.oval(42,y-1,5,5,'195071')
+    f.oval(42,y-1,4,4,'36ccd2')
+    f.oval(43,y-1,3,3,'143353')
+    f.box(42,y-3,2,2,'ffffff')
+    f.dot(44,y,'74f3e5')
+    f.line(INK,1,(45,y+3),(46,y+4),(48,y+3))
 
 
 def swan(f):

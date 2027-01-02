@@ -9,28 +9,39 @@ try {
         '/reference:System.Windows.Forms.dll,System.Drawing.dll,System.Xaml.dll,System.Web.Extensions.dll,System.Net.Http.dll',
         ('/lib:"'+$compiler+'\WPF"'), '/reference:WindowsBase.dll,PresentationCore.dll,PresentationFramework.dll',
         '/resource:src\Panel.xaml,Panel.xaml','/resource:..\..\LICENSE,LICENSE')
-    # Share the website's artwork without copying it into the optional app.
-    foreach ($file in (Get-ChildItem -Path ..\..\art\wildlife -Filter *.png -File | Sort-Object Name)) {
-        $flags += '/resource:"..\..\art\wildlife\' + $file.Name + '",animals/' + $file.Name
-    }
-    # The desktop fox curls up in its own tail. Other species can use the
-    # eight-frame nap sheets when the optional art is present in a checkout.
-    if (Test-Path -LiteralPath ..\..\art\sleep) {
-        foreach ($file in (Get-ChildItem -Path ..\..\art\sleep -Filter *.png -File | Sort-Object Name)) {
-            if ($file.BaseName -ne 'fennec') {
-                $flags += '/resource:"..\..\art\sleep\' + $file.Name + '",sleep/' + $file.Name
+    # Build from the roster. Fail before compiling if any sheet is missing or the wrong size.
+    Add-Type -AssemblyName System.Drawing
+    function Get-SpriteResource($path, $name, $width, $height) {
+        if (!(Test-Path -LiteralPath $path -PathType Leaf)) { throw "Missing sprite sheet: $path" }
+        $image = [System.Drawing.Image]::FromFile((Resolve-Path -LiteralPath $path).Path)
+        try {
+            if ($image.Width -ne $width -or $image.Height -ne $height) {
+                throw "$path must be $width x $height pixels"
             }
+        } finally { $image.Dispose() }
+        '/resource:"' + $path + '",' + $name
+    }
+    $roster = Import-Csv -LiteralPath assets\animals.tsv -Encoding UTF8 -Delimiter ([char]9) -Header Id,Zh,En,Biome,Gait,Anchor,Stride,Cycle
+    if ($roster.Count -ne 122 -or ($roster.Id | Sort-Object -Unique).Count -ne 122) { throw 'Expected 122 distinct animals' }
+    foreach ($animal in $roster) {
+        $id = $animal.Id
+        if ($id -cnotmatch '^[a-z][a-z0-9-]*$') { throw "Invalid animal ID: $id" }
+        $base = if ($animal.Gait -in 'dart','glide','pulse','scuttle') { 'assets\animals' } else { '..\..\art\wildlife' }
+        $flags += Get-SpriteResource "$base\$id.png" "animals/$id.png" 1024 112
+        if ($id -eq 'fennec') {
+            $flags += Get-SpriteResource 'assets\nap.png' 'nap.png' 512 56
+        } else {
+            $flags += Get-SpriteResource "..\..\art\sleep\$id.png" "sleep/$id.png" 512 56
         }
     }
-    $habitats = Get-Content -LiteralPath assets\animals.tsv -Encoding UTF8 |
-        ForEach-Object { $_.Split([char]9)[3] } | Sort-Object -Unique
+    $habitats = $roster.Biome | Sort-Object -Unique
     foreach ($habitat in $habitats) {
         foreach ($layer in @('','-middle','-near','-edge')) {
             $name = $habitat + $layer + '.png'
             $flags += '/resource:"..\..\art\' + $name + '",scenes/' + $name
         }
     }
-    foreach ($file in (Get-ChildItem -Path assets -Recurse -File | Sort-Object FullName)) {
+    foreach ($file in (Get-ChildItem -Path assets -File | Where-Object Name -ne 'nap.png' | Sort-Object FullName)) {
         $name = $file.FullName.Substring($PSScriptRoot.Length+1)
         $flags += '/resource:"' + $name + '",' + $name.Substring(7).Replace('\','/')
     }

@@ -2,9 +2,9 @@
  * Walking distance is measured in footfalls. An animal finishes a whole
  * stride before it rests, turns its head, and sets off in reverse. */
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./habitats.js'));
-  else root.ReefTrails = factory(root.ReefHabitats);
-})(globalThis, habitats => {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./habitats.js'),require('./rest.js'));
+  else root.ReefTrails = factory(root.ReefHabitats,root.ReefRest);
+})(globalThis, (habitats,sleep) => {
   'use strict';
   const TAU = Math.PI*2;
   // A single desktop row or two staggered rows on a phone.
@@ -147,14 +147,9 @@
     scene.time+=dt;
     if (scene.call && scene.time-scene.call.start>1.6)scene.call=null;
     if(scene.tracks)scene.tracks=scene.tracks.filter(mark=>scene.time-mark.at<1.45);
+    const due=sleep.next(scene);
     for (const f of scene.fish) {
-      // Freeze this patrol clock, including the turn and waterline. The
-      // eight hand-drawn poses take two slow breaths before walking on.
-      if(f.nap!=null){
-        f.nap+=dt;
-        if(scene.held!==f && !f.visit && f.nap<2*8*.36)continue;
-        f.nap=null;
-      }
+      if(sleep.tick(scene,f,dt))continue;
       if (scene.held===f || f.meeting) continue;
       if(scene.time<f.depart && !f.visit){
         f.frame=Math.floor((scene.time/f.cycle)%1*16);
@@ -165,15 +160,9 @@
       } else {
         f.localTime+=dt;
         position(f);
-        // Pick a clear resting spot. Passing by a sleeper remains possible.
-        if(!f.hidden && scene.time>=f.napAt && !f.visit && !f.interest &&
-            !scene.fish.some(g=>g!==f && !g.hidden && (g.nap!=null ||
-              Math.hypot(g.x-f.x,g.y-f.y)<(g.size+f.size)*23))){
-          f.nap=0;
-          f.napAt=scene.time+24+f.person.seed%13;
-          f.idle=true;
-          f.turn=1;
-        }
+        // Let a hopping animal put its feet down before curling up.
+        if(f===due && (f.item.gait!=='hop' || f.idle || f.frame<2 || f.frame>=10))
+          sleep.start(scene,f);
       }
       if(f.air || f.idle || f.hidden)continue;
       if (!f.print || Math.abs(f.x-f.print.x)>=f.size*f.item.stride*.48) {
@@ -197,7 +186,7 @@
     const tx=clamp(x,margin,w-margin);
     const ty=f.air ? clamp(y,Math.max(h*.16,27*f.size),h*.65) :
       f.item.gait==='paddle'?clamp(y,h*.66,h*.88):f.base;
-    const back=f.visit?.back||[f.x,f.base];
+    const back=f.visit?.back||f.landing?.from||[f.x,f.base];
     // Retargeting replaces the excursion, keeping the same patrol waypoint.
     f.visit={back,from:[f.x,f.base],to:[tx,ty],t:0,returning:false};
   }

@@ -8,7 +8,7 @@
   const band=f=>f.air?'sky':f.item.gait||'sea';
   const quick=f=>f.air || f.gait==='dart' || f.item.gait==='hop' ||
     ['cheetah','wilddog','otter','squirrelmonkey','fennec'].includes(f.item.id);
-  const sleepy=f=>['sloth','capybara','hippo','tortoise','panda','swan','dumbo'].includes(f.item.id);
+  const sleepy=f=>['capybara','hippo','tortoise','redpanda','swan','dumbo'].includes(f.item.id);
   const poses=['x','flip','turn','pitch','frame','idle'];
   function finish(s) {
     if(!s.pair)return;
@@ -20,7 +20,7 @@
     s.nextMeet=s.time+4.5;
   }
   function meet(s) {
-    const group=s.fish.filter(f=>!f.hidden && f.nap==null && f!==s.held && !f.visit && !f.interest &&
+    const group=s.fish.filter(f=>!f.hidden && f.nap==null && !f.landing && f!==s.held && !f.visit && !f.interest &&
       !f.person.star && !(s.time-f.ateAt<2));
     let best=1.92;
     for(let i=0;i<group.length;i++)for(let j=i+1;j<group.length;j++) {

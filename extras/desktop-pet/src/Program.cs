@@ -186,6 +186,42 @@ namespace MergeWildPet {
             poll.Interval=TimeSpan.FromSeconds(delay);poll.Start();
         }
         static void Require(bool ok,string label){if(!ok)throw new Exception(label);}
+        void CheckNapLayout(){
+            var images=((Canvas)pet.Content).Children.OfType<Image>();
+            var sprite=images.Single(i=>i.Source==pet.CurrentFrame);
+            var badge=images.Single(i=>i.Source==Library.Pic("sleep"));
+            double top=Canvas.GetTop(sprite);
+            Require(badge.Visibility==Visibility.Visible && Canvas.GetTop(badge)>=0 &&
+                Canvas.GetTop(badge)+badge.Height<=top+pet.Animal.NapTop*prefs.Size,
+                "Sleep badge position "+pet.Animal.Id);
+            if(pet.Animal.NapAnchor!=28){
+                var shadow=((Canvas)pet.Content).Children.OfType<System.Windows.Shapes.Ellipse>().Single();
+                double contact=top+(pet.Animal.NapAnchor+1)*prefs.Size;
+                Require(Math.Abs(contact-Canvas.GetTop(shadow)-shadow.Height/2)<=1,"Footing "+pet.Animal.Id);
+            }
+        }
+        int CheckSleep(Animal a){
+            double left=pet.Left,top=pet.Top;
+            pet.Nap();
+            Require(pet.Sleeping && pet.ActiveKind=="sleep","Sleep badge "+a.Id);
+            Require(panel.UI<Image>("Portrait").Source==a.SleepFrame(0),"Portrait starts at zero "+a.Id);
+            CheckNapLayout();
+            Capture(pet,"sleep-"+a.Id);
+            var poses=new List<int[]>();
+            for(int i=0;i<8;i++){
+                var source=a.SleepFrame(i);
+                Require(source.PixelWidth==64 && source.PixelHeight==56 && pet.CurrentFrame==source,
+                    "Sleep frame "+a.Id+" #"+i);
+                var pixels=new int[64*56];
+                new FormatConvertedBitmap(source,PixelFormats.Pbgra32,null,0).CopyPixels(pixels,64*4,0);
+                Require(pixels.Any(p=>p!=0) && pixels.Any(p=>p==0),"Blank or opaque frame "+a.Id);
+                if(!poses.Any(p=>p.SequenceEqual(pixels)))poses.Add(pixels);
+                pet.Advance(.36);
+                Require(pet.Left==left && pet.Top==top,"Window moved during nap "+a.Id);
+            }
+            Require(poses.Count>=4 && pet.CurrentFrame==a.SleepFrame(0),"Breathing loop "+a.Id);
+            return 8;
+        }
         void Capture(Window w,string name){
             // A never-shown WPF Window is collapsed. Lay out its content as
             // a detached visual in the headless test instead.
@@ -213,21 +249,14 @@ namespace MergeWildPet {
                 timer.Start();Dispatcher.PushFrame(frame);
                 Require(tray.Visible && pet.IsLoaded && panel.Form.IsLoaded,"Window initialization");
             }
-            Require(Library.Animals.Length==122,"Animal count");
+            Require(Library.Animals.Length==122 && Library.Animals.Select(a=>a.Id).Distinct().Count()==122,"Animal count");
             int napFrames=0;
             foreach(var a in Library.Animals){
                 for(int i=0;i<32;i++){
                     var frame=a.Frame(i);Require(frame.PixelWidth==64&&frame.PixelHeight==56,"Sprite "+a.Id);
                 }
-                pet.Select(a.Id);pet.Advance(.05);
-                if(a.NapSheet!=null){
-                    pet.Nap();
-                    for(int i=0;i<8;i++){
-                        Require(a.SleepFrame(i/8.0).PixelWidth==64,"Sleep frame "+a.Id);
-                        napFrames++;
-                    }
-                    Capture(pet,"sleep-"+a.Id);
-                }
+                pet.Select(a.Id);pet.Advance(.53);
+                napFrames+=CheckSleep(a);
                 Require(pet.Center>=pet.Work.Left&&pet.Center<=pet.Work.Right,"Position");
             }
             panel.Select(Library.Find("fennec"));
@@ -243,9 +272,22 @@ namespace MergeWildPet {
                 panel.Demo(i);pet.Advance(.16);Require(pet.ActiveKind==Library.Kinds[i],"Test notice");
                 Capture(pet,"demo-"+Library.Kinds[i]);
             }
-            pet.Nap();Require(pet.Sleeping,"Sleep");
-            Require(napFrames>=8 && pet.Animal.NapSheet=="nap","Desktop fox nap");
+            Require(napFrames==122*8 && pet.Animal.NapSheet=="nap","Full lineup and desktop fox nap");
+            pet.Badge="running";
+            panel.Btn("Nap").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Require(pet.Sleeping && pet.ActiveKind=="sleep" && pet.CurrentFrame==pet.Animal.SleepFrame(0),"Nap button");
             Capture(pet,"sleeping");
+            pet.Advance(.36);
+            var sizes=panel.UI<System.Windows.Controls.Primitives.UniformGrid>("Sizes");
+            foreach(int index in new[]{0,2,3,1}){
+                ((Button)sizes.Children[index]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Require(prefs.Size==index+1 && pet.Sleeping && pet.CurrentFrame==pet.Animal.SleepFrame(1),"Resize nap");
+                CheckNapLayout();
+            }
+            panel.Btn("Nap").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Require(!pet.Sleeping && pet.ActiveKind=="running" && pet.CurrentFrame!=pet.Animal.SleepFrame(1),"Wake button");
+            pet.ClearNotice();
+            pet.Nap();
             pet.Feed();Require(!pet.Sleeping,"Feed wakes");
             panel.UI<TextBox>("Query").Text="水豚";
             var items=panel.UI<System.Windows.Controls.Primitives.UniformGrid>("Roster");
@@ -255,8 +297,12 @@ namespace MergeWildPet {
             panel.AddHistory(new Notice{Kind="success",Text="模拟检查成功",Url=null});
             Capture(panel.Form,"history");
             if(windows)panel.Form.Hide();
-            for(int i=0;i<1600;i++)pet.Advance(.10);
-            Require(pet.Sleeping,"Idle sleep");
+            pet.Badge="running";
+            pet.Advance(151);
+            Require(!pet.Sleeping,"Running CI blocks automatic naps");
+            pet.ClearNotice();pet.Advance(.10);
+            Require(pet.Sleeping && pet.CurrentFrame==pet.Animal.SleepFrame(0),"Idle sleep starts at zero");
+            pet.Stroke();Require(!pet.Sleeping && pet.ActiveKind=="heart","Stroke wakes");
             Require(session==null&&!poll.IsEnabled,"Offline default");
             if(windows){
                 Hide();Require(!pet.IsVisible,"Hide");

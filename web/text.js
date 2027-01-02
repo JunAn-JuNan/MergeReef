@@ -52,6 +52,7 @@ window.ReefText = {
   invalidFile:['请选择 MergeWild 导出的 JSON 快照，最大 12 MB。','Choose a MergeWild JSON snapshot up to 12 MB.'],
   animalHelp:['本地物种排在前面。多选后随机分配，或选「只用一种」统一形象。点应用才会修改本地预览。','Local animals come first. Pick several for a mix or use just one for everyone. Apply to update your local preview.'],
   oneAnimal:['只用一种','Just one'],findAnimal:['搜名称或编号','Name or ID'],
+  sleepPoses:['睡姿预览','Sleep poses'],
   noAnimal:['没有匹配的动物，试试其他名称。','No animals match. Try another name.'],
   shuffle:['重新随机','Shuffle'],assigned:['指定动物','Choose animal'],unpin:['跟随随机分配','Use the draw'],
   pinHelp:['选中的动物会固定给这位作者，重新随机也不会变。移出可选物种后会解除指定。','This author keeps the chosen animal during shuffles. Removing the species from the set clears the choice.'],

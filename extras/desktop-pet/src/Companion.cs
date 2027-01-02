@@ -37,7 +37,9 @@ namespace MergeWildPet {
         internal double Scale=1;
         internal Rect Work;
         internal bool InPanel;
-        internal string ActiveKind {get{return clock<until?kind:Badge;}}
+        internal string ActiveKind {get{return clock<until?kind:Sleeping?"sleep":Badge;}}
+        internal ImageSource CurrentFrame {get{return pet.Source;}}
+        const double NapStep=.36;
         bool held,dragging,walking;
         double clock,until,started,nextWalk,lastTouch,target,phase,startX,startY,heading=-1;
         Point down;
@@ -112,18 +114,25 @@ namespace MergeWildPet {
         }
         internal void Select(string id){
             Animal=Library.Find(id);prefs.Pet=Animal.Id;
+            until=0;phase=0;Wake();
+            ResizePet();
+        }
+        internal void ResizePet(){
+            if(walking)Wake();
             double k=prefs.Size;
             pet.Width=64*k;pet.Height=56*k;
             Width=Math.Max(268,pet.Width+100);Height=pet.Height+124;
             shadow.Width=pet.Width*.64;shadow.Height=4+k;
-            until=0;phase=0;Wake();
             if(Work.Width>0){Constrain();Draw();}
         }
         internal void Wake(){
+            bool wasAsleep=Sleeping;
             Sleeping=false;walking=false;lastTouch=clock;nextWalk=clock+8+random.Next(4);
+            if(wasAsleep){elapsed.Restart();Draw();}
         }
         internal void Nap(){
-            Wake();Sleeping=true;until=0;Draw();Notify();
+            walking=false;Sleeping=true;until=0;started=clock;
+            elapsed.Restart();Draw();Notify();
         }
         void Notify(){if(Changed!=null)Changed();}
         internal void Say(string effect,string text,double seconds,string url){
@@ -190,7 +199,8 @@ namespace MergeWildPet {
                 }
             }
             walking=walking && prefs.Roam && !InPanel && !Sleeping;
-            double period=Sleeping && Animal.NapSheet!=null?2.88:Animal.Cycle*(walking?1:Sleeping?5:1.7);
+            if(Sleeping){Draw();return;}
+            double period=Animal.Cycle*(walking?1:1.7);
             phase=(phase+dt/period)%1;
             if(walking){
                 double stride=Animal.Stride*prefs.Size;
@@ -210,31 +220,41 @@ namespace MergeWildPet {
             bool meal=active && kind=="snack";
             bool joy=active && (kind=="heart" || kind=="success" || kind=="merged" || (meal && age>=1.12));
             double bounce=joy?Math.Max(0,1-(meal?age-1.12:age)/1.45):0;
-            double lift=Animal.Floats?(Sleeping?2:10+7*Math.Sin(2.6*clock)):0;
+            int anchor=Sleeping?Animal.NapAnchor:Animal.Anchor;
+            bool floats=anchor==28;
+            double lift=floats?(Sleeping?2:10+7*Math.Sin(2.6*clock)):0;
+            double drift=0;
+            if(Sleeping && Animal.NapDrift){
+                // Only the sprite moves. The window and saved home stay put.
+                double wave=age*Math.PI/(NapStep*8);
+                drift=heading*k*1.5*Math.Sin(wave);
+                lift+=k*.6*Math.Sin(2*wave);
+            }
             if(held)lift+=8;
             if(walking && Animal.Gait=="hop")lift+=Math.Max(0,Math.Sin(phase*6.283)-.24)*8*k;
             if(joy)lift+=bounce*Math.Abs(Math.Sin((meal?age-1.12:age)*7))*k*10;
-            double top=Height-14-pet.Height-lift;
+            // On the wetland sheets the waterline is nine pixels above the ground.
+            double top=Height-14-pet.Height-lift+(anchor==43?9*k:0);
             // Shift the canvas at the screen edges so a long notification
             // still fits even when the animal is standing in the corner.
             double left=Library.Clamp(Center-Width/2,Work.Left,Work.Right-Width);
-            double cx=Center-left;
+            double cx=Center-left+drift;
             Left=Math.Round(left);Top=Math.Round(Floor-Height+10);
-            pet.Source=Sleeping?Animal.SleepFrame(phase):
+            pet.Source=Sleeping?Animal.SleepFrame((int)((age+1e-8)/NapStep)%8):
                 Animal.Frame((walking||held||Animal.Floats?0:16)+(int)(phase*16)%16);
             direction.ScaleX=heading;
             Place(pet,cx-pet.Width/2,top);
-            shadow.Opacity=Animal.Floats?.28:.80-Math.Min(.57,lift/68);
+            shadow.Opacity=floats?.28:.80-Math.Min(.57,lift/68);
             shadow.Width=pet.Width*(.65-Math.Min(.28,lift/155));
-            Place(shadow,cx-shadow.Width/2,Height-17-shadow.Height/2);
-            string mark=active?kind:Sleeping?"sleep":Badge;
+            Place(shadow,cx-shadow.Width/2,Height-14-3*k-shadow.Height/2);
+            string mark=ActiveKind;
             if(meal&&shift>=1)mark="heart";
             token.Visibility=mark==null?Visibility.Collapsed:Visibility.Visible;
             if(mark!=null){
                 token.Source=Library.Pic(mark);token.Cursor=Cursors.Hand;
-                double dim=mark=="sleep"?28:34;
+                double dim=mark=="sleep"?20+4*k:34;
                 double x=cx+heading*pet.Width*.26, y=top-28+3*Math.Sin(clock*3.6);
-                if(mark=="sleep" && Animal.Id=="fennec")y+=12*k;
+                if(mark=="sleep")y=top+Animal.NapTop*k-dim-5+2*Math.Sin(age*2);
                 if(mark=="snack"){
                     x=cx+heading*(pet.Width*.35+44*(1-shift));
                     y=top+pet.Height*.54-58*(1-shift)-25*Math.Sin(shift*Math.PI);

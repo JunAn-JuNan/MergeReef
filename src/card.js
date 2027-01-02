@@ -29,7 +29,7 @@
   }
 
   function swimmer(item,used) {
-    return poses.parts(item).map(([part,runs]) => {
+    return poses.layers(item).map(([part,runs]) => {
       used.add(part);
       return '<g class="part-' + part + '">' + pathsFor(runs) + '</g>';
     }).join('');

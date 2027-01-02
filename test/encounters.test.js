@@ -21,7 +21,7 @@ test('nearby animals greet, nap or give chase, then resume their exact patrol',(
   }
 });
 test('different levels, hidden animals, user input and distant neighbors are excluded',()=>{
-  for(const change of [{air:true},{hidden:true},{nap:0},{visit:{}},{interest:{}},{x:310},{y:12},{person:{star:true}}]) {
+  for(const change of [{air:true},{hidden:true},{nap:0},{landing:{}},{visit:{}},{interest:{}},{x:310},{y:12},{person:{star:true}}]) {
     const s=scene();
     Object.assign(s.fish[0],change);
     encounters.tick(s,.1);

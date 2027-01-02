@@ -27,7 +27,7 @@
 
   function body(ctx,item,time) {
     if (!sprites.has(item.id)) {
-      sprites.set(item.id,poses.parts(item).map(([part,runs])=>{
+      sprites.set(item.id,poses.layers(item).map(([part,runs])=>{
         const buffer = document.createElement('canvas');
         buffer.width = species.WIDTH;
         buffer.height = species.HEIGHT;
@@ -59,14 +59,54 @@
     ctx.fillRect(x+4,y+3,3,3);
   }
 
-  function sleepMark(ctx,x,y,z) {
+  function sleepMark(ctx,x,y,z,age) {
     ctx.save();
-    ctx.fillStyle='#d7faff';
-    for(const [ox,oy,s] of [[0,0,3],[5,-7,4],[12,-16,5]]){
-      const k=Math.max(1,Math.round(z*s/3));
-      ctx.fillRect(x+ox*z,y+oy*z,k,Math.max(1,Math.round(z/2)));
-      ctx.fillRect(x+(ox+s)*z,y+(oy-3)*z,Math.max(1,Math.round(z/2)),Math.max(1,Math.round(z*2)));
-      ctx.fillRect(x+ox*z,y+(oy-6)*z,k,Math.max(1,Math.round(z/2)));
+    const k=Math.max(2,Math.round(z*1.3));
+    const u=age/(8*ReefRest.frame)%1;
+    ctx.translate(Math.round(x+u*4*k),Math.round(Math.max(1,y-(5+4*u)*k)));
+    ctx.globalAlpha=Math.min(1,u*5,(1-u)*5);
+    for(const p of [1,0]){
+      ctx.fillStyle=p?'#30234a':'#dcfbff';
+      for(const [a,b,w] of [[0,0,4],[2,1,1],[1,2,1],[0,3,4]])
+        ctx.fillRect(a*k-p,b*k-p,w*k+2*p,k+2*p);
+    }
+    ctx.restore();
+  }
+
+  function sleeping(ctx,f,age,anchor) {
+    if(age==null || !root.ReefAssets.naps[f.item.id])return false;
+    const sheet=atlas(f.item,null,true);
+    if(!sheet.naturalWidth)return false;
+    const frame=Math.floor(age/ReefRest.frame)%8;
+    ctx.drawImage(sheet,frame*64,0,64,56,-32,-anchor,64,56);
+    return true;
+  }
+
+  // Continue the short perch drawn into each flying sprite to the nearest
+  // tree or bank. The two waders land directly on the water instead.
+  function perch(ctx,f,width) {
+    const id=f.item.id;
+    if(ReefRest.wades(id))return;
+    const {x,y,t,seconds}=f.landing;
+    const side=x<width/2?-1:1;
+    const length=Math.ceil(Math.min(x,width-x)/f.size);
+    const reed=['firefly','dragonfly','ibis','morpho','atlasmoth'].includes(id);
+    const join={flyingfox:9,atlasmoth:8,morpho:8,dragonfly:17,firefly:17,ibis:45,roller:41}[id]??43;
+    const slope=join<28?-1:1;
+    ctx.save();
+    ctx.translate(Math.round(x),Math.round(y));
+    ctx.scale(side*f.size,f.size);
+    ctx.globalAlpha=Math.min(1,Math.max(0,(t/seconds-.62)*3));
+    for(let i=18;i<=length;i+=3){
+      const d=i-18;
+      const top=join-30+slope*Math.floor(d*.22+Math.sin(d*.18));
+      const thick=(reed?3:5)+Math.min(5,Math.floor(d/10));
+      ctx.fillStyle=reed?'#173f3a':'#3f263e';
+      ctx.fillRect(i,top,4,thick);
+      ctx.fillStyle=reed?'#548c3f':'#854440';
+      ctx.fillRect(i,top+1,4,thick-2);
+      ctx.fillStyle=reed?'#aed958':'#db9556';
+      ctx.fillRect(i,top+1,4,1);
     }
     ctx.restore();
   }
@@ -252,6 +292,12 @@
     // Arrow keys, Enter and assistive technology follow the same credit
     // the visitor is reading, even after switching input devices.
     pointAt(actor) {
+      if (actor && actor!==this.hovered && actor.item.gait) {
+        // A walking animal needs the lead-in to its idle pose (e.g. rearing
+        // up to look around). Preserve an idle cycle already in progress.
+        this.hoverStart=this.scene.time;
+        this.hoverFrame=actor.idle && actor.nap==null ? actor.frame : 0;
+      }
       this.hovered=actor;
       this.scene.held=actor;
       if(actor && actor.person!==this.selected){
@@ -336,20 +382,18 @@
       for (const f of s.fish) {
         const old=previous?.get(f.person);
         f.napAt=old?.napAt??s.time+3+f.person.seed%5;
-        f.nap=old?.nap;
         if (this.wild) {
           if(old) {
             f.localTime=old.localTime/old.period*f.period;
             ReefTrails.position(f);
           }
           atlas(f.item,()=>this.draw());
-          if(root.ReefAssets.naps[f.item.id]){
-            atlas(f.item,()=>this.draw(),true);
-          }
-          continue;
+        } else {
+          f.item = ReefHabitats.pick(this.items,f.person,this.repo,this);
+          f.gait = poses.gait(f.item.id);
         }
-        f.item = ReefHabitats.pick(this.items,f.person,this.repo,this);
-        f.gait = poses.gait(f.item.id);
+        if(root.ReefAssets.naps[f.item.id])atlas(f.item,()=>this.draw(),true);
+        if(old?.nap!=null)ReefRest.start(s,f,old.nap);
       }
       this.hovered = null;
       this.pointer = null;
@@ -400,7 +444,7 @@
         // A PR cast shares one plane between the scenery and the edge.
         // Selection stays visible temporarily, without reordering the cast.
         for (const f of this.scene.stack??fish) {
-          const layer=this.scene.stack || (!this.wild && (f.interest || t-f.ateAt<1.25)) ? 1 : f.layer;
+          const layer=this.scene.stack || f.landing || (!this.wild && (f.interest || t-f.ateAt<1.25)) ? 1 : f.layer;
           if (f.hidden || f === current || f === this.hovered || f.person === this.focus || layer!==n) continue;
           this.actor(f,false);
         }
@@ -409,7 +453,10 @@
       layer('middle',1);
       if(this.wild)ReefWeather.atmosphere(ctx,this.theme,this.sky,w,h,t,this.small);
       ReefWeather.draw(ctx,this.weather,w,h,t,this.small);
-      if(this.wild)this.tracks();
+      if(this.wild){
+        this.tracks();
+        for(const f of fish)if(f.air && f.landing && !f.hidden)perch(ctx,f,w);
+      }
       ctx.fillStyle = '#c8ffff';
       for (let i=0; !this.wild && i<56; i++) {
         const rand = (i*127%53)/53;
@@ -461,17 +508,18 @@
       const z = f.size * depth;
       const kick = Math.sin(f.beat*3.36);
       const x = Math.round(f.x), y = Math.round(f.y);
-      const nap=f.nap!=null;
+      const age=f.meeting && this.scene.pair?.kind==='rest'?this.scene.pair.age:f.nap;
       ctx.save();
       ctx.translate(x,y);
-      ctx.scale(f.flip * (f.turn ?? 1),1);
-      ctx.rotate((f.pitch ?? 0) + kick * (f.gait==='glide' ? .05 : .09));
-      const breathe=nap?.025*Math.sin((f.nap??0)*2.2):0;
-      ctx.scale(z,z*(nap?.88+breathe:1));
       if (!active && f.layer===0 && this.scene.fish.length>2) ctx.globalAlpha=.9;
-      body(ctx,f.item,nap?f.beat*.2:f.beat);
+      ctx.scale(f.flip*z/3,z/3);
+      if(!sleeping(ctx,f,age,28)){
+        ctx.scale(3*(f.turn??1),3);
+        ctx.rotate((f.pitch??0)+kick*(f.gait==='glide'?.05:.09));
+        body(ctx,f.item,f.beat);
+      }
       ctx.restore();
-      if(nap && !active)sleepMark(ctx,x-4*z,y-10*z,z);
+      if(f.nap!=null && !active)sleepMark(ctx,x+3*z,y-8*z,z/3,f.nap);
       if (!active && t-f.ateAt < .98) {
         heart(ctx,x-10,y-7*z-Math.floor((t-f.ateAt)*22));
       }
@@ -517,39 +565,24 @@
       const ctx=this.ctx, held=f===this.hovered;
       const x=Math.round(f.x), y=Math.round(f.base);
       const z=f.size*(active?1.06:1);
-      const nap=f.nap!=null;
-      const frame=held ? Math.floor(this.scene.time*8)%16 :
-        nap ? 16+Math.floor((f.nap??0)/.36*2)%16 : f.frame;
+      const age=f.meeting && this.scene.pair?.kind==='rest'?this.scene.pair.age:f.nap;
+      const frame=held ? (this.hoverFrame+Math.floor((this.scene.time-this.hoverStart)*8))%16 : f.frame;
       ctx.save();
       ctx.translate(x,y);
       ctx.rotate(f.pitch*Math.PI/180);
       ctx.scale(f.flip*f.turn*z,z);
       if (!f.air) {
         const water=f.item.gait==='paddle';
-        const lift=f.item.gait==='hop' && !f.idle && !held ? Math.max(0,Math.sin(frame*Math.PI/8-.66)) : 0;
+        const lift=f.item.gait==='hop' && !f.idle && !held && age==null ? Math.max(0,Math.sin(frame*Math.PI/8-.66)) : 0;
         ctx.fillStyle=water?'#3a356259':'#4c1b3055';
         ctx.beginPath();
         ctx.ellipse(0,0,water?28:21-lift*10,water?2:3-lift,0,0,Math.PI*2);
         ctx.fill();
       }
-      const resting=f.meeting && this.scene.pair?.kind==='rest';
-      const age=resting?this.scene.pair.age:f.nap;
-      const napSheet=root.ReefAssets.naps?.[f.item.id] ? atlas(f.item,null,true) : null;
-      if(!held && age!=null){
-        if(napSheet?.naturalWidth){
-          const index=Math.floor(age/.36)%8;
-          ctx.drawImage(napSheet,index*64,0,64,56,-32,-f.item.anchor,64,56);
-        } else {
-          const squish=.84+.025*Math.sin(age*2.2);
-          ctx.save();
-          ctx.translate(0,2+2*Math.sin(age*2.2));
-          ctx.scale(1,squish);
-          wildBody(ctx,f.item,frame,true);
-          ctx.restore();
-        }
-      } else wildBody(ctx,f.item,frame,held||f.idle);
+      if(held || !sleeping(ctx,f,age,f.item.anchor))
+        wildBody(ctx,f.item,frame,held||f.idle||age!=null);
       ctx.restore();
-      if(!held && age!=null)sleepMark(ctx,x-4*z,y-f.item.anchor*z-11*z,z);
+      if(!held && f.nap!=null)sleepMark(ctx,x+9*z,y-(f.item.anchor-(f.air?0:6))*z,z,f.nap);
     }
   }
 
