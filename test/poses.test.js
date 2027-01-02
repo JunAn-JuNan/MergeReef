@@ -25,6 +25,26 @@ test('each animal has moving parts and no duplicate or missing pixels', () => {
   }
 });
 
+test('the joint underlay preserves ink and does not fill empty water', () => {
+  for (const item of catalog()) {
+    const layers = poses.layers(item);
+    const parts = poses.parts(item);
+    assert.deepEqual(layers.slice(-parts.length),parts);
+    if (layers.length===parts.length) continue;
+    const [key,runs] = layers[0];
+    assert.equal(key,'body');
+    for (const [x,y,w,color] of runs) {
+      assert.equal(w,1);
+      assert.equal(color,item.colors[Number(item.pixels[y][x])-1],item.id);
+    }
+  }
+  const idol = catalog().find(item=>item.id==='idol');
+  const [,overlap] = poses.layers(idol)[0];
+  // The first row of the lower fin is attached. Its tip is free to move.
+  assert.deepEqual(overlap.filter(([,y])=>y>=11).map(([x,y])=>[x,y]),
+    [[8,11],[9,11],[10,11],[11,11],[12,11],[13,11]]);
+});
+
 test('paired fins and tentacle groups recover at different times',()=>{
   for(const pair of [['fringeL','fringeR'],['gillL','gillR'],['wing','lowerWing'],['kick','paw']]){
     const [a,b]=pair.map(key=>poses.pose(key,.47));

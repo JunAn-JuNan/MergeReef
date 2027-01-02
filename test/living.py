@@ -5,6 +5,45 @@ from playwright.sync_api import sync_playwright
 SITE = Path('out/site/index.html').resolve().as_uri()
 
 
+def check_joints(page):
+    # Draw actual frames at gallery scale. Ignore specks below two source
+    # pixels, but a loose leaf, feeler or fin should fail the test.
+    page.evaluate("""() => {
+      const canvas=document.createElement('canvas');
+      const z=3, w=canvas.width=24*z, h=canvas.height=18*z;
+      const ctx=canvas.getContext('2d',{willReadFrequently:true});
+      ctx.imageSmoothingEnabled=false;
+      ctx.translate(w/2,h/2);
+      ctx.scale(z,z);
+      for(const id of ['idol','seadragon','cuttlefish','prawn','oarfish','lobster','sailfish']){
+        const item=ReefAssets.animals.find(a=>a.id===id);
+        for(let i=0;i<32;i++){
+          ctx.clearRect(-12,-9,24,18);
+          ReefTank.body(ctx,item,i/10);
+          const pixels=ctx.getImageData(0,0,w,h).data;
+          // A clear margin around the 20 by 14 sprite keeps the flood fill
+          // within the canvas even with the fins fully extended.
+          const opaque=k=>pixels[4*k+3]>127;
+          let pieces=0;
+          for(let k=0;k<w*h;k++){
+            if(!opaque(k))continue;
+            const stack=[k];
+            let size=0;
+            while(stack.length){
+              const p=stack.pop();
+              if(!opaque(p))continue;
+              pixels[4*p+3]=0;
+              size++;
+              stack.push(p-1,p+1,p-w,p+w,p-w-1,p-w+1,p+w-1,p+w+1);
+            }
+            if(size>=2*z*z)pieces++;
+          }
+          if(pieces!==1)throw Error(id+' frame '+i+' has '+pieces+' pieces');
+        }
+      }
+    }""")
+
+
 def check_sleep(page):
     page.click('#animals')
     chosen = page.locator('.gallery [aria-pressed=true]')
@@ -162,6 +201,7 @@ def check(browser, width):
           }
           return false;
         }"""),animal
+    check_joints(page)
     check_sleep(page)
     assert not errors,errors
     print(width,'static records, encounters, PR stacking, sleep preview and 122 sleeping poses OK')

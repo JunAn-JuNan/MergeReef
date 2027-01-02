@@ -27,7 +27,7 @@
 
   function body(ctx,item,time) {
     if (!sprites.has(item.id)) {
-      sprites.set(item.id,poses.parts(item).map(([part,runs])=>{
+      sprites.set(item.id,poses.layers(item).map(([part,runs])=>{
         const buffer = document.createElement('canvas');
         buffer.width = species.WIDTH;
         buffer.height = species.HEIGHT;
