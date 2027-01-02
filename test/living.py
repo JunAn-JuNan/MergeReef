@@ -126,6 +126,34 @@ def check_sleep(page):
     assert results == 122, results
 
 
+def check_hover(page):
+    # Hover halfway through a walk, then while already standing. Repeated
+    # pointer events over the same actor must not restart its animation.
+    frames = page.evaluate("""async () => {
+      const item=ReefHabitats.LAND.savanna.find(a=>a.id==='meerkat');
+      const sheet=ReefTank.atlas(item);
+      await sheet.decode();
+      tank.update({theme:'savanna',people:tank.people.slice(0,1),items:[item],repo:tank.repo,seed:0,assign:{}});
+      const s=tank.scene, f=s.fish[0], ctx=tank.ctx, draw=ctx.drawImage;
+      const frames=[];
+      ctx.drawImage=(img,x,y)=>{if(img===sheet && y===56)frames.push(x/64)};
+      s.time=9;
+      f.frame=8;
+      f.idle=false;
+      const hover=()=>{tank.pointAt(f);tank.wildActor(f,true)};
+      hover();
+      s.time+=.5;
+      hover();
+      tank.release();
+      f.idle=true;
+      hover();
+      ctx.drawImage=draw;
+      tank.release();
+      return frames;
+    }""")
+    assert frames == [0,4,8], frames
+
+
 def check(browser, width):
     page = browser.new_page(viewport=dict(width=width,height=900),locale='zh-CN',reduced_motion='reduce')
     errors = []
@@ -203,6 +231,7 @@ def check(browser, width):
         }"""),animal
     check_joints(page)
     check_sleep(page)
+    check_hover(page)
     assert not errors,errors
     print(width,'static records, encounters, PR stacking, sleep preview and 122 sleeping poses OK')
     page.close()

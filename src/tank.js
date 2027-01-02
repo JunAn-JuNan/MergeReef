@@ -292,6 +292,12 @@
     // Arrow keys, Enter and assistive technology follow the same credit
     // the visitor is reading, even after switching input devices.
     pointAt(actor) {
+      if (actor && actor!==this.hovered && actor.item.gait) {
+        // A walking animal needs the lead-in to its idle pose (e.g. rearing
+        // up to look around). Preserve an idle cycle already in progress.
+        this.hoverStart=this.scene.time;
+        this.hoverFrame=actor.idle && actor.nap==null ? actor.frame : 0;
+      }
       this.hovered=actor;
       this.scene.held=actor;
       if(actor && actor.person!==this.selected){
@@ -560,7 +566,7 @@
       const x=Math.round(f.x), y=Math.round(f.base);
       const z=f.size*(active?1.06:1);
       const age=f.meeting && this.scene.pair?.kind==='rest'?this.scene.pair.age:f.nap;
-      const frame=held ? Math.floor(this.scene.time*8)%16 : f.frame;
+      const frame=held ? (this.hoverFrame+Math.floor((this.scene.time-this.hoverStart)*8))%16 : f.frame;
       ctx.save();
       ctx.translate(x,y);
       ctx.rotate(f.pitch*Math.PI/180);
