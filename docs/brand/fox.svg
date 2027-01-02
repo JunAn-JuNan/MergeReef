@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="164" height="90" viewBox="0 0 100 55" role="img" aria-labelledby="title">
+  <title id="title">A fennec fox asleep under the moon</title>
+  <style>
+    image { image-rendering: pixelated }
+    @media (prefers-reduced-motion: no-preference) {
+      image { animation: nap 2.88s steps(8) infinite }
+      @keyframes nap { to { transform: translateX(-512px) } }
+    }
+  </style>
+  <g shape-rendering="crispEdges">
+    <path fill="#ffbd45" d="M21 5h6v2h-4v2h-2v6h2v2h2v1h4v-1h2v-2h2v3h-2v2h-2v1h-8v-1h-2v-2h-2V9h2V7h2Z"/>
+    <path fill="#ffda72" d="M19 9h2V7h2v2h-2v6h2v2h2v1h4v1h-6v-1h-2v-2h-2Z"/>
+    <path fill="#ffad38" d="M8 22h2v2h2v2h-2v2H8v-2H6v-2h2ZM40 13h1v2h2v1h-2v2h-1v-2h-2v-1h2Zm46 4h2v2h2v2h-2v2h-2v-2h-2v-2h2ZM11 10h2v2h-2Zm65-2h2v2h-2Z"/>
+    <path fill="#5db787" d="M12 47h75v1H12Zm7 1h62v1H19Z"/>
+    <path fill="#90bc4e" d="M11 47v-3H8v-2h3v1h2v3h1v-6h2v4h2v-2h2v3h-2v2Zm72 0v-4h-2v-2h3v1h1v3h1v-6h2v5h1v-2h3v2h-2v3Z"/>
+    <path fill="#53a77a" d="M22 51h9v1h-9Zm45-1h9v1h-9Zm-30 1h22v2H37Z"/>
+  </g>
+  <!-- Eight 64 x 56 frames from art/sleep/fennec.png. -->
+  <svg x="18" y="-6" width="64" height="56" overflow="hidden">
+    <image width="512" height="56" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAA4BAMAAAB54F0gAAAAJFBMVEUAAAD/uFEkHDf/9M7sg0D/3IC2Uzn/uZLeZGBZMEesR0z7gFQGMz+KAAAADHRSTlMA//////////////8JxFAmAAAEr0lEQVR42u2awWrjRhzGfxppk7IUIhVKwZdM5tBDIdTUt8KCC3mAXvae7RO4p+2p7Rskj6BzF0ofINBAKT2la9jLnowKhRwlb6GJvbamB8uOJUseyWMo7Oq72T/x/f/faGaQxoZWrVq1atWqVatWrVq1atWqVav3TM47lUbI0cMHBSMz92wN/u8AeSWKNMquFTKtwT1bg8r+jAGEXHntqT4yjglWHzYHuISL/AU6jsU2AwNPlFp9K4SSWy+QSjX1N3ENJLISl3Fha1DZn/ECsZcAeR2CFkv78zpc2BpU9WcMIPYTIL+lT54/zwqU2pdwYWtQ1Z8xgJQH+wiQUwQMsgIl9mVc2BpU9GcMgIB0DwHy8i/iQ5LKFVLCha1Bob9ksLrD2wMIOCeyD5BTikMCEkTpBCzhwtag0J8+JFF1AiCZ7iNAcYqhFyMss/E2cWFrkOvPmZIMdFIjAJKDvQQoTjGfOxKJBMK0Bhe2Bnns+/qOOgFE6R5hWx/8S/RACyVKx7eEC1uDwh2+RA/qBECWTmHL+qSO43BHHJ8OqceFrUHhDk/hjhoByrcI6/pEE+1rOPOe/FGPC1uD4hoI0YMaAT4fHuwnwMYI+w7nZ+D1B7W4h4L1lxLfdzj/G7z+4LNKg0qe4sC/cMaT69IpHh1pP8l4GDX2N/KUy2f+n3C1/k62lm+DexwOmF7sblDgzgRH1w2QNgygAG3gOP7kuj8DGH4IrOcr4x5TOPBlVMcAwNnOo+PwW73rAG6vL6TbBX4z8KvJJaDSiDnAQ75yvjgPeHYho60GarRqcGLgDtPNBk0DXN3gyl/If/rb6i95/xKuZ/kN7tmFjCq4B+E54dF4u8EParRscGbgZQGOxtsH+Ghc2eDKX/Zmi2lj4sAsO30AVvkquIeGKSSKCgM3PCc8/ktFWYPXBl4W4JvvAyM31deza+rywiv4FJIq7hEFhAidHFUYzGCK0Mn6CJr4RoNq5Ji4qb4ux6Xc0TgaUCNW+Sq4WExCpE6uc2fFznLRRlNCkHp9BE18o8Ea3FS/cJZdxRezKgh8H8dnuciquQeE67NRpAAB6GTdQJA1aOLld6AGN9WvyVOVRug4IFF6sQfk8xW5gC6snd+mSoKOIVk+rnbDJrziDtTmtvVBKAlxvDpxzecrcpE/wevibhg04055g7V5lb9bl/vw+KdQKHC+qsHFYlvPxsl16W4YNOQbDTbkFf6nNflxkv3m4Hbdl6mZC1IXQAwB5sNeXDRoyCk22JDb1g8CuP/uR5i/OiUyc5ENfrZG5mwYNOQbDTbktvVZ/fQz/zXBzAXM3LW1NET1Hi5Q0JQHvbUGRXNuWx+ler0e4PayZ+/t3IXxmy9/j2X/NSBOgg8COp3OLbhfBJ1P7pLmvHObPYI9/mgnblsfeHHW6Xw87tThDqC8/gsevQUUjn8DIn0K86GCm9EO/NHX3IDbjXfktvURcvlyaeaLB6oz4O0vCAnBTTZzQEjmP+/ER09hPtyd29ZvwF2A8RsJ7qevdQCTGMY+4N+faOdlvBM/ub29vbfgtvUbcA8gnV0B3lPmQzSQRnIxQ+aLbfpd5k7uDw0bKvzh4Z3mrVq9l/oPOS5lRuN8HiYAAAAASUVORK5CYII="/>
+  </svg>
+</svg>
