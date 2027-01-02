@@ -78,6 +78,15 @@ class Nap:
     def eye(self, x=52, y=27, fill=2, radius=4, blush=True):
         self.eyes([(x,y)], fill, radius, blush)
 
+    def join_corners(self):
+        # Diagonal steps can lose contact during nearest-neighbour rotation.
+        mask = self.body.getchannel('A').load()
+        for y in range(1,H-1):
+            for x in range(1,W-1):
+                if (not mask[x,y] and (mask[x-1,y] or mask[x+1,y])
+                        and (mask[x,y-1] or mask[x,y+1])):
+                    self.pen.point((x,y),self.p[1])
+
     def gill(self, x, y, shade=4):
         self.pen.line([(x,y-3),(x-1-self.b,y),(x,y+3)],self.p[shade],2)
 
@@ -159,10 +168,12 @@ def reef(n):
         n.dy, n.angle = 4, -5+s
     elif n.id == 'idol':
         n.coral(10,33)
-        n.part((1,4,6,11),(15,19),dy=1+d)
+        n.part((1,4,5,11),(12,19),dy=1+d//2)
         n.part((2,0,13,4),(32,9),dy=3)
-        n.eye(48,27,5,3)
+        n.pen.rectangle((47,25,52,30),p[5])
+        n.eye(47,27,5,3)
         n.fin(39,31,4,6)
+        n.join_corners()
         n.angle, n.dx = 66+s, 2
         n.dy = -b
     elif n.id == 'dolphin':
@@ -251,9 +262,10 @@ def wreck(n):
     elif n.id == 'poppy':
         n.part((4,0,15,3),(33,7+b),dy=2-b)
         n.part((4,9,14,13),(30,10-d))
-        n.eye(51,27)
-        n.gill(43,27)
-        n.angle,n.dy = -10+s, d
+        n.eye(46,25,5,4,False)
+        n.gill(36,26)
+        n.join_corners()
+        n.angle,n.dy = -6+s, d
     elif n.id == 'saw':
         n.sand(45)
         n.part((0,2,5,11),(15,22),dx=1,dy=2+d)
@@ -339,14 +351,20 @@ def deep(n):
         n.eyes([(29,25),(41,25)],2,3)
         n.dy = d
     elif n.id == 'midnight':
-        n.part((0,4,5,10),(12,14),dx=5,dy=2+d)
-        n.eye(41,27)
-        n.gill(34,26)
-        for j,(x,y) in enumerate([(19,29),(25,26),(30,29),(25,32)]):
-            n.pen.rectangle((x-1,y-1,x+1,y+1),p[6] if 1 <= (n.i-j)%8 <= 3 else p[3])
-        n.pen.ellipse((46,14,54,21),p[8] if b else p[3])
-        n.pen.ellipse((48,16,52,19),p[5])
-        n.angle,n.dy = 68+s, d
+        n.part((1,4,6,11),(10,16),dx=5,dy=3+d)
+        n.eye(43,28,6)
+        n.gill(33,27)
+        # Keep the lure warm as its light fades with each breath.
+        n.body.paste((0,0,0,0),(24,5,62,16))
+        n.body.paste((0,0,0,0),(45,16,62,19))
+        lure = [(30,18),(35,11),(46,11),(50,14)]
+        n.pen.line(lure,p[1],4,joint='curve')
+        n.pen.line(lure[:2],p[3],2)
+        n.pen.ellipse((46,10,54,18),p[1])
+        n.pen.ellipse((47,11,53,17),p[8] if b else '#f1ac66')
+        n.pen.ellipse((49-b//2,13-b//2,51+b//2,15+b//2),p[5])
+        n.join_corners()
+        n.angle,n.dy = 49+s, d
     elif n.id == 'orchid':
         n.body.paste((0,0,0,0),(0,34,64,55))
         n.eyes([(26,25),(41,25)],2,3)
@@ -574,13 +592,20 @@ def ruins(n):
     elif n.id == 'seadragon':
         # A leafy seadragon drifts alongside the fronds. Unlike a seahorse,
         # its tail cannot grasp the stem.
-        n.weed(14,48,35,s)
-        n.weed(27,51,20,d)
-        n.part((5,8,16,14),(30,17),angle=8+s*2,dx=-1,dy=-2)
-        n.pen.line([(24,29),(25,34),(29,38),(34,39)],p[1],7)
-        n.pen.line([(24,29),(25,34),(29,38),(34,39)],p[3],3)
+        n.bg.polygon([(9,48),(4+s,38),(6+s,22),(10+s,36),(11,48)],'#195562')
+        n.bg.line([(10,48),(7+s,37),(6+s,26)],'#35877c',2)
+        # A loose curl, with the leaf at the tip following the current.
+        n.body.paste((0,0,0,0),(17,31,50,50))
+        tail = [(21,29),(22,35),(28,40),(36,40+s),(40,37+s)]
+        n.pen.line(tail,p[1],9,joint='curve')
+        n.pen.line(tail,p[2],5,joint='curve')
+        n.pen.line(tail[1:4],p[3],3,joint='curve')
+        n.pen.polygon([(36,40+s),(37,35+s),(41,33+s),(47,33+s),
+                       (45,39+s),(42,41+s),(38,41+s)],p[1])
+        n.pen.polygon([(39,39+s),(39,36+s),(44,35+s),(42,38+s)],p[5])
         n.part((3,0,10,3),(21,8),dy=1+b)
-        n.eye(41,19,3,3,False)
+        n.eye(39,19,3,3,False)
+        n.join_corners()
         n.angle,n.dy = -6+s, d
     elif n.id == 'pistachio':
         n.sand(42)
